@@ -1,0 +1,426 @@
+started 2026-12-05T22:08:56Z
+Umbra end-to-end run on Stellar testnet
+NOTE: the enclaves in this run are SIMULATED processes with no confidentiality.
+NOTE: demo registration timelock of 60s; production uses 172800s (48h).
+
+== deploy contracts to testnet
+   funding 10 throwaway testnet accounts via friendbot ...
+     deployer GDNAU3GHJ43OTJBHAVHS2FATEOJ4BKPOEYC655QYLG24QUMZTXURUT7N
+     admin   GD526EODAUHKUBSVGGGYB2XEC55NNSVC2ZJHHO53VZPSNXJUVZI3J33V
+     pauser  GB6O4KPZMZGJHG6WMXIBWPVOHFRTH76VLJLPXPKVNDXQG7QWHHZHU3TP
+     relay   GCGZCKZ2OJHWEFJPI7CHS7OKSQK3P3MUIUWOK5QOG2SUKH74CSWWWXE3
+     lp      GBNL25FWXIM3SWM7QV7WJ7HUKSDLG6FF7NRYDUTOTCFYPKETHET3GBG7
+     alice   GDT7YHIRX6WIX4ZVEHHAAHMDPREGPA7DPL2RBNTYPITFS6AHZXAZWUVO
+     bob     GACJDBM7FE6GCEHUIOGVVH23G4EGIQY4FRK266V453RDN57HN43RGAZH
+     carol   GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL
+     agent   GBQZNSYJGTNSCTBE6A3GQ6WWB7ECXVG7B3DJGG2UJYSV27IDLUVXJZN4
+     aux     GDDDKFJEUTQ2SXX4GRQF4HUNOUYDTWJAASFAGEL3PSOR5LKOZZWEEGL4
+   configuring the admin account as a 2-of-3 multisig ...
+     admin GD526EODAUHKUBSVGGGYB2XEC55NNSVC2ZJHHO53VZPSNXJUVZI3J33V (tx db194553cfc2f849ac12f5aa14d6abdad8c96d2651332e98a250fbcda239fda1)
+   configuring the pauser account as a 1-of-2 multisig ...
+     pauser GB6O4KPZMZGJHG6WMXIBWPVOHFRTH76VLJLPXPKVNDXQG7QWHHZHU3TP (tx ea26b4fe9769df789fa3bda5a0f4fec80ac8742cb54bf6280dca5d49a049fc0e)
+   uploading WASM ...
+     attestation_verifier.wasm -> c040c0c99de827a630c54d86ec09720b69e4b06158310f58942b2aaa6ea2f587 (tx 0337df81cd4e81b40ca3db128a40b38141e92bddcace615d3532a6427a300348)
+     credit_pool.wasm -> d7915a23b7e5d5c1663d5528758f4d432e03c8ff9067140626458558f6fb5fae (tx 1090694ceb13b4b56228561dd98b695cfad56a673a9dc82d97482ff51c3c14bb)
+     signal_settlement.wasm -> 6b4b41b681097a96c66f9fe0c4f8f2ac5e91641fb21c9ca612233a035a1b7d95 (tx 56a10546e32b8e4ee96628901087c9a8b5a8ce51620e667c75f64b638df46bd6)
+   deploying AttestationVerifier with timelock_s=60 ...
+     verifier CC6NGJJ42FGZ4VUXXL7NSKT742MXPS7DYRK7VHQ6QUCWBI25FREH4QYR (tx be301c188acbd5af24941e34ce24e6627d3e2b9f1bf3f550cf037381915985ce)
+     credit pool CBG3KJBJX2RA2JMJ7DYZUPVKY7TS7YJ2VQRZR3BMUXZOQJZXDE7NRDQU (tx 5a07d93134846fbb4f1149bb0e5c13b7d9bca402ece459ae9fa43296d6784eab)
+     signal settlement CBOKJFLEXSMZOYFZ5W53ZIF23CFQXAWEUFO6UDICXVU3GI4DOXO6VYAI (tx 3b55e4a48c88b3aafcc5ab5e39352586493077e7435c79c5d2767ed2378af8ae)
+     lp deposited 200 XLM into the credit pool (tx ba1159daaafb4fa6dc0983f59d7a70dd5daaa5c8aeabb74bdeb40c29a4cac78b)
+   tx  admin_multisig_setup: db194553cfc2f849ac12f5aa14d6abdad8c96d2651332e98a250fbcda239fda1
+   tx  pauser_multisig_setup: ea26b4fe9769df789fa3bda5a0f4fec80ac8742cb54bf6280dca5d49a049fc0e
+   tx  upload_verifier: 0337df81cd4e81b40ca3db128a40b38141e92bddcace615d3532a6427a300348
+   tx  upload_creditPool: 1090694ceb13b4b56228561dd98b695cfad56a673a9dc82d97482ff51c3c14bb
+   tx  upload_signalSettlement: 56a10546e32b8e4ee96628901087c9a8b5a8ce51620e667c75f64b638df46bd6
+   tx  deploy_verifier: be301c188acbd5af24941e34ce24e6627d3e2b9f1bf3f550cf037381915985ce
+   tx  deploy_credit_pool: 5a07d93134846fbb4f1149bb0e5c13b7d9bca402ece459ae9fa43296d6784eab
+   tx  deploy_signal_settlement: 3b55e4a48c88b3aafcc5ab5e39352586493077e7435c79c5d2767ed2378af8ae
+   tx  pool_deposit: ba1159daaafb4fa6dc0983f59d7a70dd5daaa5c8aeabb74bdeb40c29a4cac78b
+   ok (100.7s)
+
+== start two simulated enclaves and the relay (separate processes)
+   sim-phala: Umbra enclave app on the in-repo MOCK dstack guest agent (run `pnpm dstack-sim:fetch` to use the official simulator)
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] workload credit: using the public demo parameters from the repository
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] workload arb: using the public demo parameters from the repository
+    | Using simulator endpoint: http://127.0.0.1:4231
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] workload credit: using the public demo parameters from the repository
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] workload arb: using the public demo parameters from the repository
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] listening on http://127.0.0.1:4230 (issuer key source: ephemeral)
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] workload credit: measurement 0c3d0e693696fd5909ff75b2264ad04cefbe92a1daef54bad6397f4fc720b818 issuer e9835c62abda5b93b621c95ea417c755dcc9de6bfdf988c79299367bab80e64f
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] workload arb: measurement 7aaa4cad540b2a27d79e22f57a759f76949c551b880ee940fcc437be82c7c81c issuer e9835c62abda5b93b621c95ea417c755dcc9de6bfdf988c79299367bab80e64f
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload credit: using the public demo parameters from the repository
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload arb: using the public demo parameters from the repository
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] listening on http://127.0.0.1:4210
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] issuer key 278f8ee811a661cc8f5223bba06c7d0135b164452f26fbc208ea9af8f791cee4
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] workload credit: measurement 9b19c4970e2b72c75ad03ab9ec2cc1b6e55981e3d4a10fb3550893703a5636af
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] workload arb: measurement ecbb8314ca933c96c4f1b85a4b072bcb7a158c7590d7b12454210c44154fe6c9
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] listening on http://127.0.0.1:4211
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] issuer key 376f767d33688ce3910cf3ea039008365cc0757372c7945288765a8eb445f8c9
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload credit: measurement fbb9d927b3f27813d41979609aa6afbc01f2e559b859447e4012120483afad3d
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload arb: measurement c049da19bf6b830c145694d8a9738acfaf81df6a439c78b6fa2fbe6cbc406ef2
+    | [relay] relay listening on http://127.0.0.1:4200 (database: pglite, verifier: CC6NGJJ42FGZ4VUXXL7NSKT742MXPS7DYRK7VHQ6QUCWBI25FREH4QYR)
+    | [relay] TEE adapter sim-alpha: SIMULATED, no confidentiality and no hardware attestation
+    | [relay] TEE adapter sim-beta: SIMULATED, no confidentiality and no hardware attestation
+    | [relay] TEE adapter sim-phala: SIMULATED, no confidentiality and no hardware attestation
+    | [relay] TEE adapter sim-acurast: SIMULATED, no confidentiality and no hardware attestation
+   sim-acurast: Acurast deployment script under the in-repo MOCK processor runtime
+   checked: alpha identifies itself as a simulator
+   checked: beta identifies itself as a simulator
+   checked: on-chain timelock_s is 60
+   ok (58.1s)
+
+== register workloads (2-of-3 admin multisig; the relay holds no admin key)
+   checked: admin account on-chain: three signers of weight 1, threshold 2, own key weight 0
+   checked: the verifier's admin is that account
+   single-key endpoint refuses: 501 admin_key_not_configured
+    | [relay] admin proposal b17b9342-a624-4ac5-8209-abbac525c80d drafted: register_workload (payload e64eab095f394f6e)
+    | [MOCK ACURAST RUNTIME sim-acurast | no confidentiality] workload credit: measurement 5a9ea00ab82963029a322867983aae7e20f1961460eb37cb1315b40044524ab4 issuer 19a331dcad56743107f6685a976a322cd557c39241bae8ddc79383c97a60cb5e
+    | [MOCK ACURAST RUNTIME sim-acurast | no confidentiality] workload arb: measurement 5ba4056cf52fcd3a16c859dd62f564a8905547f209737b82258f53864e3971c8 issuer 19a331dcad56743107f6685a976a322cd557c39241bae8ddc79383c97a60cb5e
+    | [MOCK ACURAST RUNTIME sim-acurast | no confidentiality] identity announced to the mailbox
+    | [relay] admin proposal b17b9342-a624-4ac5-8209-abbac525c80d submitted with weight 2/2, tx 352538fdf141535319669b47790fcc6ff265a5330eec5cf0b3e70aefb6aa375b
+   tx  register_workload credit (disclosed, window 300s): 352538fdf141535319669b47790fcc6ff265a5330eec5cf0b3e70aefb6aa375b
+    | [relay] admin proposal 27f0fae0-8310-4fb4-82f5-a2f6cc9807ba drafted: register_workload (payload 4415a93c23600e15)
+    | [relay] admin proposal 27f0fae0-8310-4fb4-82f5-a2f6cc9807ba submitted with weight 2/2, tx 140669171cb8bbe1f167c72db7c0bb40284d25e3a29e494307fb9eaf5cdac97e
+   tx  register_workload arb (committed_only, window 45s): 140669171cb8bbe1f167c72db7c0bb40284d25e3a29e494307fb9eaf5cdac97e
+   ok (25.7s)
+
+== multisig admin: register_measurement with 1 of 3 signatures is rejected, with 2 of 3 it succeeds
+    | [relay] admin proposal 27dd773f-da5b-4ef7-8718-999ee59747ce drafted: register_measurement (payload 373db150b14b6150)
+   proposal 27dd773f-da5b-4ef7-8718-999ee59747ce: register_measurement(GD526EODAUHKUBSVGGGYB2XEC55NNSVC2ZJHHO53VZPSNXJUVZI3J33V, 9b19c4970e2b72c75ad03ab9ec2cc1b6e55981e3d4a10fb3550893703a5636af, 278f8ee811a661cc8f5223bba06c7d0135b164452f26fbc208ea9af8f791cee4, credit) expires at ledger 6097735
+   payload each signer signs: 373db150b14b6150887807285946181d743c41b4bf1a5438ec978c93f8b70abe
+   relay refuses to submit: 409 insufficient_signatures: signatures carry weight 1; the admin account requires 2
+   checked: preflight with one signature rejected by the host: simulation rejection: HostError: HostError: Error(Auth, InvalidAction)
+   checked: preflight signed only by the admin account's own key (weight 0) rejected: simulation rejection: HostError: HostError: Error(Auth, InvalidAction)
+   tx  register_measurement with 1 of 3 admin signatures FAILED on-chain: 7b549f4156aab88610881128f7a241a428ba7f2e25b21da3475aa3233df1ae78
+   checked: rejected in a ledger, not only at preflight
+   checked: nothing was registered
+    | [relay] measurement 9b19c4970e2b72c7 registered for credit (sim-alpha), tx dd0880e2b1b0b8bf5b11cfc1d703e16173a5d2ff31f6206966c570ce3f3e6c4b
+    | [relay] admin proposal 27dd773f-da5b-4ef7-8718-999ee59747ce submitted with weight 2/2, tx dd0880e2b1b0b8bf5b11cfc1d703e16173a5d2ff31f6206966c570ce3f3e6c4b
+   checked: proposal submitted with two signatures
+   tx  register_measurement credit@sim-alpha with 2 of 3 admin signatures: dd0880e2b1b0b8bf5b11cfc1d703e16173a5d2ff31f6206966c570ce3f3e6c4b
+     measurement 9b19c4970e2b72c75ad03ab9ec2cc1b6e55981e3d4a10fb3550893703a5636af issuer 278f8ee811a661cc8f5223bba06c7d0135b164452f26fbc208ea9af8f791cee4 trusted_from 2026-12-05T22:13:23.000Z
+   checked: the measurement is now in the registry
+   ok (22.2s)
+
+== timelock: a freshly registered measurement is not trusted yet
+   checked: relay reports the measurement as pending_timelock
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=credit subject=GDT7YHIRX6WIX4ZVEHHAAHMDPREGPA7DPL2RBNTYPITFS6AHZXAZWUVO nonce=9010bf82ef4b6e9a
+    | [relay] attestation rejected (simulation): MeasurementPending workload=credit measurement=9b19c4970e2b72c7
+   checked: execution before the timelock fails with MeasurementPending (got failed/MeasurementPending)
+   checked: nothing was recorded on-chain
+   measurement 9b19c4970e2b72c7... becomes trusted at 2026-12-05T22:13:23.000Z
+   ok (6.1s)
+
+== register the remaining measurements (two issuers per workload)
+    | [relay] admin proposal e6446c0c-c260-4c17-b5c7-7c3c9ff91e25 drafted: register_measurement (payload fe1e11a0cafe0695)
+    | [relay] measurement fbb9d927b3f27813 registered for credit (sim-beta), tx 1dceefbaab7fabebfe3ff24e5d22e0ef3205f95b0783ddc0d2bb0402f3b2f9eb
+    | [relay] admin proposal e6446c0c-c260-4c17-b5c7-7c3c9ff91e25 submitted with weight 2/2, tx 1dceefbaab7fabebfe3ff24e5d22e0ef3205f95b0783ddc0d2bb0402f3b2f9eb
+   tx  register_measurement credit@sim-beta: 1dceefbaab7fabebfe3ff24e5d22e0ef3205f95b0783ddc0d2bb0402f3b2f9eb
+     measurement fbb9d927b3f27813d41979609aa6afbc01f2e559b859447e4012120483afad3d issuer 376f767d33688ce3910cf3ea039008365cc0757372c7945288765a8eb445f8c9 trusted_from 2026-12-05T22:13:48.000Z
+    | [relay] admin proposal 3d130084-73bf-47fe-b238-3ab46884e210 drafted: register_measurement (payload ed25874c9bb5b009)
+    | [relay] measurement ecbb8314ca933c96 registered for arb (sim-alpha), tx 4bede742fee9eff63bf8bef4d7fc54aa120c6dc1991c3d533f0a3861b29ef1e6
+    | [relay] admin proposal 3d130084-73bf-47fe-b238-3ab46884e210 submitted with weight 2/2, tx 4bede742fee9eff63bf8bef4d7fc54aa120c6dc1991c3d533f0a3861b29ef1e6
+   tx  register_measurement arb@sim-alpha: 4bede742fee9eff63bf8bef4d7fc54aa120c6dc1991c3d533f0a3861b29ef1e6
+     measurement ecbb8314ca933c96c4f1b85a4b072bcb7a158c7590d7b12454210c44154fe6c9 issuer 278f8ee811a661cc8f5223bba06c7d0135b164452f26fbc208ea9af8f791cee4 trusted_from 2026-12-05T22:14:03.000Z
+    | [relay] admin proposal e802c138-608b-432c-a915-514f0000c61c drafted: register_measurement (payload 86a40941e745daf5)
+    | [relay] measurement c049da19bf6b830c registered for arb (sim-beta), tx 25a3242078cc02622d3376b649aafc6d2346caf89c77048e1f1a344fc7f8a9b2
+    | [relay] admin proposal e802c138-608b-432c-a915-514f0000c61c submitted with weight 2/2, tx 25a3242078cc02622d3376b649aafc6d2346caf89c77048e1f1a344fc7f8a9b2
+   tx  register_measurement arb@sim-beta: 25a3242078cc02622d3376b649aafc6d2346caf89c77048e1f1a344fc7f8a9b2
+     measurement c049da19bf6b830c145694d8a9738acfaf81df6a439c78b6fa2fbe6cbc406ef2 issuer 376f767d33688ce3910cf3ea039008365cc0757372c7945288765a8eb445f8c9 trusted_from 2026-12-05T22:14:18.000Z
+   checked: credit: two measurements registered on-chain
+   checked: arb: two measurements registered on-chain
+   checked: two distinct issuer keys
+   checked: four distinct measurements
+   ok (54.5s)
+
+== partner adapters: register credit@sim-phala (dstack) and arb@sim-acurast (mock runtime)
+    | [relay] admin proposal b4735714-c80f-459e-8d15-f4337a4107c5 drafted: register_measurement (payload 4e036c6dc6a29b2a)
+    | [relay] measurement 0c3d0e693696fd59 registered for credit (sim-phala), tx 547251c40dfe2a34c433391d1777e6ddc1664869423b509bbce4c740929d99de
+    | [relay] admin proposal b4735714-c80f-459e-8d15-f4337a4107c5 submitted with weight 2/2, tx 547251c40dfe2a34c433391d1777e6ddc1664869423b509bbce4c740929d99de
+   tx  register_measurement credit@sim-phala: 547251c40dfe2a34c433391d1777e6ddc1664869423b509bbce4c740929d99de
+     measurement 0c3d0e693696fd5909ff75b2264ad04cefbe92a1daef54bad6397f4fc720b818 issuer e9835c62abda5b93b621c95ea417c755dcc9de6bfdf988c79299367bab80e64f trusted_from 2026-12-05T22:14:48.000Z
+    | [relay] admin proposal e2780cf2-f2b9-4fd7-b0c8-783d6d92a6b9 drafted: register_measurement (payload 6b173cdeb9b6fdd3)
+    | [relay] measurement 5ba4056cf52fcd3a registered for arb (sim-acurast), tx 3f55820195f6784eae201ff10bfb58025b66c894324060116c41a7f2c9559132
+    | [relay] admin proposal e2780cf2-f2b9-4fd7-b0c8-783d6d92a6b9 submitted with weight 2/2, tx 3f55820195f6784eae201ff10bfb58025b66c894324060116c41a7f2c9559132
+   tx  register_measurement arb@sim-acurast: 3f55820195f6784eae201ff10bfb58025b66c894324060116c41a7f2c9559132
+     measurement 5ba4056cf52fcd3a16c859dd62f564a8905547f209737b82258f53864e3971c8 issuer 19a331dcad56743107f6685a976a322cd557c39241bae8ddc79383c97a60cb5e trusted_from 2026-12-05T22:15:03.000Z
+   checked: each partner enclave has its own issuer key
+   checked: the relay labels sim-phala as simulated
+   ok (40.6s)
+
+== wait out the 60s registration timelock
+   ledger close time has passed every trusted_from
+   ok (70.1s)
+
+== partner adapters: quotes from sim-phala and sim-acurast verify on-chain
+    | [DSTACK SIMULATOR sim-phala | no confidentiality] executed workload=credit subject=GBNL25FWXIM3SWM7QV7WJ7HUKSDLG6FF7NRYDUTOTCFYPKETHET3GBG7 nonce=364e301feeb999b6
+    | [relay] attestation verified workload=credit subject=GBNL25FWXIM3SWM7QV7WJ7HUKSDLG6FF7NRYDUTOTCFYPKETHET3GBG7 tx=569e2be8c9e5ad4b0d29d743c53b150c067e0348fcfb3554092bf8e5f2f7617f
+   checked: credit@sim-phala attested (got attested/undefined)
+   checked: labelled sim-phala, simulated
+   tx  verify credit@sim-phala for lp (enclave app on the in-repo MOCK dstack guest agent (run `pnpm dstack-sim:fetch` to use the official simulator)): 569e2be8c9e5ad4b0d29d743c53b150c067e0348fcfb3554092bf8e5f2f7617f
+   checked: on-chain record carries the TDX-derived measurement
+    | [relay] attestation verified workload=arb subject=GBNL25FWXIM3SWM7QV7WJ7HUKSDLG6FF7NRYDUTOTCFYPKETHET3GBG7 tx=32cd84a90e27a0f0fcd3fe36f681c13240fa120ef0898a99a6a06b1b5f340026
+   checked: arb@sim-acurast attested (got attested/undefined)
+   checked: labelled sim-acurast, simulated
+   tx  verify arb@sim-acurast for lp (deployment script under the MOCK processor runtime): 32cd84a90e27a0f0fcd3fe36f681c13240fa120ef0898a99a6a06b1b5f340026
+   checked: sealed reply from the mock processor opens the attested commitment
+   ok (32.2s)
+
+== stale quote, part 1: take an arb quote (45s window) and prepare its transaction
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=arb subject=GDDDKFJEUTQ2SXX4GRQF4HUNOUYDTWJAASFAGEL3PSOR5LKOZZWEEGL4 nonce=2fff64cc24c6a168
+   quote ts=1796508950; simulation passed while fresh; holding the signed transaction
+   ok (2.5s)
+
+== workload 1 (disclosed): confidential credit score for alice via sim-alpha
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=credit subject=GDT7YHIRX6WIX4ZVEHHAAHMDPREGPA7DPL2RBNTYPITFS6AHZXAZWUVO nonce=c823ede482164fef
+    | [relay] attestation verified workload=credit subject=GDT7YHIRX6WIX4ZVEHHAAHMDPREGPA7DPL2RBNTYPITFS6AHZXAZWUVO tx=4e0cbc4afdd45a3f14e34c61c746beb42a7122c019f27d293280ee1a5a57c005
+   checked: execution attested (got attested/undefined)
+   checked: API response labels the vendor as simulated
+   tx  verify credit@sim-alpha for alice: 4e0cbc4afdd45a3f14e34c61c746beb42a7122c019f27d293280ee1a5a57c005
+   disclosed score: 790 (expires 2026-12-05T22:20:53.000Z)
+   checked: on-chain record carries the same disclosed score
+   checked: attested by the sim-alpha measurement
+   checked: verifier status: valid
+   ok (11.0s)
+
+== downstream: credit pool lends only against the verified score
+   bob (no attestation): borrow rejected with NoAttestation
+   credit limit for score 790: 46.4705882 XLM
+   tx  credit_pool.borrow 20 XLM by alice (gated on verifier.latest_valid): 5634cb3990bff93e2e2905cf11a293d7b951418ca22126a482e324cf190c5999
+   checked: pool liquidity decreased by exactly 20 XLM
+   tx  credit_pool.repay 20 XLM by alice: 47b3bc049c717d18930515375f30ea61292fc43f12216d01ba35b55f45a4cffa
+   second draw on the same attestation rejected with AttestationAlreadyUsed
+   ok (28.3s)
+
+== workload 2 (committed-only): arbitrage signal for agent via sim-beta, then reveal
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] executed workload=arb subject=GBQZNSYJGTNSCTBE6A3GQ6WWB7ECXVG7B3DJGG2UJYSV27IDLUVXJZN4 nonce=e3ebedadd80e9039
+    | [relay] attestation verified workload=arb subject=GBQZNSYJGTNSCTBE6A3GQ6WWB7ECXVG7B3DJGG2UJYSV27IDLUVXJZN4 tx=ef7095edea00ada3370e6314a4ce6a3feafbd96cf0978eec405cdb4212b0dcd1
+   checked: execution attested (got attested/undefined)
+   tx  verify arb@sim-beta for agent: ef7095edea00ada3370e6314a4ce6a3feafbd96cf0978eec405cdb4212b0dcd1
+   checked: relay response contains no disclosed output
+   checked: on-chain record holds only the commitment
+   commitment 6beb0d6f431477f879784b3e906a25be69b07b6dd8fb0101ffa48bad90aef841
+   checked: client-side: sealed reply opens the attested commitment
+   signal (known only to the operator until reveal): {"v":1,"pair":"XLM/USDC","action":"arb","buyVenue":"soroswap","sellVenue":"aquarius","size":"1500.0000000","limitBuy":"0.1244000","limitSell":"0.1251000","edgeBps":56}
+   checked: on-chain check_reveal accepts the true output
+   checked: on-chain check_reveal rejects an altered output
+   tx  signal_settlement.reveal by agent: 9802c9c86177a161caaf97572323ec3274d62c024fb79680162de25c4fa3c06a
+   ok (28.4s)
+
+== replay: a (measurement, nonce) pair verifies at most once
+    | [relay] attestation rejected (simulation): NonceReplayed workload=credit measurement=9b19c4970e2b72c7
+   checked: relay resubmission rejected: NonceReplayed
+   resubmission rejected at simulation
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] executed workload=credit subject=GDDDKFJEUTQ2SXX4GRQF4HUNOUYDTWJAASFAGEL3PSOR5LKOZZWEEGL4 nonce=162479d68bcc40bd
+   checked: exactly one of the two racing transactions succeeded
+   tx  verify (racing submission that won): aae46033d40facc4f0c23aff4e4b4e9d6af19a04c2905a87b07249b29e307ef1
+   tx  verify replay FAILED on-chain: 20adfa2917941f4e16c3e9b537eb326f5304626ff9fa0c31c179a8f155583ef0
+   checked: the replay was rejected by the contract in a ledger, not just at preflight
+   checked: failure reason: NonceReplayed (from the failed transaction's diagnostic events)
+   ok (10.2s)
+
+== stale quote, part 2: the held transaction is rejected once the window has passed
+    | [relay] attestation rejected (simulation): QuoteStale workload=arb measurement=ecbb8314ca933c96
+   checked: relay submission rejected: QuoteStale
+   tx  verify stale quote FAILED on-chain: 525769b7a464d1dcbb97849e4645983fdfb242e24b45c10f438fa1294dcbba60
+   checked: failure reason: QuoteStale (from the failed transaction's diagnostic events)
+   checked: nothing was recorded for the stale quote
+   ok (4.2s)
+
+== multi-issuer: both workloads attested by two distinct measurements
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] executed workload=credit subject=GACJDBM7FE6GCEHUIOGVVH23G4EGIQY4FRK266V453RDN57HN43RGAZH nonce=59163fadf532680f
+    | [relay] attestation verified workload=credit subject=GACJDBM7FE6GCEHUIOGVVH23G4EGIQY4FRK266V453RDN57HN43RGAZH tx=be341258647490771a81499250134ec4a1c5382efebb8b947777dc87cf18d41e
+   checked: credit@sim-beta for bob attested (got attested/undefined)
+   tx  verify credit@sim-beta for bob: be341258647490771a81499250134ec4a1c5382efebb8b947777dc87cf18d41e
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=credit subject=GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL nonce=b17c8442c1f1a27f
+    | [relay] attestation verified workload=credit subject=GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL tx=40545511d656b60df25d95cbedb63f6d9d25dd97b88ffbc4b942601f1b0bca7a
+   checked: credit@sim-alpha for carol attested (got attested/undefined)
+   tx  verify credit@sim-alpha for carol: 40545511d656b60df25d95cbedb63f6d9d25dd97b88ffbc4b942601f1b0bca7a
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=arb subject=GBQZNSYJGTNSCTBE6A3GQ6WWB7ECXVG7B3DJGG2UJYSV27IDLUVXJZN4 nonce=30379058caba8734
+    | [relay] attestation verified workload=arb subject=GBQZNSYJGTNSCTBE6A3GQ6WWB7ECXVG7B3DJGG2UJYSV27IDLUVXJZN4 tx=ef97be808a2fdbd360a0342feba98121c17d8644788e81bce5a1c08be272c9b3
+   checked: arb@sim-alpha for agent attested (got attested/undefined)
+   tx  verify arb@sim-alpha for agent: ef97be808a2fdbd360a0342feba98121c17d8644788e81bce5a1c08be272c9b3
+   checked: credit: verified attestations from two distinct measurements are live on-chain
+   checked: arb: latest attestation now comes from sim-alpha (earlier one came from sim-beta)
+   ok (23.1s)
+
+== drill: baseline before the incident
+   checked: carol's alpha-attested score is valid
+   checked: bob's beta-attested score is valid
+   checked: both credit measurements are trusted
+   ok (1.0s)
+
+== drill: revoke the broken measurement via the relay (pauser)
+    | [relay] measurement 9b19c4970e2b72c7 REVOKED (sgx_cve_drill), tx fb6f428d6c750b7c0eb367899c61e00166ec456c853a52d79fed7d4acc2d79fc
+   tx  revoke_measurement credit@sim-alpha: fb6f428d6c750b7c0eb367899c61e00166ec456c853a52d79fed7d4acc2d79fc
+   incident ec788626-20ce-49ed-8a38-e98958265891 opened; revocation on-chain 10330 ms after the request
+   checked: registry shows the revocation and reason
+   webhooks incident.opened and measurement.revoked delivered with valid HMAC
+   ok (11.2s)
+
+== drill: new attestations from the revoked measurement are rejected
+   relay router: 409 measurement_revoked
+    | [SIMULATED ENCLAVE sim-alpha | no confidentiality] executed workload=credit subject=GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL nonce=d382c0b0fa3ca38c
+    | [relay] attestation rejected (simulation): MeasurementRevoked workload=credit measurement=9b19c4970e2b72c7
+   checked: contract rejects with MeasurementRevoked
+   verifier: MeasurementRevoked (at simulation)
+   ok (2.0s)
+
+== drill: attestations verified under the revoked measurement stop being usable
+   checked: carol's status is now revoked
+   checked: the historical record is still readable
+   credit pool refuses carol's borrow: AttestationRevoked
+   ok (1.5s)
+
+== drill: the other issuer's measurement is unaffected
+   checked: bob's existing attestation is still valid
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] executed workload=credit subject=GACJDBM7FE6GCEHUIOGVVH23G4EGIQY4FRK266V453RDN57HN43RGAZH nonce=ecc571f0787c4bb3
+    | [relay] attestation verified workload=credit subject=GACJDBM7FE6GCEHUIOGVVH23G4EGIQY4FRK266V453RDN57HN43RGAZH tx=1f2ce8b9a1971d60718dbde940a943ca96aaf0226ca747c9ccc6e381b68fb45a
+   checked: a new sim-beta attestation verifies
+   tx  verify credit@sim-beta (after revocation): 1f2ce8b9a1971d60718dbde940a943ca96aaf0226ca747c9ccc6e381b68fb45a
+   tx  credit_pool.borrow by bob (after revocation): abe3ce571ee4d2492b622b5902f6c870c4ca393b07884a3945b2173f27e89a13
+    | [SIMULATED ENCLAVE sim-beta | no confidentiality] executed workload=credit subject=GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL nonce=d10c2353219df407
+    | [relay] attestation verified workload=credit subject=GBZZFPJAYLZHXLMP5N42LMYSMCXDVOJLOWKHW4JDKWAMTONGMQWWKASL tx=d853170fc2ff2fe17f84f905aba395c0bd633370dc8253e6e573213cd1c2038b
+   checked: carol re-attested by sim-beta
+   tx  verify credit@sim-beta for carol: d853170fc2ff2fe17f84f905aba395c0bd633370dc8253e6e573213cd1c2038b
+   checked: carol's status is valid again
+   ok (31.3s)
+
+== drill: close the incident with customer communications recorded
+   checked: closed_at and customer_comms_sent_at are set
+   ok (0.3s)
+
+== drill: a revocation made directly on-chain is caught by the relay monitor
+   tx  revoke_measurement arb@sim-beta (`pnpm revoke`, signed by the backup pauser signer alone): 6eccc50b43ea1c940fb914096f7c02a4e2ff3c8c782b15776740e5004364fd4b
+    | [relay] monitor: measurement c049da19bf6b830c was revoked on-chain (out_of_band_drill)
+   monitor opened incident 8b66043b-fbcd-47b5-b4d4-787236982d89
+   checked: relay status shows arb@sim-beta revoked
+   ok (56.1s)
+
+== drill: incident_log
+   checked: incident_log has two rows
+   incident 8b66043b-fbcd-47b5-b4d4-787236982d89 source=chain_monitor revoked=true revoked_at=2026-12-05T22:19:18.000Z comms_sent_at=null closed_at=null
+   incident ec788626-20ce-49ed-8a38-e98958265891 source=cve_feed_drill revoked=true revoked_at=2026-12-05T22:17:48.000Z comms_sent_at=2026-12-05T22:18:26.281Z closed_at=2026-12-05T22:18:26.281Z
+   checked: drill incident row is complete
+   ok (0.0s)
+
+== webhooks: all five event types delivered with valid HMAC signatures
+   checked: received attestation.verified
+   checked: received attestation.rejected
+   checked: received measurement.revoked
+   checked: received incident.opened
+   checked: received incident.closed
+   checked: all 18 deliveries carried a valid signature
+   ok (0.0s)
+
+== relay status endpoint
+   credit measurements: sim-alpha=revoked, sim-beta=trusted, sim-phala=trusted
+   checked: every measurement is labelled simulated
+   checked: revocation history has one entry
+   checked: sim-phala is listed among the credit measurements
+   uptime: {"relay_started_at":"2026-12-05T22:11:35.726Z","relay_uptime_s":466,"enclaves":[{"vendor":"sim-beta","simulated":true,"ok":true,"detail":"simulated enclave reachable"},{"vendor":"sim-phala","simulated":true,"ok":true,"detail":"enclave app on the dstack SIMULATOR reachable"}],"trusted_measurements":2,"attestations_24h":{"verified":6,"rejected":3,"verified_ratio":0.6666666666666666,"last_verified_at":"2026-12-05T22:18:24.902Z"},"revocation_monitor":{"last_pass_at":"2026-12-05T22:19:22.321Z","last_error":null}}
+   ok (0.0s)
+
+================ SUMMARY ================
+PASS  deploy contracts to testnet
+        admin_multisig_setup
+          https://stellar.expert/explorer/testnet/tx/db194553cfc2f849ac12f5aa14d6abdad8c96d2651332e98a250fbcda239fda1
+        pauser_multisig_setup
+          https://stellar.expert/explorer/testnet/tx/ea26b4fe9769df789fa3bda5a0f4fec80ac8742cb54bf6280dca5d49a049fc0e
+        upload_verifier
+          https://stellar.expert/explorer/testnet/tx/0337df81cd4e81b40ca3db128a40b38141e92bddcace615d3532a6427a300348
+        upload_creditPool
+          https://stellar.expert/explorer/testnet/tx/1090694ceb13b4b56228561dd98b695cfad56a673a9dc82d97482ff51c3c14bb
+        upload_signalSettlement
+          https://stellar.expert/explorer/testnet/tx/56a10546e32b8e4ee96628901087c9a8b5a8ce51620e667c75f64b638df46bd6
+        deploy_verifier
+          https://stellar.expert/explorer/testnet/tx/be301c188acbd5af24941e34ce24e6627d3e2b9f1bf3f550cf037381915985ce
+        deploy_credit_pool
+          https://stellar.expert/explorer/testnet/tx/5a07d93134846fbb4f1149bb0e5c13b7d9bca402ece459ae9fa43296d6784eab
+        deploy_signal_settlement
+          https://stellar.expert/explorer/testnet/tx/3b55e4a48c88b3aafcc5ab5e39352586493077e7435c79c5d2767ed2378af8ae
+        pool_deposit
+          https://stellar.expert/explorer/testnet/tx/ba1159daaafb4fa6dc0983f59d7a70dd5daaa5c8aeabb74bdeb40c29a4cac78b
+PASS  start two simulated enclaves and the relay (separate processes)
+PASS  register workloads (2-of-3 admin multisig; the relay holds no admin key)
+        register_workload credit (disclosed, window 300s)
+          https://stellar.expert/explorer/testnet/tx/352538fdf141535319669b47790fcc6ff265a5330eec5cf0b3e70aefb6aa375b
+        register_workload arb (committed_only, window 45s)
+          https://stellar.expert/explorer/testnet/tx/140669171cb8bbe1f167c72db7c0bb40284d25e3a29e494307fb9eaf5cdac97e
+PASS  multisig admin: register_measurement with 1 of 3 signatures is rejected, with 2 of 3 it succeeds
+        register_measurement with 1 of 3 admin signatures FAILED on-chain
+          https://stellar.expert/explorer/testnet/tx/7b549f4156aab88610881128f7a241a428ba7f2e25b21da3475aa3233df1ae78
+        register_measurement credit@sim-alpha with 2 of 3 admin signatures
+          https://stellar.expert/explorer/testnet/tx/dd0880e2b1b0b8bf5b11cfc1d703e16173a5d2ff31f6206966c570ce3f3e6c4b
+PASS  timelock: a freshly registered measurement is not trusted yet
+PASS  register the remaining measurements (two issuers per workload)
+        register_measurement credit@sim-beta
+          https://stellar.expert/explorer/testnet/tx/1dceefbaab7fabebfe3ff24e5d22e0ef3205f95b0783ddc0d2bb0402f3b2f9eb
+        register_measurement arb@sim-alpha
+          https://stellar.expert/explorer/testnet/tx/4bede742fee9eff63bf8bef4d7fc54aa120c6dc1991c3d533f0a3861b29ef1e6
+        register_measurement arb@sim-beta
+          https://stellar.expert/explorer/testnet/tx/25a3242078cc02622d3376b649aafc6d2346caf89c77048e1f1a344fc7f8a9b2
+PASS  partner adapters: register credit@sim-phala (dstack) and arb@sim-acurast (mock runtime)
+        register_measurement credit@sim-phala
+          https://stellar.expert/explorer/testnet/tx/547251c40dfe2a34c433391d1777e6ddc1664869423b509bbce4c740929d99de
+        register_measurement arb@sim-acurast
+          https://stellar.expert/explorer/testnet/tx/3f55820195f6784eae201ff10bfb58025b66c894324060116c41a7f2c9559132
+PASS  wait out the 60s registration timelock
+PASS  partner adapters: quotes from sim-phala and sim-acurast verify on-chain
+        verify credit@sim-phala for lp (enclave app on the in-repo MOCK dstack guest agent (run `pnpm dstack-sim:fetch` to use the official simulator))
+          https://stellar.expert/explorer/testnet/tx/569e2be8c9e5ad4b0d29d743c53b150c067e0348fcfb3554092bf8e5f2f7617f
+        verify arb@sim-acurast for lp (deployment script under the MOCK processor runtime)
+          https://stellar.expert/explorer/testnet/tx/32cd84a90e27a0f0fcd3fe36f681c13240fa120ef0898a99a6a06b1b5f340026
+PASS  stale quote, part 1: take an arb quote (45s window) and prepare its transaction
+PASS  workload 1 (disclosed): confidential credit score for alice via sim-alpha
+        verify credit@sim-alpha for alice
+          https://stellar.expert/explorer/testnet/tx/4e0cbc4afdd45a3f14e34c61c746beb42a7122c019f27d293280ee1a5a57c005
+PASS  downstream: credit pool lends only against the verified score
+        credit_pool.borrow 20 XLM by alice (gated on verifier.latest_valid)
+          https://stellar.expert/explorer/testnet/tx/5634cb3990bff93e2e2905cf11a293d7b951418ca22126a482e324cf190c5999
+        credit_pool.repay 20 XLM by alice
+          https://stellar.expert/explorer/testnet/tx/47b3bc049c717d18930515375f30ea61292fc43f12216d01ba35b55f45a4cffa
+PASS  workload 2 (committed-only): arbitrage signal for agent via sim-beta, then reveal
+        verify arb@sim-beta for agent
+          https://stellar.expert/explorer/testnet/tx/ef7095edea00ada3370e6314a4ce6a3feafbd96cf0978eec405cdb4212b0dcd1
+        signal_settlement.reveal by agent
+          https://stellar.expert/explorer/testnet/tx/9802c9c86177a161caaf97572323ec3274d62c024fb79680162de25c4fa3c06a
+PASS  replay: a (measurement, nonce) pair verifies at most once
+        verify (racing submission that won)
+          https://stellar.expert/explorer/testnet/tx/aae46033d40facc4f0c23aff4e4b4e9d6af19a04c2905a87b07249b29e307ef1
+        verify replay FAILED on-chain
+          https://stellar.expert/explorer/testnet/tx/20adfa2917941f4e16c3e9b537eb326f5304626ff9fa0c31c179a8f155583ef0
+PASS  stale quote, part 2: the held transaction is rejected once the window has passed
+        verify stale quote FAILED on-chain
+          https://stellar.expert/explorer/testnet/tx/525769b7a464d1dcbb97849e4645983fdfb242e24b45c10f438fa1294dcbba60
+PASS  multi-issuer: both workloads attested by two distinct measurements
+        verify credit@sim-beta for bob
+          https://stellar.expert/explorer/testnet/tx/be341258647490771a81499250134ec4a1c5382efebb8b947777dc87cf18d41e
+        verify credit@sim-alpha for carol
+          https://stellar.expert/explorer/testnet/tx/40545511d656b60df25d95cbedb63f6d9d25dd97b88ffbc4b942601f1b0bca7a
+        verify arb@sim-alpha for agent
+          https://stellar.expert/explorer/testnet/tx/ef97be808a2fdbd360a0342feba98121c17d8644788e81bce5a1c08be272c9b3
+PASS  drill: baseline before the incident
+PASS  drill: revoke the broken measurement via the relay (pauser)
+        revoke_measurement credit@sim-alpha
+          https://stellar.expert/explorer/testnet/tx/fb6f428d6c750b7c0eb367899c61e00166ec456c853a52d79fed7d4acc2d79fc
+PASS  drill: new attestations from the revoked measurement are rejected
+PASS  drill: attestations verified under the revoked measurement stop being usable
+PASS  drill: the other issuer's measurement is unaffected
+        verify credit@sim-beta (after revocation)
+          https://stellar.expert/explorer/testnet/tx/1f2ce8b9a1971d60718dbde940a943ca96aaf0226ca747c9ccc6e381b68fb45a
+        credit_pool.borrow by bob (after revocation)
+          https://stellar.expert/explorer/testnet/tx/abe3ce571ee4d2492b622b5902f6c870c4ca393b07884a3945b2173f27e89a13
+        verify credit@sim-beta for carol
+          https://stellar.expert/explorer/testnet/tx/d853170fc2ff2fe17f84f905aba395c0bd633370dc8253e6e573213cd1c2038b
+PASS  drill: close the incident with customer communications recorded
+PASS  drill: a revocation made directly on-chain is caught by the relay monitor
+        revoke_measurement arb@sim-beta (`pnpm revoke`, signed by the backup pauser signer alone)
+          https://stellar.expert/explorer/testnet/tx/6eccc50b43ea1c940fb914096f7c02a4e2ff3c8c782b15776740e5004364fd4b
+PASS  drill: incident_log
+PASS  webhooks: all five event types delivered with valid HMAC signatures
+PASS  relay status endpoint
+
+26/26 steps passed
+Reminder: enclaves were SIMULATED. Nothing in this run is evidence of confidentiality.

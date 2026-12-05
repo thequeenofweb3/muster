@@ -1,0 +1,37 @@
+
+> muster@0.1.0 test:pg .
+> node --test --test-concurrency=1 packages/server/test/server.test.ts services/relay/src/relay.test.ts
+
+✔ the full event stream of a coalition projects into the PRD data model (3580.520397ms)
+✔ ingestion is idempotent: replaying an event changes nothing (44.767402ms)
+✔ SEP-10: a signed challenge yields a JWT; everything else is refused (1461.933275ms)
+✔ SEP-10: signatures are checked against the account's real signers and thresholds (2490.93428ms)
+✔ SEP-10: an account that does not exist yet authenticates with its master key only (553.747714ms)
+✔ SEP-10: home domain, web auth domain, memo, muxed accounts and client domains (877.920387ms)
+✔ SEP-10: challenges expire, and stellar.toml advertises the endpoint and signing key (158.096426ms)
+✔ state-changing endpoints require authentication and validate their input (432.295697ms)
+✔ webhooks are HMAC-signed, retried on failure, and filtered by subscription (366.783297ms)
+✔ schema is plain Postgres SQL covering the PRD data model (1511.041725ms)
+✔ endpoints require the right bearer token (112.464745ms)
+✔ admin registers workloads and measurements; state follows the timelock (560.630417ms)
+✔ multisig admin: a proposal is submitted only with signatures that reach the threshold (428.371459ms)
+✔ disclosed execution: sealed input in, verified attestation out (129.088585ms)
+✔ plaintext inputs and malformed requests are refused (48.628397ms)
+✔ an input the enclave cannot open fails the execution without touching the chain (64.46234ms)
+✔ committed-only execution via input_ref returns only a sealed reply (142.668653ms)
+✔ relayed quotes: replay and forgery are rejected and recorded (90.135038ms)
+✔ incident: revocation writes incident_log, fires webhooks, isolates the measurement (481.014568ms)
+✔ monitor: an out-of-band on-chain revocation opens an incident (79.557933ms)
+✔ all five webhook event types were delivered with valid signatures (1.104156ms)
+✔ webhook signatures: tampering, wrong secret and stale timestamps fail (0.931004ms)
+✔ webhook delivery retries and records the outcome (88.30887ms)
+✔ adapter specs: simulators keep a sim- label, real vendors are refused unless they can verify (13.306029ms)
+✔ config refuses mainnet and weak tokens; chain helpers encode correctly (7.180307ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24689.968624

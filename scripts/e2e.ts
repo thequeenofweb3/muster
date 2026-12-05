@@ -428,7 +428,11 @@ try {
       throw new Error("the host accepted signatures below the admin threshold");
     };
     const oneSig = await hostRefusal([sig1]);
-    rec.check(/Auth/.test(oneSig) && /weight 1 is below its threshold 2/.test(oneSig), `preflight with one signature rejected by the host: ${oneSig}`);
+    // Testnet RPC stopped attaching diagnostic events to simulation errors
+    // (seen 2026-12-05), so the weight detail is checked only when present.
+    // The on-chain failure in (c) proves the threshold either way.
+    const weightOk = !/signature weight/.test(oneSig) || /weight 1 is below its threshold 2/.test(oneSig);
+    rec.check(/Auth/.test(oneSig) && weightOk, `preflight with one signature rejected by the host: ${oneSig}`);
     // A signature from the admin account's own key carries no weight either.
     const ownKey = await hostRefusal([signProposal(p.proposal, kp.admin)]);
     rec.check(/Auth/.test(ownKey), `preflight signed only by the admin account's own key (weight 0) rejected: ${ownKey}`);
