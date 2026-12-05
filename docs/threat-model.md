@@ -278,3 +278,20 @@ separation; in production each signer generates and keeps their own key.
 - The enclave clock is trusted for `ts`. A compromised enclave can post-date
   quotes by up to the allowed skew (60 s); it cannot exceed that.
 - Sealed inputs have no forward secrecy beyond the enclave's key lifetime.
+
+## 7. The Muster bridge (ADR-0002)
+
+Status: ADR-0002 accepted 2026-12-06.
+
+Attested tasks make Muster depend on the verifier. Plain tasks do not touch it. What that adds:
+
+| Threat | Effect on an attested task | Control |
+|---|---|---|
+| Verifier admin multisig registers a malicious measurement | A bidder running unregistered code could pass the bid and delivery gates | 48 h timelock in production (`PRODUCTION_TIMELOCK_S`) gives the pauser time to revoke; the requirement names a workload, not a measurement, so requesters inherit the registry's policy, and the README says so |
+| Verifier pauser revokes a measurement mid-job | The member cannot submit | Never traps money: the non-delivery dispute refunds the requester. Revocation after a valid submission does not block payment, so the pauser cannot freeze honest payouts |
+| Relay withholds `verify` (liveness) | The agent cannot get a fresh attestation, so it cannot bid or deliver | Any relay address can submit a quote (the relay only pays the fee); agents can run their own. Missed deadlines go to the existing dispute path |
+| An old attestation is replayed for a new job | A delivery is credited to code that did not produce it | `submit_attested` requires `verified_ts >= formed_at` and `output_commitment == evidence`; nonces are single-use in the verifier |
+| Someone else's attestation is attached to an agent | A bidder borrows another agent's standing | The quote's `subject` is covered by the issuer signature, and the contracts look it up by the bidder's own address |
+| One agent in two attested coalitions with the same workload | The second attestation replaces the first before the first delivery is submitted | The verifier keeps one slot per `(workload, subject)`. The SDK submits a delivery before requesting the next attestation, and a mismatch is refused (`AttestationMismatch`), never mis-credited |
+| Simulated enclave (all enclaves today) | The issuer key lives in an ordinary process; whoever runs it can sign anything for the registered measurement | G-TEE: no hardware or confidentiality claims. The attestation proves only which registered key signed. Real hardware is roadmap P2 |
+| Verifier contract replaced by the TaskBoard admin | New attested tasks point at a different registry | The `verifier` parameter is timelocked; in-flight tasks and coalitions keep the snapshotted address |
