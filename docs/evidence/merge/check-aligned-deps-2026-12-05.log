@@ -1,0 +1,578 @@
+== TypeScript: typecheck
+
+> muster@0.1.0 typecheck .
+> tsc --noEmit -p tsconfig.json
+
+== TypeScript: tests (embedded PGlite)
+
+> muster@0.1.0 test .
+> node --test "packages/*/test/*.test.ts" "packages/*/src/**/*.test.ts" "services/*/src/**/*.test.ts"
+
+✔ scrape -> analyse -> format pipeline produces a consistent report (199.05332ms)
+✔ scrape fails loudly on an empty or broken source (15030.612842ms)
+✔ amount helpers round-trip without floating point (9.210835ms)
+✔ the request is a well-formed Messages API call for the current default model (306.835647ms)
+✔ a good response becomes an artifact labelled as LLM output, with code-computed figures (36.896491ms)
+✔ thinking blocks before the text are skipped, and a fallback model is reported as the one that answered (27.016323ms)
+✔ a refusal is detected from stop_reason before any content is read (23.684144ms)
+✔ truncated and malformed output is rejected, not delivered (132.928027ms)
+✔ API errors are classified; transient ones are retried and permanent ones are not (123.42957ms)
+✔ a server that does not answer in time is a timeout, and an unreachable one a connection error (959.105662ms)
+✔ engine selection: no key means the deterministic engine and no request at all (30.213523ms)
+✔ when the LLM cannot be used the agent still delivers, and never passes the template off as LLM output (68.668223ms)
+✔ price_only picks the cheapest bid per subtask with deterministic tie-breaks (12.437656ms)
+✔ reputation-weighted selection changes the winner versus price-only (reproducible demo) (3.250424ms)
+✔ weight 0 degenerates to price-only and weights are validated (3.374007ms)
+✔ weighted comparison is exact for prices beyond float precision (1.230286ms)
+✔ manual rule honours picks by bid id or bidder and rejects invalid picks (3.006555ms)
+✔ a subtask without bids cannot be staffed, and custom rules plug in (3.070793ms)
+✔ shapley: textbook glove game (7.837563ms)
+✔ shapley: symmetric players get equal shares and additive games return stand-alone values (4.809759ms)
+✔ shapley: shares always sum to exactly 10,000 (randomised) (306.934046ms)
+✔ shapley: commitment is canonical and declarations are validated (6.998416ms)
+✔ selection rankings match the cross-language vector file the contracts are tested against (30.675704ms)
+✔ rules map to and from their on-chain commitment without rounding (3.219038ms)
+✔ quote message has the documented layout (18.953147ms)
+✔ quote message distinguishes disclosed from committed-only (2.939247ms)
+✔ signature is bound to every field and to the context (459.052054ms)
+✔ commitments (4.446282ms)
+✔ parseQuote validates untrusted input (8.150594ms)
+✔ sealed boxes round-trip and are bound to their context (19.288619ms)
+✔ key binding ties an encryption key to a measurement and issuer (76.896023ms)
+✔ measurement depends on runtime, bundle and parameters (2.770296ms)
+✔ bid commitment matches the vector asserted by the contracts (contracts/tests/tests/vectors.rs) (18.001525ms)
+✔ bid commitment binds every field, including bidder and task (172.963534ms)
+✔ split helpers mirror the contract rules (7.753394ms)
+✔ SaltStore persists the salt before the bid id is known and survives a restart (7.36571ms)
+✔ call builders encode contract arguments in the shape Soroban expects (16.394411ms)
+✔ decoders reshape contract values into typed views (1.871523ms)
+✔ contract errors are decoded by name (1.769176ms)
+✔ hashing is canonical, and key files are private (11.521912ms)
+✔ multisig: signatures are collected separately, verified, and counted against the threshold (552.545559ms)
+✔ selection rules, consent calls and parameters encode to what the contracts expect (7.56163ms)
+✔ the full event stream of a coalition projects into the PRD data model (17461.705403ms)
+✔ ingestion is idempotent: replaying an event changes nothing (150.855797ms)
+✔ SEP-10: a signed challenge yields a JWT; everything else is refused (1235.654953ms)
+✔ SEP-10: signatures are checked against the account's real signers and thresholds (1540.529402ms)
+✔ SEP-10: an account that does not exist yet authenticates with its master key only (228.188493ms)
+✔ SEP-10: home domain, web auth domain, memo, muxed accounts and client domains (552.991801ms)
+✔ SEP-10: challenges expire, and stellar.toml advertises the endpoint and signing key (72.072472ms)
+✔ state-changing endpoints require authentication and validate their input (240.778614ms)
+✔ webhooks are HMAC-signed, retried on failure, and filtered by subscription (228.653968ms)
+✔ credit score is in range, deterministic, and moves the right way (7.782611ms)
+✔ credit output is a 4-byte big-endian score (2.217653ms)
+✔ credit rejects malformed inputs and parameters (3.084649ms)
+✔ arb signal buys cheap and sells dear when the edge clears the threshold (1.741127ms)
+✔ arb signal holds when the edge is too thin or nothing can be traded (3.296369ms)
+✔ arb output is canonical JSON and rejects malformed markets (11.323822ms)
+✔ bundle hash covers every byte of the workload code (24.364685ms)
+✔ params commitment is order-independent and value-sensitive (2.834385ms)
+✔ refuses a vendor label that could pass for real hardware (6.941992ms)
+✔ identity is self-consistent and always marked simulated (405.500644ms)
+✔ two vendors have distinct measurements and issuer keys for the same workload (47.540799ms)
+✔ changing the private parameters changes the measurement (59.662966ms)
+✔ disclosed workload: signed quote carries the score and its hash (114.036234ms)
+✔ committed-only workload: output only leaves sealed to the reply key (48.025474ms)
+✔ inputs sealed for another enclave, workload or subject are refused (66.294955ms)
+✔ DCAP: a recorded hardware TDX quote verifies against its Intel collateral (1937.188246ms)
+✔ DCAP: altered report data, expired collateral and unaccepted TCB levels are refused (2052.834788ms)
+✔ phala adapter (in-repo MOCK guest agent): identity is accepted only with consistent TDX evidence (178.234159ms)
+✔ phala adapter (in-repo MOCK guest agent): both workloads execute end to end (289.110273ms)
+✔ phala adapter (in-repo MOCK guest agent): a restart or the KMS key source changes the measurement (116.872976ms)
+✔ phala adapter (in-repo MOCK guest agent): hardware mode refuses anything that is not a verifying quote (107.705359ms)
+✔ acurast adapter (MOCK processor runtime): mailbox round trip, both workloads (763.661666ms)
+✔ acurast adapter: the real vendor is refused without a chain reader, and checked with one (79.008918ms)
+✔ a proposal describes exactly the call its authorization entry commits to (70.82492ms)
+✔ summary fields that disagree with the signed entry are refused (47.236074ms)
+✔ signatures verify per signer and assemble sorted, without duplicates (421.637257ms)
+✔ weights: unknown and repeated signers add nothing (4.572121ms)
+✔ schema is plain Postgres SQL covering the PRD data model (9841.965082ms)
+✔ endpoints require the right bearer token (76.208954ms)
+✔ admin registers workloads and measurements; state follows the timelock (495.591289ms)
+✔ multisig admin: a proposal is submitted only with signatures that reach the threshold (314.727982ms)
+✔ disclosed execution: sealed input in, verified attestation out (98.937272ms)
+✔ plaintext inputs and malformed requests are refused (48.443381ms)
+✔ an input the enclave cannot open fails the execution without touching the chain (36.568196ms)
+✔ committed-only execution via input_ref returns only a sealed reply (101.543351ms)
+✔ relayed quotes: replay and forgery are rejected and recorded (89.789657ms)
+✔ incident: revocation writes incident_log, fires webhooks, isolates the measurement (234.056741ms)
+✔ monitor: an out-of-band on-chain revocation opens an incident (62.110079ms)
+✔ all five webhook event types were delivered with valid signatures (1.048903ms)
+✔ webhook signatures: tampering, wrong secret and stale timestamps fail (0.868495ms)
+✔ webhook delivery retries and records the outcome (64.662524ms)
+✔ adapter specs: simulators keep a sim- label, real vendors are refused unless they can verify (22.550297ms)
+✔ config refuses mainnet and weak tokens; chain helpers encode correctly (7.638939ms)
+ℹ tests 94
+ℹ suites 0
+ℹ pass 94
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45262.697655
+== TypeScript: tests on Postgres (TEST_DATABASE_URL)
+
+> muster@0.1.0 test:pg .
+> node --test --test-concurrency=1 packages/server/test/server.test.ts services/relay/src/relay.test.ts
+
+✔ the full event stream of a coalition projects into the PRD data model (1982.758839ms)
+✔ ingestion is idempotent: replaying an event changes nothing (34.984515ms)
+✔ SEP-10: a signed challenge yields a JWT; everything else is refused (649.436907ms)
+✔ SEP-10: signatures are checked against the account's real signers and thresholds (952.360119ms)
+✔ SEP-10: an account that does not exist yet authenticates with its master key only (210.346073ms)
+✔ SEP-10: home domain, web auth domain, memo, muxed accounts and client domains (391.297734ms)
+✔ SEP-10: challenges expire, and stellar.toml advertises the endpoint and signing key (59.162864ms)
+✔ state-changing endpoints require authentication and validate their input (205.07851ms)
+✔ webhooks are HMAC-signed, retried on failure, and filtered by subscription (224.259841ms)
+✔ schema is plain Postgres SQL covering the PRD data model (1453.526867ms)
+✔ endpoints require the right bearer token (74.830878ms)
+✔ admin registers workloads and measurements; state follows the timelock (575.61265ms)
+✔ multisig admin: a proposal is submitted only with signatures that reach the threshold (471.132787ms)
+✔ disclosed execution: sealed input in, verified attestation out (133.708817ms)
+✔ plaintext inputs and malformed requests are refused (65.54843ms)
+✔ an input the enclave cannot open fails the execution without touching the chain (51.064733ms)
+✔ committed-only execution via input_ref returns only a sealed reply (197.4914ms)
+✔ relayed quotes: replay and forgery are rejected and recorded (145.710169ms)
+✔ incident: revocation writes incident_log, fires webhooks, isolates the measurement (968.078881ms)
+✔ monitor: an out-of-band on-chain revocation opens an incident (168.038462ms)
+✔ all five webhook event types were delivered with valid signatures (1.920202ms)
+✔ webhook signatures: tampering, wrong secret and stale timestamps fail (2.004887ms)
+✔ webhook delivery retries and records the outcome (138.693207ms)
+✔ adapter specs: simulators keep a sim- label, real vendors are refused unless they can verify (15.773672ms)
+✔ config refuses mainnet and weak tokens; chain helpers encode correctly (7.757111ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15689.779114
+== Rust: format
+== Rust: clippy
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.16s
+== Rust: contract tests (11 crates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.87s
+     Running unittests src/lib.rs (target/debug/deps/attestation_verifier-ba1567049781c53d)
+
+running 33 tests
+test test::disclosure_mode_is_enforced ... ok
+test test::attestation_expires_relative_to_quote_time_not_verification_time ... ok
+test test::inv1_revocation_flips_status_of_already_verified_attestations ... ok
+test test::an_older_quote_cannot_replace_a_newer_one ... ok
+test test::inv1_revoked_measurement_never_verifies ... ok
+test test::inv1_revoked_measurement_cannot_be_reregistered ... ok
+test test::inv2_nonce_reuse_with_fresh_signature_is_still_a_replay ... ok
+test test::inv1_revoked_issuer_key_stops_all_its_measurements ... ok
+test test::inv3_freshness_window_can_shrink_but_not_grow ... ok
+test test::inv3_measurement_is_untrusted_until_the_timelock_elapses ... ok
+test test::inv2_nonces_are_scoped_per_measurement ... ok
+test test::inv2_same_quote_verifies_at_most_once ... ok
+test test::inv3_pending_measurement_can_be_revoked_and_never_becomes_trusted ... ok
+test test::inv3_revocation_takes_effect_in_the_same_ledger ... ok
+test test::inv3_timelock_is_fixed_at_construction_and_readable ... ok
+test test::inv4_verify_authorizes_nothing_beyond_itself ... ok
+test test::inv5_measurement_is_bound_to_its_workload ... ok
+test test::privileged_calls_require_a_signature_not_just_the_right_address ... ok
+test test::signed_message_matches_the_cross_language_vector ... ok
+test test::roles_are_enforced_by_address ... ok
+test test::signature_is_bound_to_workload_verifier_and_issuer ... ok
+test test::unknown_workloads_and_measurements_are_rejected ... ok
+test test::stale_and_future_quotes_are_rejected ... ok
+test test::verifies_a_committed_only_quote_and_checks_the_reveal ... ok
+test test::tampering_with_any_signed_field_fails_verification ... ok
+test test::inv5_independent_issuers_coexist_and_fail_independently ... ok
+test test::verifies_a_disclosed_quote_and_exposes_it ... ok
+test test_props::revoked_is_forever ... ok
+test test_props::t0_is_far_enough_from_zero_for_negative_offsets ... ok
+test test_props::freshness_window_is_exact ... ok
+test test_props::single_bit_flips_never_verify ... ok
+test test_props::state_machine_matches_model has been running for over 60 seconds
+test test_props::timelock_is_exact ... ok
+test test_props::state_machine_matches_model ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 74.48s
+
+     Running unittests src/lib.rs (target/debug/deps/credit_pool-fc40621589d9ed56)
+
+running 8 tests
+test test::enforces_score_floor_and_limit ... ok
+test test::cannot_lend_more_than_it_holds_and_needs_borrower_auth ... ok
+test test::lends_against_a_fresh_verified_score ... ok
+test test::one_attestation_funds_at_most_one_loan ... ok
+test test::refuses_an_expired_score ... ok
+test test::refuses_without_an_attestation ... ok
+test test::refuses_a_score_from_a_revoked_measurement_until_reattested ... ok
+test test::rejects_malformed_disclosed_outputs ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_bid_registry-2e51ae45b31c4d42)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_coalition_escrow-3c5871489b1e7466)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_coalition_lifecycle-d8d788a1386bf666)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_common-7c0b7dd5ea37196a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_reputation_bridge-4f662dd5d89c5392)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_task_board-550caf3123e791ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/muster_tests-3648b83610fec039)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/admin.rs (target/debug/deps/admin-5572b172ad698203)
+
+running 6 tests
+test parameter_changes_are_timelocked ... ok
+test admin_handover_is_timelocked_and_cancellable ... ok
+test invalid_or_unknown_parameters_are_rejected ... ok
+test wiring_is_one_shot ... ok
+test task_posting_validates_its_inputs ... ok
+test a_parameter_change_never_alters_an_in_flight_coalition_or_task ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s
+
+     Running tests/adversarial.rs (target/debug/deps/adversarial-d142157aea031d58)
+
+running 14 tests
+test bid_ids_depend_only_on_task_subtask_and_bidder ... ok
+test copied_commitment_cannot_be_opened_by_the_copier ... ok
+test award_must_cover_every_subtask_exactly_once_with_this_tasks_bids ... ok
+test dispute_on_one_member_does_not_delay_the_others_and_arbiter_is_bounded ... ok
+test funding_must_name_exactly_the_award_winners ... ok
+test arbiter_cannot_touch_undisputed_funds_or_rule_after_expiry ... ok
+test every_user_action_requires_the_actors_authorisation ... ok
+test late_reveal_is_rejected_and_the_bond_is_forfeited ... ok
+test non_revealing_bidder_forfeits_but_cancelled_task_returns_bonds ... ok
+test reveal_validity_checks ... ok
+test only_the_member_can_submit_and_only_the_requester_can_confirm ... ok
+test non_delivery_is_refundable_only_through_a_dispute_after_the_deadline ... ok
+test silent_requester_cannot_hold_payout_hostage ... ok
+test sybil_bidders_are_stopped_by_a_reputation_floor_and_pay_bonds_without_one ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.68s
+
+     Running tests/consent.rs (target/debug/deps/consent-9fc20957484af9bb)
+
+running 8 tests
+test a_member_below_its_bid_must_accept_before_the_coalition_forms ... ok
+test invariant_6_still_holds_once_formed_and_consent_cannot_be_forged ... ok
+test a_decline_returns_the_deposit_and_the_task_can_be_funded_on_terms_everyone_agreed ... ok
+test silence_past_the_acceptance_deadline_returns_the_deposit_to_the_requester ... ok
+test pause_never_blocks_acceptance_or_the_refund ... ok
+test the_fast_path_is_subject_to_the_same_consent_rule ... ok
+test the_acceptance_window_is_a_timelocked_parameter_snapshotted_at_funding ... ok
+test consent_is_required_exactly_for_members_below_their_bid ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.03s
+
+     Running tests/invariants.rs (target/debug/deps/invariants-984ce22cf3a9fac8)
+
+running 8 tests
+test invariant_2_reveal_must_match_commitment ... ok
+test invariant_1_no_award_without_closed_bid_window ... ok
+test invariant_3_escrow_funds_exactly_the_committed_shares ... ok
+test invariant_4_member_paid_at_most_once ... ok
+test invariant_6_requester_cannot_reclaim_funded_escrow ... ok
+test invariant_5_dispute_freezes_only_the_disputed_share ... ok
+test invariant_8_dissolve_requires_full_settlement ... ok
+test invariant_7_pause_blocks_only_new_business ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.25s
+
+     Running tests/lifecycle.rs (target/debug/deps/lifecycle-da4bc4dc7fc2b222)
+
+running 3 tests
+test fast_path_split_method_is_inferred_and_shares_are_validated ... ok
+test fast_path_forms_funds_and_settles_in_three_ledgers ... ok
+test fast_coalitions_keep_every_escrow_safeguard ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+     Running tests/properties.rs (target/debug/deps/properties-40278f64c42e44f8)
+
+running 5 tests
+test proportional_bps_sum_to_ten_thousand ... ok
+test split_helpers_conserve_value ... ok
+test only_the_committed_opening_reveals ... ok
+test funding_is_exact_for_any_split ... ok
+test random_action_sequences_conserve_funds has been running for over 60 seconds
+test random_action_sequences_conserve_funds ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 113.35s
+
+     Running tests/reputation.rs (target/debug/deps/reputation-6509d9e4a3f27a59)
+
+running 6 tests
+test identity_link_requires_ownership_of_the_8004_agent ... ok
+test only_wired_attestors_can_attest_and_wiring_is_one_shot ... ok
+test native_log_records_outcomes_and_scores ... ok
+test attestations_are_mirrored_into_8004_for_agents_that_opted_in ... ok
+test a_broken_external_registry_never_blocks_a_payout ... ok
+test score_is_clamped_and_penalises_failures ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+
+     Running tests/selection.rs (target/debug/deps/selection-3304c7b48e790949)
+
+running 6 tests
+test comparator_matches_the_engine_vectors ... ok
+test a_committed_rule_cannot_be_dodged_by_calling_the_registry_directly ... ok
+test manual_tasks_are_labelled_and_unverified_and_rules_are_validated_at_posting ... ok
+test ties_break_on_eta_then_on_the_lower_bid_id ... ok
+test award_must_follow_the_committed_price_only_rule ... ok
+test weighted_rule_uses_the_native_reputation_recorded_when_the_bid_was_committed ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+
+     Running tests/vectors.rs (target/debug/deps/vectors-318bad09fe73bbd1)
+
+running 2 tests
+test validation_request_hash_matches_the_sdk_vector ... ok
+test bid_commitment_matches_the_sdk_vector ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/signal_settlement-32f77fb74817020c)
+
+running 5 tests
+test test::a_different_output_or_salt_cannot_be_revealed ... ok
+test test::reveal_needs_a_commitment_and_happens_once ... ok
+test test::reveal_opens_the_attested_commitment ... ok
+test test::reveal_flags_a_measurement_revoked_in_the_meantime ... ok
+test test::reveal_requires_the_subject_to_authorize ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running unittests src/lib.rs (target/debug/deps/verifier_interface-4b7fda52714185fc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== Rust: Wasm build
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/task-board/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling muster-common v0.1.0 (./contracts/common)
+   Compiling muster-task-board v0.1.0 (./contracts/task-board)
+    Finished `release` profile [optimized] target(s) in 6.61s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/muster_task_board.wasm (32900 bytes)
+    Wasm Hash: a730280a6f0e801c19564985bdb151b51f484d394d4fcc075fe0623cf97f07a2
+    Wasm Size: 32900 bytes
+    Exported Functions: 21 found
+      • __constructor
+      • apply_param
+      • award
+      • cancel
+      • cancel_param
+      • close_bidding
+      • get_param
+      • get_task
+      • mark_funded
+      • pause
+      • paused
+      • pending_param
+      • post_fast
+      • post_task
+      • post_task_decomposed
+      • post_task_ruled
+      • propose_param
+      • set_exec_status
+      • task_count
+      • unpause
+      • wire
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/bid-registry/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling muster-bid-registry v0.1.0 (./contracts/bid-registry)
+    Finished `release` profile [optimized] target(s) in 2.69s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/muster_bid_registry.wasm (33039 bytes)
+    Wasm Hash: ab589263431caf15305736401f4859d55b31c185f0b1237b1ddf2c77aec3fc97
+    Wasm Size: 33039 bytes
+    Exported Functions: 15 found
+      • __constructor
+      • apply_param
+      • bid_id
+      • bids_for_task
+      • cancel_param
+      • commit_bid
+      • compute_commitment
+      • get_bid
+      • get_param
+      • pending_param
+      • propose_param
+      • record_winners
+      • reveal_bid
+      • rule_winners
+      • sweep_unrevealed
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/coalition-escrow/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling muster-coalition-escrow v0.1.0 (./contracts/coalition-escrow)
+    Finished `release` profile [optimized] target(s) in 3.87s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/muster_coalition_escrow.wasm (53290 bytes)
+    Wasm Hash: 55df0766d87d99928b55fb9747c8dc8c903f8a49027da83c6f5803850fdc2c25
+    Wasm Size: 53290 bytes
+    Exported Functions: 24 found
+      • __constructor
+      • abort_unformed
+      • accept_split
+      • apply_param
+      • auto_release
+      • cancel_param
+      • coalition_count
+      • confirm_milestone
+      • decline_split
+      • dispute
+      • dissolve
+      • expire_dispute
+      • fund
+      • get_coalition
+      • get_dispute
+      • get_param
+      • pause
+      • paused
+      • pending_param
+      • propose_param
+      • resolve_dispute
+      • submit_milestone
+      • submit_with_evidence
+      • unpause
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/coalition-lifecycle/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling muster-coalition-lifecycle v0.1.0 (./contracts/coalition-lifecycle)
+    Finished `release` profile [optimized] target(s) in 2.10s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/muster_coalition_lifecycle.wasm (19986 bytes)
+    Wasm Hash: 82537a37ee5517f43e57accbd51100877298b016e661828e57e03e7228e630ef
+    Wasm Size: 19986 bytes
+    Exported Functions: 8 found
+      • __constructor
+      • apply_param
+      • cancel_param
+      • fast_form_and_execute
+      • fast_settle
+      • get_param
+      • pending_param
+      • propose_param
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/reputation-bridge/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling muster-reputation-bridge v0.1.0 (./contracts/reputation-bridge)
+    Finished `release` profile [optimized] target(s) in 2.22s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/muster_reputation_bridge.wasm (19698 bytes)
+    Wasm Hash: 24b954e2b2b0387fd72ec514985d733ab35fd472bf7616a228dfc10deac3f710
+    Wasm Size: 19698 bytes
+    Exported Functions: 17 found
+      • __constructor
+      • agent_record
+      • apply_param
+      • attest
+      • attestation
+      • attestation_count
+      • cancel_param
+      • external_summary
+      • get_param
+      • is_attestor
+      • link_identity
+      • linked_agent_id
+      • pending_param
+      • propose_param
+      • request_hash
+      • score
+      • wire
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/attestation-verifier/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling verifier-interface v0.1.0 (./contracts/verifier-interface)
+   Compiling attestation-verifier v0.1.0 (./contracts/attestation-verifier)
+    Finished `release` profile [optimized] target(s) in 3.33s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/attestation_verifier.wasm (22613 bytes)
+    Wasm Hash: c040c0c99de827a630c54d86ec09720b69e4b06158310f58942b2aaa6ea2f587
+    Wasm Size: 22613 bytes
+    Exported Functions: 17 found
+      • __constructor
+      • check_reveal
+      • config
+      • issuer_revoked
+      • latest
+      • latest_valid
+      • measurement
+      • measurements
+      • register_measurement
+      • register_workload
+      • revoke_issuer
+      • revoke_measurement
+      • set_pauser
+      • shorten_window
+      • status
+      • verify
+      • workload
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/credit-pool/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling credit-pool v0.1.0 (./contracts/credit-pool)
+    Finished `release` profile [optimized] target(s) in 1.90s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/credit_pool.wasm (12658 bytes)
+    Wasm Hash: 817e77e36e812cb31b26bc61de12c28df1ed96a224f059580cce80e5db11180b
+    Wasm Size: 12658 bytes
+    Exported Functions: 8 found
+      • __constructor
+      • borrow
+      • config
+      • credit_limit
+      • deposit
+      • liquidity
+      • loan
+      • repay
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/signal-settlement/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling signal-settlement v0.1.0 (./contracts/signal-settlement)
+    Finished `release` profile [optimized] target(s) in 1.53s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/signal_settlement.wasm (6597 bytes)
+    Wasm Hash: 6b4b41b681097a96c66f9fe0c4f8f2ac5e91641fb21c9ca612233a035a1b7d95
+    Wasm Size: 6597 bytes
+    Exported Functions: 3 found
+      • __constructor
+      • reveal
+      • revealed
+✅ Build Complete
+
+== all checks passed

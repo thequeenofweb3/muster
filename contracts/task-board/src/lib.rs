@@ -205,12 +205,21 @@ impl TaskBoard {
         admin::init(&e, &admin, &pauser, timelock_delay_secs);
         admin::set_param(&e, &REVEAL_SECS, &ParamValue::Num(reveal_secs as i128));
         admin::set_param(&e, &BID_BOND, &ParamValue::Num(bid_bond));
-        admin::set_param(&e, &MIN_WINDOW, &ParamValue::Num(min_bid_window_secs as i128));
+        admin::set_param(
+            &e,
+            &MIN_WINDOW,
+            &ParamValue::Num(min_bid_window_secs as i128),
+        );
     }
 
     /// One-shot wiring of the sibling contracts (they are deployed after
     /// TaskBoard, so their addresses cannot be constructor arguments).
-    pub fn wire(e: Env, bid_registry: Address, escrow: Address, lifecycle: Address) -> Result<(), Error> {
+    pub fn wire(
+        e: Env,
+        bid_registry: Address,
+        escrow: Address,
+        lifecycle: Address,
+    ) -> Result<(), Error> {
         admin::require_admin(&e)?;
         admin::mark_wired(&e)?;
         admin::set_param(&e, &BID_REGISTRY, &ParamValue::Addr(bid_registry));
@@ -412,7 +421,12 @@ impl TaskBoard {
     /// excluded by awarding before it had the chance to reveal. Unless the
     /// task's committed rule is `Manual`, the BidRegistry recomputes the
     /// rule over the revealed bids and rejects any other choice.
-    pub fn award(e: Env, requester: Address, task_id: u64, winning_bid_ids: Vec<u64>) -> Result<(), Error> {
+    pub fn award(
+        e: Env,
+        requester: Address,
+        task_id: u64,
+        winning_bid_ids: Vec<u64>,
+    ) -> Result<(), Error> {
         requester.require_auth();
         let mut task = load(&e, task_id)?;
         if task.requester != requester {

@@ -2,7 +2,12 @@
   "name": "@umbra/protocol",
   "private": true,
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@stellar/stellar-sdk": "^17.2.1" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
 }

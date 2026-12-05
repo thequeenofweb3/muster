@@ -142,7 +142,13 @@ impl ReputationBridge {
     }
 
     /// Record a coalition outcome for `agent`. Only wired attestors may call.
-    pub fn attest(e: Env, caller: Address, coalition_id: u64, agent: Address, outcome: Outcome) -> Result<(), Error> {
+    pub fn attest(
+        e: Env,
+        caller: Address,
+        coalition_id: u64,
+        agent: Address,
+        outcome: Outcome,
+    ) -> Result<(), Error> {
         caller.require_auth();
         if !e
             .storage()
@@ -232,7 +238,10 @@ impl ReputationBridge {
     }
 
     pub fn is_attestor(e: Env, addr: Address) -> bool {
-        e.storage().instance().get(&DataKey::Attestor(addr)).unwrap_or(false)
+        e.storage()
+            .instance()
+            .get(&DataKey::Attestor(addr))
+            .unwrap_or(false)
     }
 
     /// The request hash an agent must use in its 8004 `validation_request`

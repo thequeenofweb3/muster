@@ -45,7 +45,9 @@ pub fn init(e: &Env, admin: &Address, pauser: &Address, timelock_delay_secs: u64
 
 /// Set a parameter directly. Only for constructors.
 pub fn set_param(e: &Env, key: &Symbol, value: &ParamValue) {
-    e.storage().instance().set(&CoreKey::Param(key.clone()), value);
+    e.storage()
+        .instance()
+        .set(&CoreKey::Param(key.clone()), value);
 }
 
 pub fn param(e: &Env, key: &Symbol) -> Option<ParamValue> {
@@ -119,7 +121,9 @@ pub fn apply(e: &Env, key: &Symbol) -> Result<ParamValue, Error> {
         return Err(Error::TimelockNotElapsed);
     }
     set_param(e, key, &p.value);
-    e.storage().instance().remove(&CoreKey::Pending(key.clone()));
+    e.storage()
+        .instance()
+        .remove(&CoreKey::Pending(key.clone()));
     Ok(p.value)
 }
 
@@ -128,7 +132,9 @@ pub fn cancel(e: &Env, key: &Symbol) -> Result<(), Error> {
     if pending(e, key).is_none() {
         return Err(Error::NoPendingChange);
     }
-    e.storage().instance().remove(&CoreKey::Pending(key.clone()));
+    e.storage()
+        .instance()
+        .remove(&CoreKey::Pending(key.clone()));
     Ok(())
 }
 
@@ -139,7 +145,10 @@ pub fn set_paused(e: &Env, paused: bool) -> Result<(), Error> {
 }
 
 pub fn is_paused(e: &Env) -> bool {
-    e.storage().instance().get(&CoreKey::Paused).unwrap_or(false)
+    e.storage()
+        .instance()
+        .get(&CoreKey::Paused)
+        .unwrap_or(false)
 }
 
 pub fn require_not_paused(e: &Env) -> Result<(), Error> {

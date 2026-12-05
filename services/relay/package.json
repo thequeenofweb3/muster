@@ -2,7 +2,18 @@
   "name": "@umbra/relay",
   "private": true,
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@umbra/protocol": "workspace:*", "@umbra/workloads": "workspace:*", "@stellar/stellar-sdk": "^17.2.1", "@electric-sql/pglite": "^0.5.8", "pg": "^8.13.0", "fastify": "^5.0.0", "@phala/dcap-qvl": "0.6.5" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@umbra/protocol": "workspace:*",
+    "@umbra/workloads": "workspace:*",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@electric-sql/pglite": "^0.5.8",
+    "pg": "^8.13.0",
+    "fastify": "^5.0.0",
+    "@phala/dcap-qvl": "0.6.5"
+  }
 }

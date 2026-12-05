@@ -59,7 +59,14 @@ struct Model {
 
 impl Model {
     /// Mirrors the order of checks in `AttestationVerifier::verify`.
-    fn expect(&self, now: u64, issuer: usize, nonce: u8, ts: u64, subject: usize) -> Result<(), Error> {
+    fn expect(
+        &self,
+        now: u64,
+        issuer: usize,
+        nonce: u8,
+        ts: u64,
+        subject: usize,
+    ) -> Result<(), Error> {
         let m = &self.issuers[issuer];
         let trusted_from = m.trusted_from.ok_or(Error::MeasurementNotFound)?;
         if m.revoked {
@@ -133,7 +140,12 @@ fn run(ops: &[Op]) -> Result<(), TestCaseError> {
                 }
             }
             Op::Advance(dt) => c.advance(dt),
-            Op::Verify { issuer, nonce, offset, subject } => {
+            Op::Verify {
+                issuer,
+                nonce,
+                offset,
+                subject,
+            } => {
                 let ts = (now as i64 + offset) as u64;
                 let quote = issuers[issuer].disclosed_quote(
                     &c.e,
@@ -292,6 +304,7 @@ proptest! {
 }
 
 #[test]
+#[allow(clippy::assertions_on_constants)]
 fn t0_is_far_enough_from_zero_for_negative_offsets() {
     assert!(T0 > 1_000_000);
 }

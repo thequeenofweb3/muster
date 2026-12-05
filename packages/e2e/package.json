@@ -1,8 +1,17 @@
 {
   "name": "@muster/e2e",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@stellar/stellar-sdk": "^17.4.0", "@muster/sdk": "workspace:*", "@muster/engine": "workspace:*", "@muster/server": "workspace:*", "@muster/agents": "workspace:*" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@muster/sdk": "workspace:*",
+    "@muster/engine": "workspace:*",
+    "@muster/server": "workspace:*",
+    "@muster/agents": "workspace:*"
+  }
 }

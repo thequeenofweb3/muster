@@ -190,7 +190,11 @@ pub fn quote_message(
     msg.append(&quote.nonce.clone().into());
     msg.extend_from_array(&quote.ts.to_be_bytes());
     msg.append(&quote.output_commitment.clone().into());
-    msg.push_back(if quote.output_disclosed.is_some() { 1 } else { 0 });
+    msg.push_back(if quote.output_disclosed.is_some() {
+        1
+    } else {
+        0
+    });
     msg
 }
 

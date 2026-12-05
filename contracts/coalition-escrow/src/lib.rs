@@ -5,7 +5,7 @@
 //! Funds leave the escrow only through:
 //!   * `confirm_milestone`  — the requester accepts a submitted milestone;
 //!   * `auto_release`       — anyone, once the requester has been silent for
-//!                            the coalition's auto-release timeout;
+//!     the coalition's auto-release timeout;
 //!   * `resolve_dispute` / `expire_dispute` — and then only the disputed
 //!     member's share plus the dispute bond.
 //!
@@ -33,8 +33,8 @@ use muster_common::{
     MilestoneStatus, Outcome, SplitMethod, TaskStatus, BPS,
 };
 use soroban_sdk::{
-    contract, contractevent, contractimpl, contracttype, symbol_short, token, Address, BytesN,
-    Env, Symbol, Vec,
+    contract, contractevent, contractimpl, contracttype, symbol_short, token, Address, BytesN, Env,
+    Symbol, Vec,
 };
 
 pub const TASK_BOARD: Symbol = symbol_short!("taskboard");
@@ -230,7 +230,9 @@ fn abort(e: &Env, c: &mut Coalition, declined_by: Option<Address>) -> Result<(),
     c.status = CoalitionStatus::Aborted;
     c.refunded = c.funded_amount;
     save(e, c);
-    e.storage().persistent().remove(&DataKey::Forming(c.task_id));
+    e.storage()
+        .persistent()
+        .remove(&DataKey::Forming(c.task_id));
     token::Client::new(e, &c.asset).transfer(
         &e.current_contract_address(),
         &c.requester,
@@ -265,7 +267,11 @@ fn sync_status(e: &Env, c: &mut Coalition) -> Result<(), Error> {
         CoalitionStatus::Disputed
     } else if c.members.iter().all(|m| is_settled(&m)) {
         CoalitionStatus::Complete
-    } else if c.members.iter().all(|m| m.status == MilestoneStatus::Pending) {
+    } else if c
+        .members
+        .iter()
+        .all(|m| m.status == MilestoneStatus::Pending)
+    {
         CoalitionStatus::Funded
     } else {
         CoalitionStatus::Executing
@@ -407,9 +413,17 @@ impl CoalitionEscrow {
         admin::set_param(&e, &BRIDGE, &ParamValue::Addr(reputation_bridge));
         admin::set_param(&e, &ARBITER, &ParamValue::Addr(arbiter));
         admin::set_param(&e, &AUTO_SECS, &ParamValue::Num(auto_release_secs as i128));
-        admin::set_param(&e, &DISPUTE_SECS, &ParamValue::Num(dispute_expiry_secs as i128));
+        admin::set_param(
+            &e,
+            &DISPUTE_SECS,
+            &ParamValue::Num(dispute_expiry_secs as i128),
+        );
         admin::set_param(&e, &BOND_BPS, &ParamValue::Num(dispute_bond_bps as i128));
-        admin::set_param(&e, &GRACE_SECS, &ParamValue::Num(delivery_grace_secs as i128));
+        admin::set_param(
+            &e,
+            &GRACE_SECS,
+            &ParamValue::Num(delivery_grace_secs as i128),
+        );
         admin::set_param(&e, &ACCEPT_SECS, &ParamValue::Num(accept_secs as i128));
     }
 
@@ -552,7 +566,7 @@ impl CoalitionEscrow {
         };
         token::Client::new(&e, &coalition.asset).transfer(
             &requester,
-            &e.current_contract_address(),
+            e.current_contract_address(),
             &total,
         );
         save(&e, &coalition);
@@ -626,7 +640,9 @@ impl CoalitionEscrow {
             c.members = roster;
             c.formed_at = now;
             c.status = CoalitionStatus::Funded;
-            e.storage().persistent().remove(&DataKey::Forming(c.task_id));
+            e.storage()
+                .persistent()
+                .remove(&DataKey::Forming(c.task_id));
             TaskBoardClient::new(&e, &admin::addr(&e, &TASK_BOARD)?).mark_funded(&c.task_id, &c.id);
         }
         save(&e, &c);
@@ -651,7 +667,12 @@ impl CoalitionEscrow {
 
     /// A member that was committed less than it bid refuses. The coalition
     /// is aborted and the whole deposit returns to the requester at once.
-    pub fn decline_split(e: Env, agent: Address, coalition_id: u64, subtask_id: u64) -> Result<(), Error> {
+    pub fn decline_split(
+        e: Env,
+        agent: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+    ) -> Result<(), Error> {
         agent.require_auth();
         let mut c = load(&e, coalition_id)?;
         if c.status != CoalitionStatus::Forming {
@@ -681,7 +702,12 @@ impl CoalitionEscrow {
     }
 
     /// A member marks its subtask complete. Starts the auto-release clock.
-    pub fn submit_milestone(e: Env, agent: Address, coalition_id: u64, subtask_id: u64) -> Result<(), Error> {
+    pub fn submit_milestone(
+        e: Env,
+        agent: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+    ) -> Result<(), Error> {
         Self::submit(e, agent, coalition_id, subtask_id, None)
     }
 
@@ -699,7 +725,12 @@ impl CoalitionEscrow {
 
     /// The requester accepts a submitted milestone; the member's committed
     /// share is transferred immediately.
-    pub fn confirm_milestone(e: Env, requester: Address, coalition_id: u64, subtask_id: u64) -> Result<(), Error> {
+    pub fn confirm_milestone(
+        e: Env,
+        requester: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+    ) -> Result<(), Error> {
         requester.require_auth();
         let mut c = load(&e, coalition_id)?;
         if c.requester != requester {
@@ -710,7 +741,12 @@ impl CoalitionEscrow {
 
     /// Pay a submitted milestone after the requester has been silent for the
     /// coalition's auto-release timeout. Anyone can trigger it.
-    pub fn auto_release(e: Env, caller: Address, coalition_id: u64, subtask_id: u64) -> Result<(), Error> {
+    pub fn auto_release(
+        e: Env,
+        caller: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+    ) -> Result<(), Error> {
         caller.require_auth();
         let mut c = load(&e, coalition_id)?;
         let m = member_at(&c, subtask_id)?;
@@ -730,7 +766,13 @@ impl CoalitionEscrow {
     ///   milestone that is still pending after its delivery deadline
     ///   (non-delivery).
     /// * The member may dispute its own submitted milestone (non-payment).
-    pub fn dispute(e: Env, caller: Address, coalition_id: u64, subtask_id: u64, bond: i128) -> Result<u64, Error> {
+    pub fn dispute(
+        e: Env,
+        caller: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+        bond: i128,
+    ) -> Result<u64, Error> {
         caller.require_auth();
         let mut c = load(&e, coalition_id)?;
         if c.status == CoalitionStatus::Dissolved {
@@ -752,7 +794,7 @@ impl CoalitionEscrow {
         if bond < min_bond {
             return Err(Error::BondTooLow);
         }
-        token::Client::new(&e, &c.asset).transfer(&caller, &e.current_contract_address(), &bond);
+        token::Client::new(&e, &c.asset).transfer(&caller, e.current_contract_address(), &bond);
 
         let d = Dispute {
             id: next(&e, &DataKey::DisputeCount),
@@ -790,9 +832,15 @@ impl CoalitionEscrow {
     /// The coalition's arbiter settles an open dispute. The arbiter can only
     /// direct the disputed member's share and the dispute bond; nothing else
     /// in the escrow is reachable from here.
-    pub fn resolve_dispute(e: Env, arbiter: Address, dispute_id: u64, outcome: DisputeOutcome) -> Result<(), Error> {
+    pub fn resolve_dispute(
+        e: Env,
+        arbiter: Address,
+        dispute_id: u64,
+        outcome: DisputeOutcome,
+    ) -> Result<(), Error> {
         arbiter.require_auth();
-        let mut d: Dispute = get(&e, &DataKey::Dispute(dispute_id)).ok_or(Error::DisputeNotFound)?;
+        let mut d: Dispute =
+            get(&e, &DataKey::Dispute(dispute_id)).ok_or(Error::DisputeNotFound)?;
         let mut c = load(&e, d.coalition_id)?;
         if c.arbiter != arbiter {
             return Err(Error::NotArbiter);
@@ -860,7 +908,8 @@ impl CoalitionEscrow {
     ///   milestone returns to `Submitted` (so auto-release still applies) and
     ///   the bond goes to the requester.
     pub fn expire_dispute(e: Env, dispute_id: u64) -> Result<(), Error> {
-        let mut d: Dispute = get(&e, &DataKey::Dispute(dispute_id)).ok_or(Error::DisputeNotFound)?;
+        let mut d: Dispute =
+            get(&e, &DataKey::Dispute(dispute_id)).ok_or(Error::DisputeNotFound)?;
         if d.status != DisputeStatus::Open {
             return Err(Error::DisputeNotOpen);
         }
@@ -948,7 +997,10 @@ impl CoalitionEscrow {
     }
 
     pub fn coalition_count(e: Env) -> u64 {
-        e.storage().instance().get(&DataKey::CoalitionCount).unwrap_or(0)
+        e.storage()
+            .instance()
+            .get(&DataKey::CoalitionCount)
+            .unwrap_or(0)
     }
 
     // ------------------------------------------------- admin / pause / params

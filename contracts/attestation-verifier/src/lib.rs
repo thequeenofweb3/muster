@@ -108,7 +108,9 @@ pub struct AttestationVerified {
 pub struct AttestationVerifier;
 
 fn config(e: &Env) -> VerifierConfig {
-    e.storage().instance().extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
+    e.storage()
+        .instance()
+        .extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
     e.storage().instance().get(&DataKey::Config).unwrap()
 }
 
@@ -365,9 +367,8 @@ impl AttestationVerifier {
     ) -> Result<VerifiedAttestation, Error> {
         relay.require_auth();
 
-        let workload: WorkloadConfig =
-            get_persistent(&e, &DataKey::Workload(workload_tag.clone()))
-                .ok_or(Error::WorkloadNotFound)?;
+        let workload: WorkloadConfig = get_persistent(&e, &DataKey::Workload(workload_tag.clone()))
+            .ok_or(Error::WorkloadNotFound)?;
         let record: MeasurementRecord =
             get_persistent(&e, &DataKey::Measurement(quote.measurement.clone()))
                 .ok_or(Error::MeasurementNotFound)?;

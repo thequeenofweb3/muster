@@ -37,11 +37,19 @@ fn setup() -> Ctx {
     e.ledger().set_timestamp(T0);
     let admin = Address::generate(&e);
     let pauser = Address::generate(&e);
-    let verifier_id = e.register(AttestationVerifier, (admin.clone(), pauser.clone(), TIMELOCK));
+    let verifier_id = e.register(
+        AttestationVerifier,
+        (admin.clone(), pauser.clone(), TIMELOCK),
+    );
     let verifier = AttestationVerifierClient::new(&e, &verifier_id);
     verifier.register_workload(&admin, &tag(), &45, &Disclosure::CommittedOnly);
     let issuer = Issuer::new(4);
-    verifier.register_measurement(&admin, &issuer.measurement(&e), &issuer.public_key(&e), &tag());
+    verifier.register_measurement(
+        &admin,
+        &issuer.measurement(&e),
+        &issuer.public_key(&e),
+        &tag(),
+    );
     e.ledger().set_timestamp(T0 + TIMELOCK);
 
     let settlement_id = e.register(SignalSettlement, (verifier_id.clone(), tag()));
@@ -105,10 +113,7 @@ fn reveal_opens_the_attested_commitment() {
 fn a_different_output_or_salt_cannot_be_revealed() {
     let c = setup();
     let commitment = c.commit(1, SALT, SIGNAL);
-    let changed = Bytes::from_slice(
-        &c.e,
-        br#"{"pair":"XLM/USDC","side":"sell","size":"1500"}"#,
-    );
+    let changed = Bytes::from_slice(&c.e, br#"{"pair":"XLM/USDC","side":"sell","size":"1500"}"#);
     assert_eq!(
         c.settlement.try_reveal(&c.agent, &c.salt(), &changed),
         Err(Ok(SettlementError::RevealMismatch))
@@ -135,11 +140,8 @@ fn reveal_needs_a_commitment_and_happens_once() {
         Err(Ok(SettlementError::AlreadyRevealed))
     );
     assert_eq!(
-        c.settlement.try_reveal(
-            &c.agent,
-            &c.salt(),
-            &Bytes::from_slice(&c.e, &[0u8; 513])
-        ),
+        c.settlement
+            .try_reveal(&c.agent, &c.salt(), &Bytes::from_slice(&c.e, &[0u8; 513])),
         Err(Ok(SettlementError::OutputTooLarge))
     );
 }
@@ -148,8 +150,11 @@ fn reveal_needs_a_commitment_and_happens_once() {
 fn reveal_flags_a_measurement_revoked_in_the_meantime() {
     let c = setup();
     c.commit(1, SALT, SIGNAL);
-    c.verifier
-        .revoke_measurement(&c.pauser, &c.issuer.measurement(&c.e), &symbol_short!("cve"));
+    c.verifier.revoke_measurement(
+        &c.pauser,
+        &c.issuer.measurement(&c.e),
+        &symbol_short!("cve"),
+    );
     let record = c.settlement.reveal(&c.agent, &c.salt(), &c.signal());
     assert!(record.measurement_revoked);
 }

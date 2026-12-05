@@ -16,7 +16,10 @@ fn native_log_records_outcomes_and_scores() {
     w.escrow.confirm_milestone(&w.requester, &id, &0);
 
     let rec = w.bridge.agent_record(&a.agents[0]);
-    assert_eq!((rec.delivered, rec.disputed, rec.failed, rec.score), (1, 0, 0, 20));
+    assert_eq!(
+        (rec.delivered, rec.disputed, rec.failed, rec.score),
+        (1, 0, 0, 20)
+    );
     assert_eq!(w.bridge.attestation_count(), 1);
     let att = w.bridge.attestation(&a.agents[0], &0).unwrap();
     assert_eq!(att.id, 1);
@@ -25,7 +28,10 @@ fn native_log_records_outcomes_and_scores() {
     assert_eq!(att.agent, a.agents[0]);
     assert_eq!(att.outcome, Outcome::Delivered);
     assert_eq!(att.attestor, w.escrow.address);
-    assert!(!att.external, "no 8004 registry configured: native log only");
+    assert!(
+        !att.external,
+        "no 8004 registry configured: native log only"
+    );
     assert_eq!(w.bridge.external_summary(&a.agents[0]), None);
 }
 
@@ -35,13 +41,25 @@ fn only_wired_attestors_can_attest_and_wiring_is_one_shot() {
     let agent = w.agent(0);
     let outsider = Address::generate(&w.e);
     // An agent cannot attest for itself, nor can the admin or anyone else.
-    assert_err!(w.bridge.try_attest(&agent, &1, &agent, &Outcome::Delivered), Error::NotAttestor);
-    assert_err!(w.bridge.try_attest(&w.admin, &1, &agent, &Outcome::Delivered), Error::NotAttestor);
-    assert_err!(w.bridge.try_attest(&outsider, &1, &agent, &Outcome::Delivered), Error::NotAttestor);
+    assert_err!(
+        w.bridge.try_attest(&agent, &1, &agent, &Outcome::Delivered),
+        Error::NotAttestor
+    );
+    assert_err!(
+        w.bridge
+            .try_attest(&w.admin, &1, &agent, &Outcome::Delivered),
+        Error::NotAttestor
+    );
+    assert_err!(
+        w.bridge
+            .try_attest(&outsider, &1, &agent, &Outcome::Delivered),
+        Error::NotAttestor
+    );
     assert_eq!(w.bridge.score(&agent), 0);
     assert!(w.bridge.is_attestor(&w.escrow.address));
     assert_err!(
-        w.bridge.try_wire(&soroban_sdk::vec![&w.e, outsider.clone()]),
+        w.bridge
+            .try_wire(&soroban_sdk::vec![&w.e, outsider.clone()]),
         Error::AlreadyWired
     );
     assert!(!w.bridge.is_attestor(&outsider));
@@ -129,14 +147,23 @@ fn identity_link_requires_ownership_of_the_8004_agent() {
     let (w, identity, _) = world_with_8004();
     let (owner, thief) = (w.agent(0), w.agent(0));
     let agent_id = identity.register(&owner);
-    assert_err!(w.bridge.try_link_identity(&thief, &agent_id), Error::IdentityMismatch);
-    assert_err!(w.bridge.try_link_identity(&owner, &(agent_id + 1)), Error::IdentityMismatch);
+    assert_err!(
+        w.bridge.try_link_identity(&thief, &agent_id),
+        Error::IdentityMismatch
+    );
+    assert_err!(
+        w.bridge.try_link_identity(&owner, &(agent_id + 1)),
+        Error::IdentityMismatch
+    );
     w.bridge.link_identity(&owner, &agent_id);
 
     // Without a configured registry linking is refused outright.
     let plain = World::new();
     let someone = plain.agent(0);
-    assert_err!(plain.bridge.try_link_identity(&someone, &1), Error::NoExternalRegistry);
+    assert_err!(
+        plain.bridge.try_link_identity(&someone, &1),
+        Error::NoExternalRegistry
+    );
 }
 
 #[test]

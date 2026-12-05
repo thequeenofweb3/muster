@@ -40,7 +40,10 @@ pub fn setup_with_timelock(timelock_s: u64) -> Ctx {
     let pauser = Address::generate(&e);
     let relay = Address::generate(&e);
     let subject = Address::generate(&e);
-    let id = e.register(AttestationVerifier, (admin.clone(), pauser.clone(), timelock_s));
+    let id = e.register(
+        AttestationVerifier,
+        (admin.clone(), pauser.clone(), timelock_s),
+    );
     let client = AttestationVerifierClient::new(&e, &id);
     client.register_workload(&admin, &credit(), &WINDOW, &Disclosure::Disclosed);
     client.register_workload(&admin, &arb(), &60, &Disclosure::CommittedOnly);
@@ -114,9 +117,15 @@ fn verifies_a_disclosed_quote_and_exposes_it() {
         verified.output_disclosed,
         Some(Bytes::from_slice(&c.e, &720u32.to_be_bytes()))
     );
-    assert_eq!(c.client.latest(&credit(), &c.subject), Some(verified.clone()));
+    assert_eq!(
+        c.client.latest(&credit(), &c.subject),
+        Some(verified.clone())
+    );
     assert_eq!(c.client.latest_valid(&credit(), &c.subject), verified);
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Valid);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Valid
+    );
 }
 
 #[test]
@@ -128,7 +137,14 @@ fn verifies_a_committed_only_quote_and_checks_the_reveal() {
     let salt = [9u8; 32];
     let output = b"BUY XLM/USDC 1500 @ 0.1234";
     let quote = issuer.committed_quote(
-        &c.e, &c.id, &arb(), &c.subject, [1; 32], c.now(), salt, output,
+        &c.e,
+        &c.id,
+        &arb(),
+        &c.subject,
+        [1; 32],
+        c.now(),
+        salt,
+        output,
     );
     let verified = c.client.verify(&c.relay, &arb(), &quote);
     assert_eq!(verified.output_disclosed, None);
@@ -149,11 +165,16 @@ fn verifies_a_committed_only_quote_and_checks_the_reveal() {
         &BytesN::from_array(&c.e, &[8u8; 32]),
         &out_b
     ));
-    assert!(!c.client.check_reveal(&arb(), &Address::generate(&c.e), &salt_b, &out_b));
+    assert!(!c
+        .client
+        .check_reveal(&arb(), &Address::generate(&c.e), &salt_b, &out_b));
 
     // The commitment stays checkable after the attestation has expired.
     c.advance(10_000);
-    assert_eq!(c.client.status(&arb(), &c.subject), AttestationStatus::Expired);
+    assert_eq!(
+        c.client.status(&arb(), &c.subject),
+        AttestationStatus::Expired
+    );
     assert!(c.client.check_reveal(&arb(), &c.subject, &salt_b, &out_b));
 }
 
@@ -215,8 +236,11 @@ fn inv1_revoked_measurement_cannot_be_reregistered() {
         Err(Ok(Error::MeasurementExists))
     );
     assert_eq!(
-        c.client
-            .try_revoke_measurement(&c.pauser, &issuer.measurement(&c.e), &symbol_short!("again")),
+        c.client.try_revoke_measurement(
+            &c.pauser,
+            &issuer.measurement(&c.e),
+            &symbol_short!("again")
+        ),
         Err(Ok(Error::AlreadyRevoked))
     );
     let record = c.client.measurement(&issuer.measurement(&c.e)).unwrap();
@@ -238,7 +262,10 @@ fn inv1_revocation_flips_status_of_already_verified_attestations() {
     // The record itself is untouched...
     assert_eq!(c.client.latest(&credit(), &c.subject), Some(verified));
     // ...but it no longer reads as valid.
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Revoked);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Revoked
+    );
     assert_eq!(
         c.client.try_latest_valid(&credit(), &c.subject),
         Err(Ok(Error::MeasurementRevoked))
@@ -253,8 +280,12 @@ fn inv1_revoked_issuer_key_stops_all_its_measurements() {
     let b = Issuer::from_seeds(key_seed, [11; 32]);
     let other = Issuer::new(3);
     for i in [&a, &b, &other] {
-        c.client
-            .register_measurement(&c.admin, &i.measurement(&c.e), &i.public_key(&c.e), &credit());
+        c.client.register_measurement(
+            &c.admin,
+            &i.measurement(&c.e),
+            &i.public_key(&c.e),
+            &credit(),
+        );
     }
     c.advance(PRODUCTION_TIMELOCK_S);
     c.client
@@ -262,7 +293,10 @@ fn inv1_revoked_issuer_key_stops_all_its_measurements() {
 
     c.client.revoke_issuer(&c.pauser, &a.public_key(&c.e));
     assert!(c.client.issuer_revoked(&a.public_key(&c.e)));
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Revoked);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Revoked
+    );
 
     for (issuer, nonce) in [(&a, 2u8), (&b, 3u8)] {
         assert_eq!(
@@ -284,7 +318,10 @@ fn inv1_revoked_issuer_key_stops_all_its_measurements() {
     // An unrelated issuer is unaffected.
     c.client
         .verify(&c.relay, &credit(), &c.credit_quote(&other, 4, c.now()));
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Valid);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Valid
+    );
 }
 
 // ---------------------------------------------------------------------------
@@ -323,7 +360,13 @@ fn inv2_nonce_reuse_with_fresh_signature_is_still_a_replay() {
     // Same (measurement, nonce), new ts, new subject, validly re-signed.
     let other_subject = Address::generate(&c.e);
     let reuse = issuer.disclosed_quote(
-        &c.e, &c.id, &credit(), &other_subject, [1; 32], c.now(), &[0, 0, 2, 0],
+        &c.e,
+        &c.id,
+        &credit(),
+        &other_subject,
+        [1; 32],
+        c.now(),
+        &[0, 0, 2, 0],
     );
     assert_eq!(
         c.client.try_verify(&c.relay, &credit(), &reuse),
@@ -337,8 +380,12 @@ fn inv2_nonces_are_scoped_per_measurement() {
     let a = Issuer::new(1);
     let b = Issuer::new(2);
     for i in [&a, &b] {
-        c.client
-            .register_measurement(&c.admin, &i.measurement(&c.e), &i.public_key(&c.e), &credit());
+        c.client.register_measurement(
+            &c.admin,
+            &i.measurement(&c.e),
+            &i.public_key(&c.e),
+            &credit(),
+        );
     }
     c.advance(PRODUCTION_TIMELOCK_S);
     c.client
@@ -405,8 +452,11 @@ fn inv3_pending_measurement_can_be_revoked_and_never_becomes_trusted() {
         &issuer.public_key(&c.e),
         &credit(),
     );
-    c.client
-        .revoke_measurement(&c.pauser, &issuer.measurement(&c.e), &symbol_short!("mistake"));
+    c.client.revoke_measurement(
+        &c.pauser,
+        &issuer.measurement(&c.e),
+        &symbol_short!("mistake"),
+    );
     c.advance(PRODUCTION_TIMELOCK_S + 1);
     assert_eq!(
         c.client
@@ -419,7 +469,8 @@ fn inv3_pending_measurement_can_be_revoked_and_never_becomes_trusted() {
 fn inv3_freshness_window_can_shrink_but_not_grow() {
     let c = setup();
     assert_eq!(
-        c.client.try_shorten_window(&c.admin, &credit(), &(WINDOW + 1)),
+        c.client
+            .try_shorten_window(&c.admin, &credit(), &(WINDOW + 1)),
         Err(Ok(Error::WindowExtension))
     );
     assert_eq!(
@@ -427,7 +478,10 @@ fn inv3_freshness_window_can_shrink_but_not_grow() {
         Err(Ok(Error::InvalidWindow))
     );
     c.client.shorten_window(&c.admin, &credit(), &120);
-    assert_eq!(c.client.workload(&credit()).unwrap().freshness_window_s, 120);
+    assert_eq!(
+        c.client.workload(&credit()).unwrap().freshness_window_s,
+        120
+    );
     assert_eq!(
         c.client.try_shorten_window(&c.admin, &credit(), &WINDOW),
         Err(Ok(Error::WindowExtension))
@@ -508,7 +562,15 @@ fn inv5_independent_issuers_coexist_and_fail_independently() {
     let s1 = Address::generate(&c.e);
     let s2 = Address::generate(&c.e);
     let q = |issuer: &Issuer, subject: &Address, nonce: u8| {
-        issuer.disclosed_quote(&c.e, &c.id, &credit(), subject, [nonce; 32], c.now(), &[0, 0, 2, 208])
+        issuer.disclosed_quote(
+            &c.e,
+            &c.id,
+            &credit(),
+            subject,
+            [nonce; 32],
+            c.now(),
+            &[0, 0, 2, 208],
+        )
     };
     c.client.verify(&c.relay, &credit(), &q(&alpha, &s1, 1));
     c.client.verify(&c.relay, &credit(), &q(&beta, &s2, 1));
@@ -537,7 +599,14 @@ fn inv5_measurement_is_bound_to_its_workload() {
     c.trust(&issuer, &credit());
     // A correctly signed quote for `arb` from a measurement registered for `credit`.
     let quote = issuer.committed_quote(
-        &c.e, &c.id, &arb(), &c.subject, [1; 32], c.now(), [0; 32], b"x",
+        &c.e,
+        &c.id,
+        &arb(),
+        &c.subject,
+        [1; 32],
+        c.now(),
+        [0; 32],
+        b"x",
     );
     assert_eq!(
         c.client.try_verify(&c.relay, &arb(), &quote),
@@ -557,8 +626,11 @@ fn stale_and_future_quotes_are_rejected() {
     let now = c.now();
 
     assert_eq!(
-        c.client
-            .try_verify(&c.relay, &credit(), &c.credit_quote(&issuer, 1, now - WINDOW - 1)),
+        c.client.try_verify(
+            &c.relay,
+            &credit(),
+            &c.credit_quote(&issuer, 1, now - WINDOW - 1)
+        ),
         Err(Ok(Error::QuoteStale))
     );
     assert_eq!(
@@ -592,9 +664,15 @@ fn attestation_expires_relative_to_quote_time_not_verification_time() {
     assert_eq!(verified.expires_at, c.now() + 10);
 
     c.advance(10);
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Valid);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Valid
+    );
     c.advance(1);
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Expired);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Expired
+    );
     assert_eq!(
         c.client.try_latest_valid(&credit(), &c.subject),
         Err(Ok(Error::AttestationExpired))
@@ -673,7 +751,13 @@ fn signature_is_bound_to_workload_verifier_and_issuer() {
     // Signed for a different verifier deployment.
     let other_verifier = Address::generate(&c.e);
     let foreign = issuer.disclosed_quote(
-        &c.e, &other_verifier, &credit(), &c.subject, [2; 32], c.now(), &[1],
+        &c.e,
+        &other_verifier,
+        &credit(),
+        &c.subject,
+        [2; 32],
+        c.now(),
+        &[1],
     );
     assert!(c.client.try_verify(&c.relay, &credit(), &foreign).is_err());
 
@@ -684,9 +768,8 @@ fn signature_is_bound_to_workload_verifier_and_issuer() {
         .register_workload(&c.admin, &score2, &WINDOW, &Disclosure::Disclosed);
     let twin = Issuer::from_seeds([1; 32], [77; 32]);
     c.trust(&twin, &score2);
-    let mut cross = twin.disclosed_quote(
-        &c.e, &c.id, &credit(), &c.subject, [3; 32], c.now(), &[1],
-    );
+    let mut cross =
+        twin.disclosed_quote(&c.e, &c.id, &credit(), &c.subject, [3; 32], c.now(), &[1]);
     cross.measurement = twin.measurement(&c.e);
     assert!(c.client.try_verify(&c.relay, &score2, &cross).is_err());
 }
@@ -710,16 +793,22 @@ fn disclosure_mode_is_enforced() {
 
     // Committed-only quote for a disclosed workload.
     let hidden = credit_issuer.committed_quote(
-        &c.e, &c.id, &credit(), &c.subject, [1; 32], c.now(), [0; 32], b"x",
+        &c.e,
+        &c.id,
+        &credit(),
+        &c.subject,
+        [1; 32],
+        c.now(),
+        [0; 32],
+        b"x",
     );
     assert_eq!(
         c.client.try_verify(&c.relay, &credit(), &hidden),
         Err(Ok(Error::DisclosureMismatch))
     );
     // Disclosed quote for a committed-only workload would leak the output.
-    let leaked = arb_issuer.disclosed_quote(
-        &c.e, &c.id, &arb(), &c.subject, [2; 32], c.now(), b"BUY",
-    );
+    let leaked =
+        arb_issuer.disclosed_quote(&c.e, &c.id, &arb(), &c.subject, [2; 32], c.now(), b"BUY");
     assert_eq!(
         c.client.try_verify(&c.relay, &arb(), &leaked),
         Err(Ok(Error::DisclosureMismatch))
@@ -734,7 +823,13 @@ fn disclosure_mode_is_enforced() {
     );
     // Oversized disclosed output.
     let big = credit_issuer.disclosed_quote(
-        &c.e, &c.id, &credit(), &c.subject, [4; 32], c.now(), &[0u8; 257],
+        &c.e,
+        &c.id,
+        &credit(),
+        &c.subject,
+        [4; 32],
+        c.now(),
+        &[0u8; 257],
     );
     assert_eq!(
         c.client.try_verify(&c.relay, &credit(), &big),
@@ -833,7 +928,9 @@ fn privileged_calls_require_a_signature_not_just_the_right_address() {
     assert!(client
         .try_revoke_measurement(&pauser, &issuer.measurement(&e), &symbol_short!("x"))
         .is_err());
-    assert!(client.try_revoke_issuer(&pauser, &issuer.public_key(&e)).is_err());
+    assert!(client
+        .try_revoke_issuer(&pauser, &issuer.public_key(&e))
+        .is_err());
     assert!(client.try_set_pauser(&admin, &admin).is_err());
 }
 
@@ -874,7 +971,10 @@ fn unknown_workloads_and_measurements_are_rejected() {
         ),
         Err(Ok(Error::InvalidWindow))
     );
-    assert_eq!(c.client.status(&credit(), &c.subject), AttestationStatus::Missing);
+    assert_eq!(
+        c.client.status(&credit(), &c.subject),
+        AttestationStatus::Missing
+    );
     assert_eq!(
         c.client.try_latest_valid(&credit(), &c.subject),
         Err(Ok(Error::NoAttestation))

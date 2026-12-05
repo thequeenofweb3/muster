@@ -102,7 +102,7 @@ export class WebhookDispatcher {
       if (!endpoint.events.includes(type)) continue;
       const deliveryId = randomUUID();
       await this.db.query(
-        `INSERT INTO webhook_delivery (id, endpoint_id, event_id, event_type, payload)
+        `INSERT INTO relay_webhook_delivery (id, endpoint_id, event_id, event_type, payload)
          VALUES ($1, $2, $3, $4, $5)`,
         [deliveryId, endpoint.id, event.id, type, JSON.stringify(event)],
       );
@@ -141,7 +141,7 @@ export class WebhookDispatcher {
       }
       const ok = error === null;
       await this.db.query(
-        `UPDATE webhook_delivery
+        `UPDATE relay_webhook_delivery
             SET attempts = attempts + 1, last_status = $2, last_error = $3,
                 delivered_at = CASE WHEN $4 THEN now() ELSE delivered_at END
           WHERE id = $1`,

@@ -2,7 +2,8 @@
 //! accept on-chain before the coalition forms; a refusal or a lapsed
 //! acceptance window returns the requester's deposit.
 use muster_common::{
-    admin::ParamValue, split, CoalitionStatus, DisputeOutcome, Error, MilestoneStatus, SplitMethod, TaskStatus,
+    admin::ParamValue, split, CoalitionStatus, DisputeOutcome, Error, MilestoneStatus, SplitMethod,
+    TaskStatus,
 };
 use muster_tests::{assert_err, World, ACCEPT_SECS, AUTO_SECS, GRACE_SECS, TIMELOCK, UNIT};
 use proptest::prelude::*;
@@ -14,7 +15,12 @@ const FLAT: [u32; 3] = [3_334, 3_333, 3_333];
 /// only the second member is below its bid.
 fn forming(w: &World) -> (muster_tests::Awarded, u64) {
     let a = w.awarded_task([200 * UNIT, 500 * UNIT, 100 * UNIT]);
-    let id = w.escrow.fund(&w.requester, &a.task_id, &w.members(&a, FLAT), &SplitMethod::Flat);
+    let id = w.escrow.fund(
+        &w.requester,
+        &a.task_id,
+        &w.members(&a, FLAT),
+        &SplitMethod::Flat,
+    );
     (a, id)
 }
 
@@ -31,27 +37,72 @@ fn a_member_below_its_bid_must_accept_before_the_coalition_forms() {
     assert_eq!(before - w.balance(&w.requester), 800 * UNIT);
     assert_eq!((c.accept_deadline, c.formed_at), (w.now() + ACCEPT_SECS, 0));
     let m: std::vec::Vec<_> = c.members.iter().collect();
-    assert_eq!(m.iter().map(|x| x.bid_price).collect::<std::vec::Vec<_>>(), [200 * UNIT, 500 * UNIT, 100 * UNIT]);
-    assert_eq!(m.iter().map(|x| x.accepted).collect::<std::vec::Vec<_>>(), [true, false, true]);
+    assert_eq!(
+        m.iter().map(|x| x.bid_price).collect::<std::vec::Vec<_>>(),
+        [200 * UNIT, 500 * UNIT, 100 * UNIT]
+    );
+    assert_eq!(
+        m.iter().map(|x| x.accepted).collect::<std::vec::Vec<_>>(),
+        [true, false, true]
+    );
     assert!(m[1].amount < m[1].bid_price && m[0].amount >= m[0].bid_price);
     // The task is still only awarded, and cannot be funded a second time.
     assert_eq!(w.board.get_task(&a.task_id).status, TaskStatus::Awarded);
-    assert_err!(w.escrow.try_fund(&w.requester, &a.task_id, &w.members(&a, FLAT), &SplitMethod::Flat), Error::FormationPending);
+    assert_err!(
+        w.escrow.try_fund(
+            &w.requester,
+            &a.task_id,
+            &w.members(&a, FLAT),
+            &SplitMethod::Flat
+        ),
+        Error::FormationPending
+    );
 
     // No work, dispute or dissolution exists for an unformed coalition, so
     // no member can be made to perform under terms someone has not accepted.
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[0], &id, &0), Error::CoalitionNotFormed);
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[0], &id, &0),
+        Error::CoalitionNotFormed
+    );
     w.advance(60 + GRACE_SECS + 1); // past every delivery deadline computed at funding
-    assert_err!(w.escrow.try_dispute(&w.requester, &id, &0, &(100 * UNIT)), Error::CoalitionNotFormed);
-    assert_err!(w.escrow.try_dissolve(&w.requester, &id), Error::CoalitionNotFormed);
-    assert_err!(w.escrow.try_confirm_milestone(&w.requester, &id, &0), Error::MilestoneNotSubmitted);
+    assert_err!(
+        w.escrow.try_dispute(&w.requester, &id, &0, &(100 * UNIT)),
+        Error::CoalitionNotFormed
+    );
+    assert_err!(
+        w.escrow.try_dissolve(&w.requester, &id),
+        Error::CoalitionNotFormed
+    );
+    assert_err!(
+        w.escrow.try_confirm_milestone(&w.requester, &id, &0),
+        Error::MilestoneNotSubmitted
+    );
 
     // Consent is the member's own, and names the amount.
-    assert_err!(w.escrow.try_accept_split(&a.agents[0], &id, &1, &m[1].amount), Error::NotMember);
-    assert_err!(w.escrow.try_accept_split(&w.requester, &id, &1, &m[1].amount), Error::NotMember);
-    assert_err!(w.escrow.try_accept_split(&a.agents[1], &id, &1, &(500 * UNIT)), Error::SplitMismatch);
-    assert_err!(w.escrow.try_accept_split(&a.agents[0], &id, &0, &m[0].amount), Error::AlreadyAccepted);
-    assert_err!(w.escrow.try_decline_split(&a.agents[0], &id, &0), Error::AlreadyAccepted);
+    assert_err!(
+        w.escrow
+            .try_accept_split(&a.agents[0], &id, &1, &m[1].amount),
+        Error::NotMember
+    );
+    assert_err!(
+        w.escrow
+            .try_accept_split(&w.requester, &id, &1, &m[1].amount),
+        Error::NotMember
+    );
+    assert_err!(
+        w.escrow
+            .try_accept_split(&a.agents[1], &id, &1, &(500 * UNIT)),
+        Error::SplitMismatch
+    );
+    assert_err!(
+        w.escrow
+            .try_accept_split(&a.agents[0], &id, &0, &m[0].amount),
+        Error::AlreadyAccepted
+    );
+    assert_err!(
+        w.escrow.try_decline_split(&a.agents[0], &id, &0),
+        Error::AlreadyAccepted
+    );
 
     let waited = w.now() - c.funded_at;
     w.escrow.accept_split(&a.agents[1], &id, &1, &m[1].amount);
@@ -65,12 +116,22 @@ fn a_member_below_its_bid_must_accept_before_the_coalition_forms() {
         assert_eq!(new.amount, old.amount);
     }
     let task = w.board.get_task(&a.task_id);
-    assert_eq!((task.status, task.coalition_id), (TaskStatus::Executing, Some(id)));
-    assert_err!(w.escrow.try_accept_split(&a.agents[1], &id, &1, &m[1].amount), Error::NotForming);
+    assert_eq!(
+        (task.status, task.coalition_id),
+        (TaskStatus::Executing, Some(id))
+    );
+    assert_err!(
+        w.escrow
+            .try_accept_split(&a.agents[1], &id, &1, &m[1].amount),
+        Error::NotForming
+    );
     assert_err!(w.escrow.try_abort_unformed(&id), Error::NotForming);
 
     // From here the coalition is an ordinary one.
-    assert_err!(w.escrow.try_dispute(&w.requester, &id, &0, &(100 * UNIT)), Error::DisputeNotAllowed);
+    assert_err!(
+        w.escrow.try_dispute(&w.requester, &id, &0, &(100 * UNIT)),
+        Error::DisputeNotAllowed
+    );
     for (i, agent) in a.agents.iter().enumerate() {
         w.escrow.submit_milestone(agent, &id, &(i as u64));
         w.escrow.confirm_milestone(&w.requester, &id, &(i as u64));
@@ -89,23 +150,42 @@ fn a_decline_returns_the_deposit_and_the_task_can_be_funded_on_terms_everyone_ag
 
     let c = w.escrow.get_coalition(&id);
     assert_eq!(c.status, CoalitionStatus::Aborted);
-    assert_eq!((c.released, c.refunded, c.funded_amount), (0, 800 * UNIT, 800 * UNIT));
+    assert_eq!(
+        (c.released, c.refunded, c.funded_amount),
+        (0, 800 * UNIT, 800 * UNIT)
+    );
     assert_eq!(w.balance(&w.requester), before);
     assert_eq!(w.escrow_balance(), 0);
     // Declining a below-bid offer is not a failure to deliver: no attestation.
     assert_eq!(w.bridge.attestation_count(), 0);
     // An aborted coalition is inert.
-    assert_err!(w.escrow.try_accept_split(&a.agents[1], &id, &1, &c.members.get_unchecked(1).amount), Error::NotForming);
-    assert_err!(w.escrow.try_decline_split(&a.agents[1], &id, &1), Error::NotForming);
+    assert_err!(
+        w.escrow
+            .try_accept_split(&a.agents[1], &id, &1, &c.members.get_unchecked(1).amount),
+        Error::NotForming
+    );
+    assert_err!(
+        w.escrow.try_decline_split(&a.agents[1], &id, &1),
+        Error::NotForming
+    );
     assert_err!(w.escrow.try_abort_unformed(&id), Error::NotForming);
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[0], &id, &0), Error::CoalitionNotFormed);
-    assert_err!(w.escrow.try_dissolve(&w.requester, &id), Error::CoalitionNotFormed);
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[0], &id, &0),
+        Error::CoalitionNotFormed
+    );
+    assert_err!(
+        w.escrow.try_dissolve(&w.requester, &id),
+        Error::CoalitionNotFormed
+    );
 
     // The award stands; paying everyone its bid needs nobody's further consent.
     assert_eq!(w.board.get_task(&a.task_id).status, TaskStatus::Awarded);
     let id2 = w.fund_proportional(&a);
     let c2 = w.escrow.get_coalition(&id2);
-    assert_eq!((c2.status, c2.accept_deadline, c2.formed_at), (CoalitionStatus::Funded, 0, w.now()));
+    assert_eq!(
+        (c2.status, c2.accept_deadline, c2.formed_at),
+        (CoalitionStatus::Funded, 0, w.now())
+    );
     assert_eq!(w.board.get_task(&a.task_id).coalition_id, Some(id2));
     for (i, agent) in a.agents.iter().enumerate() {
         w.escrow.submit_milestone(agent, &id2, &(i as u64));
@@ -129,14 +209,20 @@ fn silence_past_the_acceptance_deadline_returns_the_deposit_to_the_requester() {
     assert_eq!(w.escrow_balance(), 800 * UNIT);
     w.advance(1);
     // Past the deadline acceptance is closed; the only way on is the refund.
-    assert_err!(w.escrow.try_accept_split(&a.agents[1], &id, &1, &amount), Error::AcceptWindowClosed);
+    assert_err!(
+        w.escrow.try_accept_split(&a.agents[1], &id, &1, &amount),
+        Error::AcceptWindowClosed
+    );
 
     // Anyone can trigger it, with no key at all.
     w.e.set_auths(&[]);
     w.escrow.abort_unformed(&id);
     w.e.mock_all_auths();
     let c = w.escrow.get_coalition(&id);
-    assert_eq!((c.status, c.refunded), (CoalitionStatus::Aborted, 800 * UNIT));
+    assert_eq!(
+        (c.status, c.refunded),
+        (CoalitionStatus::Aborted, 800 * UNIT)
+    );
     assert_eq!(w.balance(&w.requester), before);
     assert_eq!(w.escrow_balance(), 0);
     for agent in &a.agents {
@@ -155,7 +241,10 @@ fn invariant_6_still_holds_once_formed_and_consent_cannot_be_forged() {
     // Without the member's own signature there is no acceptance and no
     // decline, whoever submits the transaction.
     w.e.set_auths(&[]);
-    assert!(w.escrow.try_accept_split(&a.agents[1], &id, &1, &amount).is_err());
+    assert!(w
+        .escrow
+        .try_accept_split(&a.agents[1], &id, &1, &amount)
+        .is_err());
     assert!(w.escrow.try_decline_split(&a.agents[1], &id, &1).is_err());
     let forged = soroban_sdk::testutils::MockAuth {
         address: &w.requester,
@@ -166,7 +255,11 @@ fn invariant_6_still_holds_once_formed_and_consent_cannot_be_forged() {
             sub_invokes: &[],
         },
     };
-    assert!(w.escrow.mock_auths(&[forged]).try_accept_split(&a.agents[1], &id, &1, &amount).is_err());
+    assert!(w
+        .escrow
+        .mock_auths(&[forged])
+        .try_accept_split(&a.agents[1], &id, &1, &amount)
+        .is_err());
     assert_eq!(w.escrow.get_coalition(&id).status, CoalitionStatus::Forming);
 
     w.e.mock_all_auths();
@@ -176,8 +269,14 @@ fn invariant_6_still_holds_once_formed_and_consent_cannot_be_forged() {
     // the requester waits, and a pause changes nothing about that.
     w.advance(10 * ACCEPT_SECS);
     assert_err!(w.escrow.try_abort_unformed(&id), Error::NotForming);
-    assert_err!(w.escrow.try_decline_split(&a.agents[1], &id, &1), Error::NotForming);
-    assert_err!(w.escrow.try_dissolve(&w.requester, &id), Error::UnpaidMembers);
+    assert_err!(
+        w.escrow.try_decline_split(&a.agents[1], &id, &1),
+        Error::NotForming
+    );
+    assert_err!(
+        w.escrow.try_dissolve(&w.requester, &id),
+        Error::UnpaidMembers
+    );
     assert_eq!(w.balance(&w.requester), after_fund);
     assert_eq!(w.escrow_balance(), 800 * UNIT);
 
@@ -189,9 +288,13 @@ fn invariant_6_still_holds_once_formed_and_consent_cannot_be_forged() {
     assert_eq!(w.balance(&a.agents[1]), 10 * UNIT + amount);
     w.escrow.submit_milestone(&a.agents[0], &id, &0);
     let d = w.escrow.dispute(&w.requester, &id, &0, &(100 * UNIT));
-    w.escrow.resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember);
+    w.escrow
+        .resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember);
     let paid = w.escrow.get_coalition(&id).members.get_unchecked(0);
-    assert_eq!((paid.status, paid.paid_amount), (MilestoneStatus::Paid, paid.amount));
+    assert_eq!(
+        (paid.status, paid.paid_amount),
+        (MilestoneStatus::Paid, paid.amount)
+    );
 }
 
 #[test]
@@ -200,8 +303,18 @@ fn pause_never_blocks_acceptance_or_the_refund() {
     // Both auctions first: running one takes longer than the acceptance window.
     let a = w.awarded_task([200 * UNIT, 500 * UNIT, 100 * UNIT]);
     let b = w.awarded_task([200 * UNIT, 500 * UNIT, 100 * UNIT]);
-    let id = w.escrow.fund(&w.requester, &a.task_id, &w.members(&a, FLAT), &SplitMethod::Flat);
-    let id_b = w.escrow.fund(&w.requester, &b.task_id, &w.members(&b, FLAT), &SplitMethod::Flat);
+    let id = w.escrow.fund(
+        &w.requester,
+        &a.task_id,
+        &w.members(&a, FLAT),
+        &SplitMethod::Flat,
+    );
+    let id_b = w.escrow.fund(
+        &w.requester,
+        &b.task_id,
+        &w.members(&b, FLAT),
+        &SplitMethod::Flat,
+    );
     w.escrow.pause();
     w.board.pause();
     let amount = w.escrow.get_coalition(&id).members.get_unchecked(1).amount;
@@ -209,7 +322,10 @@ fn pause_never_blocks_acceptance_or_the_refund() {
     assert_eq!(w.escrow.get_coalition(&id).status, CoalitionStatus::Funded);
     w.advance(ACCEPT_SECS);
     w.escrow.abort_unformed(&id_b);
-    assert_eq!(w.escrow.get_coalition(&id_b).status, CoalitionStatus::Aborted);
+    assert_eq!(
+        w.escrow.get_coalition(&id_b).status,
+        CoalitionStatus::Aborted
+    );
     assert_eq!(w.escrow_balance(), 800 * UNIT);
 }
 
@@ -220,8 +336,14 @@ fn the_acceptance_window_is_a_timelocked_parameter_snapshotted_at_funding() {
     let (_a, id) = forming(&w);
     let deadline = w.escrow.get_coalition(&id).accept_deadline;
     let key = Symbol::new(&w.e, "acc_secs");
-    assert_eq!(w.escrow.get_param(&key), Some(ParamValue::Num(ACCEPT_SECS as i128)));
-    assert_err!(w.escrow.try_propose_param(&key, &ParamValue::Num(0)), Error::InvalidParam);
+    assert_eq!(
+        w.escrow.get_param(&key),
+        Some(ParamValue::Num(ACCEPT_SECS as i128))
+    );
+    assert_err!(
+        w.escrow.try_propose_param(&key, &ParamValue::Num(0)),
+        Error::InvalidParam
+    );
     w.escrow.propose_param(&key, &ParamValue::Num(7));
     assert_err!(w.escrow.try_apply_param(&key), Error::TimelockNotElapsed);
     w.advance(TIMELOCK);
@@ -229,7 +351,12 @@ fn the_acceptance_window_is_a_timelocked_parameter_snapshotted_at_funding() {
     // The coalition that was already forming keeps the deadline it was funded with...
     assert_eq!(w.escrow.get_coalition(&id).accept_deadline, deadline);
     // ...and one funded afterwards gets the new window.
-    let id2 = w.escrow.fund(&w.requester, &later.task_id, &w.members(&later, FLAT), &SplitMethod::Flat);
+    let id2 = w.escrow.fund(
+        &w.requester,
+        &later.task_id,
+        &w.members(&later, FLAT),
+        &SplitMethod::Flat,
+    );
     assert_eq!(w.escrow.get_coalition(&id2).accept_deadline, w.now() + 7);
 }
 
@@ -239,18 +366,33 @@ fn the_fast_path_is_subject_to_the_same_consent_rule() {
     let (x, y) = (w.agent(0), w.agent(0));
     let before = w.balance(&w.requester);
     // Pre-agreed prices 30 and 10, but shares that pay x only 24.
-    let members = vec![&w.e, (x.clone(), 30 * UNIT, 6_000u32), (y.clone(), 10 * UNIT, 4_000u32)];
-    let id = w.lifecycle.fast_form_and_execute(&w.requester, &w.hash(2), &members, &w.asset);
+    let members = vec![
+        &w.e,
+        (x.clone(), 30 * UNIT, 6_000u32),
+        (y.clone(), 10 * UNIT, 4_000u32),
+    ];
+    let id = w
+        .lifecycle
+        .fast_form_and_execute(&w.requester, &w.hash(2), &members, &w.asset);
     let c = w.escrow.get_coalition(&id);
     assert_eq!(c.status, CoalitionStatus::Forming);
-    assert_err!(w.escrow.try_submit_milestone(&y, &id, &1), Error::CoalitionNotFormed);
+    assert_err!(
+        w.escrow.try_submit_milestone(&y, &id, &1),
+        Error::CoalitionNotFormed
+    );
     assert_eq!(w.lifecycle.fast_settle(&w.requester, &id), 0);
     w.escrow.decline_split(&x, &id, &0);
     assert_eq!(w.balance(&w.requester), before);
 
     // Shares matching the prices form in the same transaction, as before.
-    let members = vec![&w.e, (x.clone(), 30 * UNIT, 7_500u32), (y.clone(), 10 * UNIT, 2_500u32)];
-    let id = w.lifecycle.fast_form_and_execute(&w.requester, &w.hash(3), &members, &w.asset);
+    let members = vec![
+        &w.e,
+        (x.clone(), 30 * UNIT, 7_500u32),
+        (y.clone(), 10 * UNIT, 2_500u32),
+    ];
+    let id = w
+        .lifecycle
+        .fast_form_and_execute(&w.requester, &w.hash(3), &members, &w.asset);
     assert_eq!(w.escrow.get_coalition(&id).status, CoalitionStatus::Funded);
 }
 

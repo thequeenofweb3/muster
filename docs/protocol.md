@@ -156,7 +156,7 @@ x-umbra-signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>"
 Verify with the raw body and reject timestamps more than 5 minutes off
 (`verifyWebhookSignature` in `services/relay/src/webhooks.ts`). Failed
 deliveries are retried after 0.5 s, 2 s and 8 s; every attempt is recorded in
-`webhook_delivery`.
+`relay_webhook_delivery` (named so it cannot collide with the Muster server's `webhook_delivery` in a shared database).
 
 | Event | Fired when |
 |---|---|

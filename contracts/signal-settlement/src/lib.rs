@@ -77,7 +77,9 @@ pub struct SignalSettlement;
 impl SignalSettlement {
     pub fn __constructor(e: Env, verifier: Address, workload_tag: Symbol) {
         e.storage().instance().set(&DataKey::Verifier, &verifier);
-        e.storage().instance().set(&DataKey::WorkloadTag, &workload_tag);
+        e.storage()
+            .instance()
+            .set(&DataKey::WorkloadTag, &workload_tag);
     }
 
     /// Reveal the output behind the subject's latest attested commitment.
@@ -91,7 +93,9 @@ impl SignalSettlement {
         if output.len() > MAX_OUTPUT_LEN {
             return Err(SettlementError::OutputTooLarge);
         }
-        e.storage().instance().extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
+        e.storage()
+            .instance()
+            .extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
         let verifier_id: Address = e.storage().instance().get(&DataKey::Verifier).unwrap();
         let tag: Symbol = e.storage().instance().get(&DataKey::WorkloadTag).unwrap();
         let verifier = AttestationVerifierClient::new(&e, &verifier_id);

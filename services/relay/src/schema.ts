@@ -124,7 +124,7 @@ CREATE TABLE IF NOT EXISTS webhook_endpoint (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS webhook_delivery (
+CREATE TABLE IF NOT EXISTS relay_webhook_delivery (
   id uuid PRIMARY KEY,
   endpoint_id uuid NOT NULL REFERENCES webhook_endpoint(id),
   event_id uuid NOT NULL,

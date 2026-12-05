@@ -14,7 +14,8 @@ fn cfg() -> ProptestConfig {
 
 /// Three positive shares summing to exactly 10,000.
 fn shares() -> impl Strategy<Value = [u32; 3]> {
-    (1u32..9_998).prop_flat_map(|a| (Just(a), 1u32..(9_999 - a)).prop_map(|(a, b)| [a, b, 10_000 - a - b]))
+    (1u32..9_998)
+        .prop_flat_map(|a| (Just(a), 1u32..(9_999 - a)).prop_map(|(a, b)| [a, b, 10_000 - a - b]))
 }
 
 fn prices() -> impl Strategy<Value = [i128; 3]> {

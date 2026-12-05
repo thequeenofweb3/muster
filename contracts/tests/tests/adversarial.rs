@@ -62,7 +62,11 @@ fn sybil_bidders_are_stopped_by_a_reputation_floor_and_pay_bonds_without_one() {
     let requester_before = w.balance(&w.requester);
     assert_eq!(w.registry.sweep_unrevealed(&open), 3);
     assert_eq!(w.balance(&w.requester) - requester_before, 3 * BID_BOND);
-    assert_eq!(w.balance(&w.registry.address), BID_BOND, "only the gated task's live bond remains");
+    assert_eq!(
+        w.balance(&w.registry.address),
+        BID_BOND,
+        "only the gated task's live bond remains"
+    );
 }
 
 #[test]
@@ -75,25 +79,31 @@ fn late_reveal_is_rejected_and_the_bond_is_forfeited() {
 
     // Too early: the window has not closed, revealing would leak the price.
     assert_err!(
-        w.registry.try_reveal_bid(&late, &b2.bid_id, &b2.price, &b2.eta, &b2.salt),
+        w.registry
+            .try_reveal_bid(&late, &b2.bid_id, &b2.price, &b2.eta, &b2.salt),
         Error::RevealNotOpen
     );
     // A new commitment after the window is refused.
     w.close(task);
     let sniper = w.agent(10);
     let c = w.commitment(&sniper, task, 0, 39 * UNIT, 60, &w.hash(4));
-    assert_err!(w.registry.try_commit_bid(&sniper, &task, &Some(0), &c), Error::BidWindowClosed);
+    assert_err!(
+        w.registry.try_commit_bid(&sniper, &task, &Some(0), &c),
+        Error::BidWindowClosed
+    );
 
     w.reveal(&b1);
     w.advance(REVEAL_SECS);
     // Too late: the cheaper bid can no longer be opened ...
     assert_err!(
-        w.registry.try_reveal_bid(&late, &b2.bid_id, &b2.price, &b2.eta, &b2.salt),
+        w.registry
+            .try_reveal_bid(&late, &b2.bid_id, &b2.price, &b2.eta, &b2.salt),
         Error::RevealClosed
     );
     // ... cannot be awarded ...
     assert_err!(
-        w.board.try_award(&w.requester, &task, &vec![&w.e, b2.bid_id]),
+        w.board
+            .try_award(&w.requester, &task, &vec![&w.e, b2.bid_id]),
         Error::BidNotRevealed
     );
     // ... and its bond goes to the requester.
@@ -118,7 +128,10 @@ fn non_revealing_bidder_forfeits_but_cancelled_task_returns_bonds() {
     w.commit(&ghost, task, 0, 10 * UNIT, 60);
     // Sweeping before the reveal window ends is not possible.
     w.close(task);
-    assert_err!(w.registry.try_sweep_unrevealed(&task), Error::RevealWindowOpen);
+    assert_err!(
+        w.registry.try_sweep_unrevealed(&task),
+        Error::RevealWindowOpen
+    );
     w.end_reveal();
     assert_eq!(w.registry.sweep_unrevealed(&task), 1);
     assert_eq!(w.balance(&ghost), 10 * UNIT - BID_BOND);
@@ -147,7 +160,9 @@ fn copied_commitment_cannot_be_opened_by_the_copier() {
     // subtask, on the other subtask, and on another task.
     let same = w.registry.commit_bid(&copier, &task, &Some(0), &stolen);
     let other_subtask = w.registry.commit_bid(&copier, &task, &Some(1), &stolen);
-    let replay = w.registry.commit_bid(&copier, &other_task, &Some(0), &stolen);
+    let replay = w
+        .registry
+        .commit_bid(&copier, &other_task, &Some(0), &stolen);
     w.close(task);
     w.board.close_bidding(&other_task);
 
@@ -157,7 +172,8 @@ fn copied_commitment_cannot_be_opened_by_the_copier() {
     // binds the bidder, the task and the subtask.
     for id in [same, other_subtask, replay] {
         assert_err!(
-            w.registry.try_reveal_bid(&copier, &id, &original.price, &original.eta, &original.salt),
+            w.registry
+                .try_reveal_bid(&copier, &id, &original.price, &original.eta, &original.salt),
             Error::CommitmentMismatch
         );
     }
@@ -178,15 +194,33 @@ fn reveal_validity_checks() {
     // Bidding on a subtask that does not exist, or with no subtask on a
     // decomposed task, is refused.
     let c = w.hash(1);
-    assert_err!(w.registry.try_commit_bid(&over, &task, &Some(2), &c), Error::InvalidSubtask);
-    assert_err!(w.registry.try_commit_bid(&over, &task, &None, &c), Error::InvalidSubtask);
+    assert_err!(
+        w.registry.try_commit_bid(&over, &task, &Some(2), &c),
+        Error::InvalidSubtask
+    );
+    assert_err!(
+        w.registry.try_commit_bid(&over, &task, &None, &c),
+        Error::InvalidSubtask
+    );
     w.close(task);
     assert_err!(
-        w.registry.try_reveal_bid(&over, &b_over.bid_id, &b_over.price, &b_over.eta, &b_over.salt),
+        w.registry.try_reveal_bid(
+            &over,
+            &b_over.bid_id,
+            &b_over.price,
+            &b_over.eta,
+            &b_over.salt
+        ),
         Error::InvalidPrice
     );
     assert_err!(
-        w.registry.try_reveal_bid(&zero_eta, &b_eta.bid_id, &b_eta.price, &b_eta.eta, &b_eta.salt),
+        w.registry.try_reveal_bid(
+            &zero_eta,
+            &b_eta.bid_id,
+            &b_eta.price,
+            &b_eta.eta,
+            &b_eta.salt
+        ),
         Error::InvalidPrice
     );
 }
@@ -208,17 +242,38 @@ fn award_must_cover_every_subtask_exactly_once_with_this_tasks_bids() {
     }
     w.end_reveal();
     let stranger = w.agent(0);
-    assert_err!(w.board.try_award(&stranger, &task, &vec![&w.e, a1.bid_id, b1.bid_id]), Error::NotRequester);
-    assert_err!(w.board.try_award(&w.requester, &task, &vec![&w.e, a1.bid_id]), Error::SubtaskNotCovered);
-    assert_err!(w.board.try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, a2.bid_id]), Error::SubtaskNotCovered);
-    assert_err!(w.board.try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, foreign.bid_id]), Error::BidNotFound);
-    w.board.award(&w.requester, &task, &vec![&w.e, b1.bid_id, a2.bid_id]);
+    assert_err!(
+        w.board
+            .try_award(&stranger, &task, &vec![&w.e, a1.bid_id, b1.bid_id]),
+        Error::NotRequester
+    );
+    assert_err!(
+        w.board
+            .try_award(&w.requester, &task, &vec![&w.e, a1.bid_id]),
+        Error::SubtaskNotCovered
+    );
+    assert_err!(
+        w.board
+            .try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, a2.bid_id]),
+        Error::SubtaskNotCovered
+    );
+    assert_err!(
+        w.board
+            .try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, foreign.bid_id]),
+        Error::BidNotFound
+    );
+    w.board
+        .award(&w.requester, &task, &vec![&w.e, b1.bid_id, a2.bid_id]);
     let t = w.board.get_task(&task);
     assert_eq!(t.awarded_amount, 60 * UNIT);
     assert_eq!(t.awards.get_unchecked(0).bidder, y);
     assert_eq!(w.registry.get_bid(&a1.bid_id).status, BidStatus::Rejected);
     // Awarding twice is impossible.
-    assert_err!(w.board.try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, b1.bid_id]), Error::WrongStatus);
+    assert_err!(
+        w.board
+            .try_award(&w.requester, &task, &vec![&w.e, a1.bid_id, b1.bid_id]),
+        Error::WrongStatus
+    );
 }
 
 #[test]
@@ -230,15 +285,25 @@ fn silent_requester_cannot_hold_payout_hostage() {
 
     // Not before the timeout ...
     w.advance(AUTO_SECS - 1);
-    assert_err!(w.escrow.try_auto_release(&keeper, &id, &1), Error::TimeoutNotElapsed);
+    assert_err!(
+        w.escrow.try_auto_release(&keeper, &id, &1),
+        Error::TimeoutNotElapsed
+    );
     // ... and never for a milestone that was not submitted.
-    assert_err!(w.escrow.try_auto_release(&keeper, &id, &0), Error::MilestoneNotSubmitted);
+    assert_err!(
+        w.escrow.try_auto_release(&keeper, &id, &0),
+        Error::MilestoneNotSubmitted
+    );
 
     // After it, a third party with no role releases the payment.
     w.advance(1);
     w.escrow.auto_release(&keeper, &id, &1);
     assert_eq!(w.balance(&a.agents[1]), 510 * UNIT);
-    assert_eq!(w.balance(&keeper), 0, "the keeper gains nothing and needs nothing");
+    assert_eq!(
+        w.balance(&keeper),
+        0,
+        "the keeper gains nothing and needs nothing"
+    );
     assert_eq!(w.bridge.agent_record(&a.agents[1]).delivered, 1);
 }
 
@@ -253,13 +318,25 @@ fn dispute_on_one_member_does_not_delay_the_others_and_arbiter_is_bounded() {
 
     // Bond below the minimum (10% of the 500 share) is refused; outsiders
     // and other members cannot dispute someone else's milestone.
-    assert_err!(w.escrow.try_dispute(&w.requester, &id, &1, &(49 * UNIT)), Error::BondTooLow);
-    assert_err!(w.escrow.try_dispute(&a.agents[0], &id, &1, &(50 * UNIT)), Error::DisputeNotAllowed);
-    assert_err!(w.escrow.try_dispute(&w.agent(100), &id, &1, &(50 * UNIT)), Error::DisputeNotAllowed);
+    assert_err!(
+        w.escrow.try_dispute(&w.requester, &id, &1, &(49 * UNIT)),
+        Error::BondTooLow
+    );
+    assert_err!(
+        w.escrow.try_dispute(&a.agents[0], &id, &1, &(50 * UNIT)),
+        Error::DisputeNotAllowed
+    );
+    assert_err!(
+        w.escrow.try_dispute(&w.agent(100), &id, &1, &(50 * UNIT)),
+        Error::DisputeNotAllowed
+    );
 
     let d = w.escrow.dispute(&w.requester, &id, &1, &(50 * UNIT));
     // A second dispute on the same milestone cannot stack.
-    assert_err!(w.escrow.try_dispute(&a.agents[1], &id, &1, &(50 * UNIT)), Error::DisputeNotAllowed);
+    assert_err!(
+        w.escrow.try_dispute(&a.agents[1], &id, &1, &(50 * UNIT)),
+        Error::DisputeNotAllowed
+    );
 
     // Others are paid while the dispute is open.
     w.escrow.confirm_milestone(&w.requester, &id, &0);
@@ -270,13 +347,34 @@ fn dispute_on_one_member_does_not_delay_the_others_and_arbiter_is_bounded() {
     // Only the arbiter snapshotted at funding can rule, only once, and only
     // with a sane split.
     let impostor = Address::generate(&w.e);
-    assert_err!(w.escrow.try_resolve_dispute(&impostor, &d, &DisputeOutcome::ForRequester), Error::NotArbiter);
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::Split(10_000)), Error::InvalidOutcome);
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::Split(0)), Error::InvalidOutcome);
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &(d + 1), &DisputeOutcome::ForMember), Error::DisputeNotFound);
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&impostor, &d, &DisputeOutcome::ForRequester),
+        Error::NotArbiter
+    );
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::Split(10_000)),
+        Error::InvalidOutcome
+    );
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::Split(0)),
+        Error::InvalidOutcome
+    );
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &(d + 1), &DisputeOutcome::ForMember),
+        Error::DisputeNotFound
+    );
 
-    w.escrow.resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForRequester);
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember), Error::DisputeNotOpen);
+    w.escrow
+        .resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForRequester);
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember),
+        Error::DisputeNotOpen
+    );
     assert_err!(w.escrow.try_expire_dispute(&d), Error::DisputeNotOpen);
 
     // The ruling moved exactly the disputed share and the bond: the
@@ -289,7 +387,10 @@ fn dispute_on_one_member_does_not_delay_the_others_and_arbiter_is_bounded() {
     let c = w.escrow.get_coalition(&id);
     assert_eq!(c.members.get_unchecked(1).status, MilestoneStatus::Refunded);
     assert_eq!((c.released, c.refunded), (300 * UNIT, 500 * UNIT));
-    assert_eq!(w.escrow.get_dispute(&d).status, DisputeStatus::ResolvedForRequester);
+    assert_eq!(
+        w.escrow.get_dispute(&d).status,
+        DisputeStatus::ResolvedForRequester
+    );
     assert_eq!(w.bridge.agent_record(&a.agents[1]).failed, 1);
     w.escrow.dissolve(&w.requester, &id);
     assert_eq!(w.board.get_task(&a.task_id).status, TaskStatus::Complete);
@@ -307,15 +408,26 @@ fn arbiter_cannot_touch_undisputed_funds_or_rule_after_expiry() {
 
     // There is no dispute on the other coalition or the other members, so the
     // arbiter has nothing to call for them.
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &(d + 1), &DisputeOutcome::ForRequester), Error::DisputeNotFound);
-    assert_err!(w.escrow.try_confirm_milestone(&w.arbiter, &id2, &0), Error::NotRequester);
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &(d + 1), &DisputeOutcome::ForRequester),
+        Error::DisputeNotFound
+    );
+    assert_err!(
+        w.escrow.try_confirm_milestone(&w.arbiter, &id2, &0),
+        Error::NotRequester
+    );
     let _ = b;
 
     // After expiry the arbiter can no longer rule; the deterministic expiry
     // outcome applies instead. A member-raised dispute restores the
     // milestone and the bond goes to the requester.
     w.advance(DISPUTE_SECS);
-    assert_err!(w.escrow.try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForRequester), Error::DisputeExpired);
+    assert_err!(
+        w.escrow
+            .try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForRequester),
+        Error::DisputeExpired
+    );
     let requester_before = w.balance(&w.requester);
     w.escrow.expire_dispute(&d);
     assert_eq!(w.balance(&w.requester), requester_before + 10 * UNIT);
@@ -339,11 +451,17 @@ fn non_delivery_is_refundable_only_through_a_dispute_after_the_deadline() {
     // Member 1 never delivers. Before its deadline (eta 60s + grace) nothing
     // can be claimed.
     w.advance(60 + GRACE_SECS);
-    assert_err!(w.escrow.try_dispute(&w.requester, &id, &1, &(50 * UNIT)), Error::DisputeNotAllowed);
+    assert_err!(
+        w.escrow.try_dispute(&w.requester, &id, &1, &(50 * UNIT)),
+        Error::DisputeNotAllowed
+    );
     w.advance(1);
     let d = w.escrow.dispute(&w.requester, &id, &1, &(50 * UNIT));
     // The member can no longer sneak a submission in.
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[1], &id, &1), Error::MilestoneNotPending);
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[1], &id, &1),
+        Error::MilestoneNotPending
+    );
     assert_err!(w.escrow.try_expire_dispute(&d), Error::DisputeNotExpired);
 
     // Nobody rules. Non-delivery is evident on-chain, so on expiry the share
@@ -366,17 +484,40 @@ fn non_delivery_is_refundable_only_through_a_dispute_after_the_deadline() {
 fn only_the_member_can_submit_and_only_the_requester_can_confirm() {
     let w = World::new();
     let (a, id) = w.coalition();
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[0], &id, &1), Error::NotMember);
-    assert_err!(w.escrow.try_submit_milestone(&w.requester, &id, &0), Error::NotMember);
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[0], &id, &3), Error::NotMember);
-    assert_err!(w.escrow.try_submit_milestone(&a.agents[0], &99, &0), Error::CoalitionNotFound);
-    w.escrow.submit_with_evidence(&a.agents[0], &id, &0, &w.hash(42));
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[0], &id, &1),
+        Error::NotMember
+    );
+    assert_err!(
+        w.escrow.try_submit_milestone(&w.requester, &id, &0),
+        Error::NotMember
+    );
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[0], &id, &3),
+        Error::NotMember
+    );
+    assert_err!(
+        w.escrow.try_submit_milestone(&a.agents[0], &99, &0),
+        Error::CoalitionNotFound
+    );
+    w.escrow
+        .submit_with_evidence(&a.agents[0], &id, &0, &w.hash(42));
     assert_eq!(
-        w.escrow.get_coalition(&id).members.get_unchecked(0).evidence,
+        w.escrow
+            .get_coalition(&id)
+            .members
+            .get_unchecked(0)
+            .evidence,
         Some(w.hash(42))
     );
-    assert_err!(w.escrow.try_confirm_milestone(&a.agents[0], &id, &0), Error::NotRequester);
-    assert_err!(w.escrow.try_confirm_milestone(&w.requester, &id, &1), Error::MilestoneNotSubmitted);
+    assert_err!(
+        w.escrow.try_confirm_milestone(&a.agents[0], &id, &0),
+        Error::NotRequester
+    );
+    assert_err!(
+        w.escrow.try_confirm_milestone(&w.requester, &id, &1),
+        Error::MilestoneNotSubmitted
+    );
 }
 
 #[test]
@@ -392,25 +533,51 @@ fn funding_must_name_exactly_the_award_winners() {
         (crony.clone(), 6_250u32),
         (a.agents[2].clone(), 1_250u32),
     ];
-    assert_err!(w.escrow.try_fund(&w.requester, &a.task_id, &swapped, &shapley), Error::MembersMismatch);
+    assert_err!(
+        w.escrow
+            .try_fund(&w.requester, &a.task_id, &swapped, &shapley),
+        Error::MembersMismatch
+    );
     let reordered = vec![
         &w.e,
         (a.agents[1].clone(), 2_500u32),
         (a.agents[0].clone(), 6_250u32),
         (a.agents[2].clone(), 1_250u32),
     ];
-    assert_err!(w.escrow.try_fund(&w.requester, &a.task_id, &reordered, &shapley), Error::MembersMismatch);
-    let short = vec![&w.e, (a.agents[0].clone(), 5_000u32), (a.agents[1].clone(), 5_000u32)];
-    assert_err!(w.escrow.try_fund(&w.requester, &a.task_id, &short, &shapley), Error::MembersMismatch);
+    assert_err!(
+        w.escrow
+            .try_fund(&w.requester, &a.task_id, &reordered, &shapley),
+        Error::MembersMismatch
+    );
+    let short = vec![
+        &w.e,
+        (a.agents[0].clone(), 5_000u32),
+        (a.agents[1].clone(), 5_000u32),
+    ];
+    assert_err!(
+        w.escrow
+            .try_fund(&w.requester, &a.task_id, &short, &shapley),
+        Error::MembersMismatch
+    );
     // Somebody other than the requester cannot fund (and so choose the split).
     assert_err!(
-        w.escrow.try_fund(&crony, &a.task_id, &w.members(&a, [2_500, 6_250, 1_250]), &shapley),
+        w.escrow.try_fund(
+            &crony,
+            &a.task_id,
+            &w.members(&a, [2_500, 6_250, 1_250]),
+            &shapley
+        ),
         Error::NotRequester
     );
     // Unawarded tasks cannot be funded.
     let open = w.post(10 * UNIT, &[("main", 10_000)], None);
     assert_err!(
-        w.escrow.try_fund(&w.requester, &open, &vec![&w.e, (crony, 10_000u32)], &SplitMethod::Flat),
+        w.escrow.try_fund(
+            &w.requester,
+            &open,
+            &vec![&w.e, (crony, 10_000u32)],
+            &SplitMethod::Flat
+        ),
         Error::WrongStatus
     );
 }
@@ -430,30 +597,79 @@ fn every_user_action_requires_the_actors_authorisation() {
     // Drop every mocked authorisation: nothing below may succeed.
     w.e.set_auths(&[]);
     let h = w.hash(1);
-    assert!(w.board.try_post_task(&w.requester, &h, &UNIT, &w.asset, &BID_WINDOW, &None).is_err());
-    assert!(w.board.try_award(&w.requester, &task, &vec![&w.e, bid.bid_id]).is_err());
+    assert!(w
+        .board
+        .try_post_task(&w.requester, &h, &UNIT, &w.asset, &BID_WINDOW, &None)
+        .is_err());
+    assert!(w
+        .board
+        .try_award(&w.requester, &task, &vec![&w.e, bid.bid_id])
+        .is_err());
     assert!(w.board.try_cancel(&w.requester, &task).is_err());
     assert!(w.board.try_pause().is_err());
     assert!(w.board.try_mark_funded(&task, &1).is_err());
-    assert!(w.board.try_set_exec_status(&a.task_id, &TaskStatus::Complete).is_err());
     assert!(w
         .board
-        .try_post_fast(&w.requester, &h, &w.asset, &vec![&w.e, (bidder.clone(), UNIT)], &60)
+        .try_set_exec_status(&a.task_id, &TaskStatus::Complete)
         .is_err());
-    assert!(w.registry.try_commit_bid(&a.agents[0], &task, &Some(0), &h).is_err());
-    assert!(w.registry.try_reveal_bid(&bidder, &bid.bid_id, &bid.price, &bid.eta, &bid.salt).is_err());
-    assert!(w.registry.try_record_winners(&task, &vec![&w.e, bid.bid_id], &1, &muster_common::SelectionRule::Manual).is_err());
-    assert!(w.escrow.try_submit_milestone(&a.agents[2], &id, &2).is_err());
-    assert!(w.escrow.try_confirm_milestone(&w.requester, &id, &0).is_err());
+    assert!(w
+        .board
+        .try_post_fast(
+            &w.requester,
+            &h,
+            &w.asset,
+            &vec![&w.e, (bidder.clone(), UNIT)],
+            &60
+        )
+        .is_err());
+    assert!(w
+        .registry
+        .try_commit_bid(&a.agents[0], &task, &Some(0), &h)
+        .is_err());
+    assert!(w
+        .registry
+        .try_reveal_bid(&bidder, &bid.bid_id, &bid.price, &bid.eta, &bid.salt)
+        .is_err());
+    assert!(w
+        .registry
+        .try_record_winners(
+            &task,
+            &vec![&w.e, bid.bid_id],
+            &1,
+            &muster_common::SelectionRule::Manual
+        )
+        .is_err());
+    assert!(w
+        .escrow
+        .try_submit_milestone(&a.agents[2], &id, &2)
+        .is_err());
+    assert!(w
+        .escrow
+        .try_confirm_milestone(&w.requester, &id, &0)
+        .is_err());
     assert!(w.escrow.try_auto_release(&bidder, &id, &0).is_err());
-    assert!(w.escrow.try_dispute(&a.agents[0], &id, &0, &(20 * UNIT)).is_err());
-    assert!(w.escrow.try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember).is_err());
+    assert!(w
+        .escrow
+        .try_dispute(&a.agents[0], &id, &0, &(20 * UNIT))
+        .is_err());
+    assert!(w
+        .escrow
+        .try_resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember)
+        .is_err());
     assert!(w.escrow.try_dissolve(&w.requester, &id).is_err());
     assert!(w.escrow.try_pause().is_err());
-    assert!(w.bridge.try_attest(&w.escrow.address, &id, &bidder, &Outcome::Delivered).is_err());
+    assert!(w
+        .bridge
+        .try_attest(&w.escrow.address, &id, &bidder, &Outcome::Delivered)
+        .is_err());
     assert!(w
         .lifecycle
-        .try_fast_form_and_execute(&w.requester, &h, &vec![&w.e, (bidder.clone(), UNIT, 10_000u32)], &w.asset)
+        .try_fast_form_and_execute(
+            &w.requester,
+            &h,
+            &vec![&w.e, (bidder.clone(), UNIT, 10_000u32)],
+            &w.asset
+        )
         .is_err());
     assert!(w.lifecycle.try_fast_settle(&w.requester, &id).is_err());
 
@@ -484,7 +700,11 @@ fn bid_ids_depend_only_on_task_subtask_and_bidder() {
     assert_eq!(w.registry.get_bid(&mine).bidder, x);
     assert_eq!(w.registry.get_bid(&mine).task_id, first);
     assert_eq!(
-        w.registry.bids_for_task(&first).iter().map(|b| b.bid_id).collect::<std::vec::Vec<_>>(),
+        w.registry
+            .bids_for_task(&first)
+            .iter()
+            .map(|b| b.bid_id)
+            .collect::<std::vec::Vec<_>>(),
         std::vec![other, mine]
     );
     assert_err!(w.registry.try_get_bid(&0), Error::BidNotFound);

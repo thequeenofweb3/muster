@@ -90,7 +90,10 @@ impl<'a> World<'a> {
                 opts.identity_registry,
             ),
         );
-        let registry_id = e.register(BidRegistry, (&admin, TIMELOCK, &board_id, &bridge_id, 50u32));
+        let registry_id = e.register(
+            BidRegistry,
+            (&admin, TIMELOCK, &board_id, &bridge_id, 50u32),
+        );
         let escrow_id = e.register(
             CoalitionEscrow,
             (
@@ -235,7 +238,14 @@ impl<'a> World<'a> {
     }
 
     /// Commit a well-formed bid. Returns `(bid_id, salt)`.
-    pub fn commit(&self, bidder: &Address, task_id: u64, subtask_id: u64, price: i128, eta: u64) -> SealedBid {
+    pub fn commit(
+        &self,
+        bidder: &Address,
+        task_id: u64,
+        subtask_id: u64,
+        price: i128,
+        eta: u64,
+    ) -> SealedBid {
         let salt = self.hash((price % 251) as u8 ^ (subtask_id as u8).wrapping_mul(31) ^ 0x5a);
         let c = self.commitment(bidder, task_id, subtask_id, price, eta, &salt);
         let bid_id = self
@@ -301,7 +311,14 @@ impl<'a> World<'a> {
         self.escrow.fund(
             &self.requester,
             &a.task_id,
-            &self.members(a, [bps.get_unchecked(0), bps.get_unchecked(1), bps.get_unchecked(2)]),
+            &self.members(
+                a,
+                [
+                    bps.get_unchecked(0),
+                    bps.get_unchecked(1),
+                    bps.get_unchecked(2),
+                ],
+            ),
             &SplitMethod::ProportionalToBid,
         )
     }

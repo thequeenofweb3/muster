@@ -5,9 +5,7 @@ extern crate std;
 use ed25519_dalek::{Signer, SigningKey};
 use soroban_sdk::{Address, Bytes, BytesN, Env, Symbol};
 
-use crate::{
-    disclosed_commitment, hidden_commitment, quote_message, AttestationQuote,
-};
+use crate::{disclosed_commitment, hidden_commitment, quote_message, AttestationQuote};
 
 /// A simulated issuer: an ed25519 key and the measurement it attests to.
 pub struct Issuer {
@@ -37,7 +35,13 @@ impl Issuer {
     }
 
     /// Sign `quote` in place for the given verifier and workload.
-    pub fn sign(&self, e: &Env, verifier: &Address, workload_tag: &Symbol, quote: &mut AttestationQuote) {
+    pub fn sign(
+        &self,
+        e: &Env,
+        verifier: &Address,
+        workload_tag: &Symbol,
+        quote: &mut AttestationQuote,
+    ) {
         let msg = quote_message(e, verifier, workload_tag, quote);
         let mut buf = std::vec![0u8; msg.len() as usize];
         msg.copy_into_slice(&mut buf);
@@ -45,6 +49,7 @@ impl Issuer {
     }
 
     /// A signed quote for a disclosed-output workload.
+    #[allow(clippy::too_many_arguments)]
     pub fn disclosed_quote(
         &self,
         e: &Env,

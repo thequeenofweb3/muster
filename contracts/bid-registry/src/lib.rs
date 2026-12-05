@@ -170,7 +170,10 @@ impl BidRegistry {
         reputation_bridge: Address,
         max_bids_per_task: u32,
     ) {
-        assert!(max_bids_per_task > 0 && max_bids_per_task <= 100, "invalid parameters");
+        assert!(
+            max_bids_per_task > 0 && max_bids_per_task <= 100,
+            "invalid parameters"
+        );
         admin::init(&e, &admin, &admin, timelock_delay_secs);
         admin::set_param(&e, &TASK_BOARD, &ParamValue::Addr(task_board));
         admin::set_param(&e, &BRIDGE, &ParamValue::Addr(reputation_bridge));
@@ -218,7 +221,7 @@ impl BidRegistry {
         if task.bid_bond > 0 {
             token::Client::new(&e, &task.bounty_asset).transfer(
                 &bidder,
-                &e.current_contract_address(),
+                e.current_contract_address(),
                 &task.bid_bond,
             );
         }
@@ -344,7 +347,11 @@ impl BidRegistry {
             bid.status = BidStatus::Void;
             bid.bond_held = 0;
             put(&e, &DataKey::Bid(bid_id), &bid);
-            let to = if cancelled { &bid.bidder } else { &task.requester };
+            let to = if cancelled {
+                &bid.bidder
+            } else {
+                &task.requester
+            };
             if bond > 0 {
                 token.transfer(&e.current_contract_address(), to, &bond);
             }

@@ -297,7 +297,7 @@ Bearer tokens: `api` (operators), `admin`, `pauser`.
   authorization entry, so the relay drafts and submits without holding a key
   (`docs/protocol.md` §6).
 - **Extra tables.** Beyond the PRD §8 model the relay adds `execution`,
-  `sealed_input`, `webhook_endpoint`, `webhook_delivery`, and a few columns
+  `sealed_input`, `webhook_endpoint`, `relay_webhook_delivery`, and a few columns
   marked "added" in `services/relay/src/schema.ts`.
 
 ## Database

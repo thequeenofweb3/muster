@@ -671,7 +671,7 @@ test("webhook delivery retries and records the outcome", async () => {
   const event = await webhooks.emit("incident.closed", { incident_id: "retry-test" });
   await webhooks.drain();
   await new Promise<void>((r) => flaky.close(() => r()));
-  const row = (await db.query("SELECT d.* FROM webhook_delivery d JOIN webhook_endpoint e ON e.id = d.endpoint_id WHERE d.event_id = $1 AND e.url LIKE '%4292%'", [event.id]))[0]!;
+  const row = (await db.query("SELECT d.* FROM relay_webhook_delivery d JOIN webhook_endpoint e ON e.id = d.endpoint_id WHERE d.event_id = $1 AND e.url LIKE '%4292%'", [event.id]))[0]!;
   assert.equal(row.attempts, 2);
   assert.equal(row.last_status, 204);
   assert.ok(row.delivered_at);

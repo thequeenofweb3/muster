@@ -304,8 +304,10 @@ export class Chain {
   /** Close time of the latest ledger, in unix seconds. */
   async ledgerTime(): Promise<number> {
     // The raw response, not `getLatestLedger()`: the parsed form decodes the
-    // ledger header XDR, which this SDK version cannot read once the network
-    // moves to a newer protocol (testnet protocol 30 broke it in Oct 2026).
+    // ledger header XDR, which an SDK cannot read once the network moves to a
+    // protocol newer than it knows (SDK 17.2 broke on testnet protocol 30 in
+    // Oct 2026; 17.4 reads it, checked 2026-12-05). Only `closeTime` is
+    // needed, so this stays: the next protocol upgrade cannot break it.
     return Number((await withRetry(() => this.server._getLatestLedger())).closeTime);
   }
 

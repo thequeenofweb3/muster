@@ -2,7 +2,9 @@
 //! (github.com/trionlabs/stellar-8004), reproducing the behaviour the
 //! ReputationBridge depends on: a validation request is filed by the agent's
 //! owner naming a validator, and only that validator may respond (0..=100).
-use soroban_sdk::{contract, contracterror, contractimpl, contracttype, Address, BytesN, Env, String, Vec};
+use soroban_sdk::{
+    contract, contracterror, contractimpl, contracttype, Address, BytesN, Env, String, Vec,
+};
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
@@ -85,7 +87,10 @@ impl MockValidation {
         if owner != caller {
             return Err(MockError::NotOwner);
         }
-        if e.storage().persistent().has(&Key::Request(request_hash.clone())) {
+        if e.storage()
+            .persistent()
+            .has(&Key::Request(request_hash.clone()))
+        {
             return Err(MockError::RequestAlreadyExists);
         }
         e.storage().persistent().set(
@@ -104,7 +109,9 @@ impl MockValidation {
             .get(&Key::AgentRequests(agent_id))
             .unwrap_or(Vec::new(&e));
         list.push_back(request_hash);
-        e.storage().persistent().set(&Key::AgentRequests(agent_id), &list);
+        e.storage()
+            .persistent()
+            .set(&Key::AgentRequests(agent_id), &list);
         Ok(())
     }
 
@@ -132,7 +139,9 @@ impl MockValidation {
         s.response = response;
         s.tag = tag;
         s.has_response = true;
-        e.storage().persistent().set(&Key::Request(request_hash), &s);
+        e.storage()
+            .persistent()
+            .set(&Key::Request(request_hash), &s);
         Ok(())
     }
 
@@ -144,7 +153,12 @@ impl MockValidation {
         e.storage().persistent().get(&Key::Request(request_hash))
     }
 
-    pub fn get_summary(e: Env, agent_id: u32, validator_addresses: Vec<Address>, tag: String) -> Summary {
+    pub fn get_summary(
+        e: Env,
+        agent_id: u32,
+        validator_addresses: Vec<Address>,
+        tag: String,
+    ) -> Summary {
         let list: Vec<BytesN<32>> = e
             .storage()
             .persistent()
@@ -156,7 +170,9 @@ impl MockValidation {
             if !s.has_response {
                 continue;
             }
-            if !validator_addresses.is_empty() && !validator_addresses.contains(&s.validator_address) {
+            if !validator_addresses.is_empty()
+                && !validator_addresses.contains(&s.validator_address)
+            {
                 continue;
             }
             if !tag.is_empty() && s.tag != tag {
@@ -167,7 +183,7 @@ impl MockValidation {
         }
         Summary {
             count,
-            average_response: if count > 0 { (total / count) as u32 } else { 0 },
+            average_response: total.checked_div(count).map_or(0, |avg| avg as u32),
         }
     }
 }

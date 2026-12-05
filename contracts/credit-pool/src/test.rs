@@ -14,7 +14,8 @@ use crate::{CreditPool, CreditPoolClient, PoolError};
 const T0: u64 = 1_800_000_000;
 const TIMELOCK: u64 = 48 * 60 * 60;
 const WINDOW: u64 = 300;
-const MAX_LOAN: i128 = 1_000_0000000;
+/// 1,000 tokens at 7 decimals.
+const MAX_LOAN: i128 = 1_000 * 10_000_000;
 
 struct Ctx {
     e: Env,
@@ -46,7 +47,10 @@ fn setup() -> Ctx {
     let borrower = Address::generate(&e);
     let lp = Address::generate(&e);
 
-    let verifier_id = e.register(AttestationVerifier, (admin.clone(), pauser.clone(), TIMELOCK));
+    let verifier_id = e.register(
+        AttestationVerifier,
+        (admin.clone(), pauser.clone(), TIMELOCK),
+    );
     let verifier = AttestationVerifierClient::new(&e, &verifier_id);
     verifier.register_workload(&admin, &tag(), &WINDOW, &Disclosure::Disclosed);
 
@@ -235,7 +239,12 @@ fn one_attestation_funds_at_most_one_loan() {
 #[test]
 fn rejects_malformed_disclosed_outputs() {
     let c = setup();
-    for bad in [&[1u8, 2, 3][..], &[0, 0, 0, 0, 0], &0u32.to_be_bytes(), &9_000u32.to_be_bytes()] {
+    for bad in [
+        &[1u8, 2, 3][..],
+        &[0, 0, 0, 0, 0],
+        &0u32.to_be_bytes(),
+        &9_000u32.to_be_bytes(),
+    ] {
         c.advance(1);
         c.attest(&c.alpha, &c.borrower, bad);
         assert_eq!(

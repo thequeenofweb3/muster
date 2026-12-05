@@ -100,7 +100,9 @@ pub struct Repaid {
 pub struct CreditPool;
 
 fn config(e: &Env) -> PoolConfig {
-    e.storage().instance().extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
+    e.storage()
+        .instance()
+        .extend_ttl(TTL_THRESHOLD, TTL_EXTEND_TO);
     e.storage().instance().get(&DataKey::Config).unwrap()
 }
 
@@ -151,7 +153,7 @@ impl CreditPool {
             return Err(PoolError::InvalidAmount);
         }
         let cfg = config(&e);
-        token::Client::new(&e, &cfg.token).transfer(&from, &e.current_contract_address(), &amount);
+        token::Client::new(&e, &cfg.token).transfer(&from, e.current_contract_address(), &amount);
         Ok(())
     }
 
@@ -250,7 +252,7 @@ impl CreditPool {
             .ok_or(PoolError::NothingToRepay)?;
         let paid = amount.min(loan.principal);
         let cfg = config(&e);
-        token::Client::new(&e, &cfg.token).transfer(&borrower, &e.current_contract_address(), &paid);
+        token::Client::new(&e, &cfg.token).transfer(&borrower, e.current_contract_address(), &paid);
         loan.principal -= paid;
         if loan.principal == 0 {
             e.storage().persistent().remove(&loan_key);
