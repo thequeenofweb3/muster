@@ -1,4 +1,5 @@
-import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { randomUUID } from "node:crypto";
+import { signWebhook } from "@muster/infra/webhook-signature";
 import type { Db } from "./db.ts";
 
 export const WEBHOOK_EVENTS = [
@@ -19,34 +20,8 @@ export interface WebhookEvent {
 
 export const SIGNATURE_HEADER = "x-umbra-signature";
 
-/** `t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<body>")>` */
-export function signWebhook(secret: string, body: string, timestamp: number): string {
-  const mac = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
-  return `t=${timestamp},v1=${mac}`;
-}
-
-/** Verify a signature header against the raw request body. */
-export function verifyWebhookSignature(
-  secret: string,
-  body: string,
-  header: string | undefined,
-  toleranceS = 300,
-  now: number = Math.floor(Date.now() / 1000),
-): boolean {
-  if (!header) return false;
-  const parts = new Map(
-    header.split(",").map((kv) => {
-      const i = kv.indexOf("=");
-      return [kv.slice(0, i), kv.slice(i + 1)] as const;
-    }),
-  );
-  const t = Number(parts.get("t"));
-  const v1 = parts.get("v1");
-  if (!Number.isSafeInteger(t) || !v1 || !/^[0-9a-f]{64}$/.test(v1)) return false;
-  if (Math.abs(now - t) > toleranceS) return false;
-  const expected = createHmac("sha256", secret).update(`${t}.${body}`).digest();
-  return timingSafeEqual(expected, Buffer.from(v1, "hex"));
-}
+// The signature format is shared with the Muster server (packages/infra).
+export { signWebhook, verifyWebhookSignature } from "@muster/infra/webhook-signature";
 
 interface Endpoint {
   id: string;

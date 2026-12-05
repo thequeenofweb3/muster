@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@muster/infra':
+        specifier: workspace:*
+        version: link:packages/infra
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
         version: 17.4.0
@@ -72,8 +75,20 @@ importers:
 
   packages/engine: {}
 
+  packages/infra:
+    dependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.5.8
+        version: 0.5.17
+      pg:
+        specifier: ^8.13.0
+        version: 8.23.1
+
   packages/protocol:
     dependencies:
+      '@muster/infra':
+        specifier: workspace:*
+        version: link:../infra
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
         version: 17.4.0
@@ -83,6 +98,9 @@ importers:
       '@muster/engine':
         specifier: workspace:*
         version: link:../engine
+      '@muster/infra':
+        specifier: workspace:*
+        version: link:../infra
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
         version: 17.4.0
@@ -95,6 +113,9 @@ importers:
       '@muster/engine':
         specifier: workspace:*
         version: link:../engine
+      '@muster/infra':
+        specifier: workspace:*
+        version: link:../infra
       '@muster/sdk':
         specifier: workspace:*
         version: link:../sdk
@@ -143,6 +164,9 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.5.8
         version: 0.5.17
+      '@muster/infra':
+        specifier: workspace:*
+        version: link:../../packages/infra
       '@phala/dcap-qvl':
         specifier: 0.6.5
         version: 0.6.5

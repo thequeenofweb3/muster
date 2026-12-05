@@ -371,8 +371,9 @@ the reveal (it receives only the commitment).
 | `POST /v1/transactions` | relay an already-signed transaction (convenience) |
 
 Ids in paths may be the uuid or the on-chain id. Webhook deliveries carry `X-Muster-Signature:
-sha256=HMAC(secret, "<timestamp>.<body>")`; `verifySignature` in `src/webhooks.ts` is the
-receiver-side check.
+t=<timestamp>,v1=HMAC(secret, "<timestamp>.<body>")`, the same format the Umbra relay uses;
+`verifySignature` in `src/webhooks.ts` is the receiver-side check and still accepts the previous
+`sha256=` form for one release.
 
 Auth (`packages/server/src/auth.ts`) follows SEP-10 v3.4.1, read from the specification text in
 `stellar/stellar-protocol` on 2026-10-07:

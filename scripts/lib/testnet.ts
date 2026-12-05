@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { Address, Asset, Keypair, Networks, Operation, hash } from "@stellar/stellar-sdk";
 import { tuneNetworking } from "@umbra/protocol";
 import { Chain, addr, i128, sym, u32, u64 } from "@umbra/relay";
+import { explorerTx as explorerLink, friendbot } from "@muster/infra/testnet";
 
 tuneNetworking();
 
@@ -110,19 +111,8 @@ export function keypairs(d: Deployment): Record<AccountRole, Keypair> {
   ) as Record<AccountRole, Keypair>;
 }
 
-async function fund(publicKey: string): Promise<void> {
-  let lastError = "";
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    try {
-      const res = await fetch(`${FRIENDBOT_URL}?addr=${publicKey}`, { signal: AbortSignal.timeout(45_000) });
-      if (res.ok) return;
-      lastError = `friendbot returned ${res.status}`;
-    } catch (err) {
-      lastError = (err as Error).message;
-    }
-    await new Promise((r) => setTimeout(r, attempt * 2000));
-  }
-  throw new Error(`could not fund ${publicKey}: ${lastError}`);
+function fund(publicKey: string): Promise<void> {
+  return friendbot(publicKey, FRIENDBOT_URL, 5);
 }
 
 const WASM_DIR = join(ROOT, "target/wasm32v1-none/release");
@@ -280,4 +270,4 @@ export function loadDeployment(): Deployment {
   return JSON.parse(readFileSync(DEPLOYMENT_FILE, "utf8")) as Deployment;
 }
 
-export const explorerTx = (txHash: string): string => `https://stellar.expert/explorer/testnet/tx/${txHash}`;
+export const explorerTx = (txHash: string): string => explorerLink(txHash);

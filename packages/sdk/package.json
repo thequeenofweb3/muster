@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.4.0",
-    "@muster/engine": "workspace:*"
+    "@muster/engine": "workspace:*",
+    "@muster/infra": "workspace:*"
   }
 }

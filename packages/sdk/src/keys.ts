@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Asset, Keypair, Operation } from '@stellar/stellar-sdk';
+import { friendbot as fundWithFriendbot } from '@muster/infra/testnet';
 import type { Chain } from './chain.ts';
 import type { Deployment } from './types.ts';
 
@@ -18,21 +19,9 @@ export function loadOrCreateKey(path: string): Keypair {
   return kp;
 }
 
-/** Create and fund an account with testnet friendbot (no-op if it exists). */
-export async function friendbot(friendbotUrl: string, account: string): Promise<void> {
-  let last = '';
-  for (let attempt = 0; attempt < 6; attempt++) {
-    try {
-      const res = await fetch(`${friendbotUrl.replace(/\/$/, '')}/?addr=${account}`, { signal: AbortSignal.timeout(45_000) });
-      if (res.ok) return;
-      last = `${res.status} ${await res.text()}`;
-      if (res.status === 400 && /exist|already funded|op_already_exists/i.test(last)) return;
-    } catch (err) {
-      last = String((err as Error).message);
-    }
-    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
-  }
-  throw new Error(`friendbot could not fund ${account}: ${last.slice(0, 300)}`);
+/** Create and fund an account with testnet friendbot (no-op if it exists). Shared with the Umbra scripts. */
+export function friendbot(friendbotUrl: string, account: string): Promise<void> {
+  return fundWithFriendbot(account, friendbotUrl);
 }
 
 /**

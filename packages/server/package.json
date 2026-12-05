@@ -12,6 +12,7 @@
     "@electric-sql/pglite": "^0.5.8",
     "pg": "^8.13.0",
     "@muster/sdk": "workspace:*",
-    "@muster/engine": "workspace:*"
+    "@muster/engine": "workspace:*",
+    "@muster/infra": "workspace:*"
   }
 }

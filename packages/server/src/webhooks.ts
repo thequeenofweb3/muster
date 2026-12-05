@@ -4,27 +4,37 @@
  * Every delivery is a JSON POST carrying
  *   X-Muster-Event:      the event type
  *   X-Muster-Delivery:   delivery id (stable across retries: use it to dedupe)
- *   X-Muster-Timestamp:  unix seconds at signing time
- *   X-Muster-Signature:  sha256=<hex HMAC-SHA256(secret, `${timestamp}.${body}`)>
+ *   X-Muster-Timestamp:  unix seconds at signing time (also inside the signature)
+ *   X-Muster-Signature:  t=<timestamp>,v1=<hex HMAC-SHA256(secret, `${timestamp}.${body}`)>
+ * The signature format is shared with the Umbra relay (packages/infra). The
+ * previous `sha256=<hex>` form is still accepted by `verifySignature` for one
+ * release.
  * Failed deliveries are retried with exponential backoff, then marked failed.
  */
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { signLegacy, signWebhook, verifyLegacySignature, verifyWebhookSignature } from '@muster/infra/webhook-signature';
 import type { Db } from './db.ts';
 import { WEBHOOK_EVENT_TYPES, type WebhookEvent, type WebhookEventType } from './projections.ts';
 
 export const MAX_ATTEMPTS = 6;
 
+/** The previous signature form, `sha256=<hex>`. Kept for receivers that still produce or test it. */
 export function sign(secret: string, timestamp: number, body: string): string {
-  return `sha256=${createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex')}`;
+  return signLegacy(secret, timestamp, body);
 }
 
-/** Receiver-side check, exported so integrators (and the tests) share one implementation. */
+/**
+ * Receiver-side check, exported so integrators (and the tests) share one
+ * implementation. Accepts the current `t=...,v1=...` form (whose timestamp
+ * must match the `X-Muster-Timestamp` header) and, for one release, the
+ * previous `sha256=...` form.
+ */
 export function verifySignature(secret: string, timestamp: string | number, body: string, signature: string, toleranceSecs = 300): boolean {
-  const t = Number(timestamp);
-  if (!Number.isFinite(t) || Math.abs(Date.now() / 1000 - t) > toleranceSecs) return false;
-  const expected = Buffer.from(sign(secret, t, body));
-  const given = Buffer.from(signature);
-  return expected.length === given.length && timingSafeEqual(expected, given);
+  if (signature.startsWith('t=')) {
+    const t = /^t=(\d+),/.exec(signature)?.[1];
+    return t !== undefined && t === String(timestamp) && verifyWebhookSignature(secret, body, signature, toleranceSecs);
+  }
+  return verifyLegacySignature(secret, timestamp, body, signature, toleranceSecs);
 }
 
 export class Webhooks {
@@ -117,7 +127,7 @@ export class Webhooks {
               'x-muster-event': d.event_type,
               'x-muster-delivery': d.id,
               'x-muster-timestamp': String(timestamp),
-              'x-muster-signature': sign(d.secret, timestamp, body),
+              'x-muster-signature': signWebhook(d.secret, body, timestamp),
             },
             body,
             signal: AbortSignal.timeout(10_000),

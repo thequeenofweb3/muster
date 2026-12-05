@@ -41,7 +41,8 @@
     "@umbra/workloads": "workspace:*",
     "@umbra/enclave-sim": "workspace:*",
     "@umbra/relay": "workspace:*",
-    "@umbra/enclave-app": "workspace:*"
+    "@umbra/enclave-app": "workspace:*",
+    "@muster/infra": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
