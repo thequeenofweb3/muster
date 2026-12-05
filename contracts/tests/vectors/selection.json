@@ -1,0 +1,1873 @@
+{
+ "max_weighted_bounty": "168456617287593298744244855164241",
+ "cases": [
+  {
+   "name": "veteran at 100 with reputation 20 beats a newcomer at 88",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "11",
+     "price": "1000000000",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "12",
+     "price": "880000000",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "11",
+    "12"
+   ]
+  },
+  {
+   "name": "equal effective price falls to the lower raw price",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "1",
+     "price": "120",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "2",
+     "price": "100",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "3",
+     "price": "200",
+     "eta_secs": 60,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "2",
+    "1",
+    "3"
+   ]
+  },
+  {
+   "name": "identical price and reputation fall to eta, then to the lower bid id",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "18446744073709551615",
+     "price": "50",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "9223372036854775808",
+     "price": "50",
+     "eta_secs": 30,
+     "reputation": 90
+    },
+    {
+     "bid_id": "7",
+     "price": "50",
+     "eta_secs": 31,
+     "reputation": 0
+    },
+    {
+     "bid_id": "8",
+     "price": "51",
+     "eta_secs": 1,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "9223372036854775808",
+    "18446744073709551615",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "name": "largest bounty the weighted rule admits does not overflow",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 10000,
+   "candidates": [
+    {
+     "bid_id": "1",
+     "price": "168456617287593298744244855164241",
+     "eta_secs": 5,
+     "reputation": 100
+    },
+    {
+     "bid_id": "2",
+     "price": "1667887299877161373705394605586",
+     "eta_secs": 5,
+     "reputation": 0
+    },
+    {
+     "bid_id": "3",
+     "price": "1667887299877161373705394605587",
+     "eta_secs": 5,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4",
+     "price": "168456617287593298744244855164240",
+     "eta_secs": 5,
+     "reputation": 99
+    }
+   ],
+   "ranking": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "name": "weight 0 is price-only",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "1",
+     "price": "100",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "2",
+     "price": "99",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "2",
+    "1"
+   ]
+  },
+  {
+   "name": "random 0",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "3524272289308783",
+     "price": "184094142370608",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "1491459499577559",
+     "price": "184094142370608",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "13",
+     "price": "38352946327210",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "40",
+     "price": "92047071185304",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "22",
+     "price": "92047071185304",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "28",
+     "price": "38352946327210",
+     "eta_secs": 30,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "13",
+    "28",
+    "40",
+    "22",
+    "1491459499577559",
+    "3524272289308783"
+   ]
+  },
+  {
+   "name": "random 1",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "21",
+     "price": "1179756",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "7437251373126886",
+     "price": "1310840",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "37",
+     "price": "393252",
+     "eta_secs": 90,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "37",
+    "21",
+    "7437251373126886"
+   ]
+  },
+  {
+   "name": "random 2",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 10000,
+   "candidates": [
+    {
+     "bid_id": "12",
+     "price": "1692515340",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "3848084494637406",
+     "price": "3385030680",
+     "eta_secs": 90,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "3848084494637406",
+    "12"
+   ]
+  },
+  {
+   "name": "random 3",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "39",
+     "price": "293284795097316",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "2169151495703567",
+     "price": "244403995914430",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "34",
+     "price": "733211987743290",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "29",
+     "price": "488807991828860",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "4",
+     "price": "879854385291948",
+     "eta_secs": 60,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "2169151495703567",
+    "39",
+    "29",
+    "34",
+    "4"
+   ]
+  },
+  {
+   "name": "random 4",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "3",
+     "price": "10343496",
+     "eta_secs": 90,
+     "reputation": 25
+    },
+    {
+     "bid_id": "24",
+     "price": "17239160",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "32",
+     "price": "20686992",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "7521155453935836",
+     "price": "4309790",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "6392795845298937",
+     "price": "10343496",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "38",
+     "price": "8619580",
+     "eta_secs": 90,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "7521155453935836",
+    "38",
+    "3",
+    "6392795845298937",
+    "24",
+    "32"
+   ]
+  },
+  {
+   "name": "random 5",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 10000,
+   "candidates": [
+    {
+     "bid_id": "2",
+     "price": "7020934744480",
+     "eta_secs": 90,
+     "reputation": 50
+    },
+    {
+     "bid_id": "8",
+     "price": "5265701058360",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "6400727136108081",
+     "price": "2106280423344",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "22",
+     "price": "7020934744480",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "6834550356239598",
+     "price": "3510467372240",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "6481893222935003",
+     "price": "2106280423344",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "1",
+     "price": "7020934744480",
+     "eta_secs": 30,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "6481893222935003",
+    "8",
+    "6400727136108081",
+    "2",
+    "6834550356239598",
+    "1",
+    "22"
+   ]
+  },
+  {
+   "name": "random 6",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 250,
+   "candidates": [
+    {
+     "bid_id": "39",
+     "price": "116437660323966",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "4",
+     "price": "32343794534435",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "26",
+     "price": "129375178137740",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "20",
+     "price": "129375178137740",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "5884438122737485",
+     "price": "32343794534435",
+     "eta_secs": 30,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "5884438122737485",
+    "4",
+    "39",
+    "20",
+    "26"
+   ]
+  },
+  {
+   "name": "random 7",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "35",
+     "price": "45596227986975072",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "5925733797769912",
+     "price": "151987426623250240",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "2017546608582715",
+     "price": "113990569967437680",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "34",
+     "price": "182384911947900288",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "25",
+     "price": "113990569967437680",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "39",
+     "price": "113990569967437680",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "2253194047577468",
+     "price": "45596227986975072",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "35",
+    "2253194047577468",
+    "25",
+    "39",
+    "2017546608582715",
+    "5925733797769912",
+    "34"
+   ]
+  },
+  {
+   "name": "random 8",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "7644648514955494",
+     "price": "25846716943420520",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "9",
+     "price": "19385037707565390",
+     "eta_secs": 30,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "9",
+    "7644648514955494"
+   ]
+  },
+  {
+   "name": "random 9",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 2553,
+   "candidates": [
+    {
+     "bid_id": "31",
+     "price": "4651275",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "6557968668631051",
+     "price": "13953825",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "7483318237017258",
+     "price": "4651275",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "15",
+     "price": "18605100",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "1690317042403182",
+     "price": "13953825",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4920044105579388",
+     "price": "13953825",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "8829629113653329",
+     "price": "18605100",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "16",
+     "price": "9302550",
+     "eta_secs": 90,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "6557968668631051",
+    "7483318237017258",
+    "16",
+    "8829629113653329",
+    "31",
+    "1690317042403182",
+    "4920044105579388",
+    "15"
+   ]
+  },
+  {
+   "name": "random 10",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 1388,
+   "candidates": [
+    {
+     "bid_id": "17",
+     "price": "1287391530019100",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "1069292556732500",
+     "price": "386217459005730",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "18",
+     "price": "386217459005730",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "16",
+     "price": "1287391530019100",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4",
+     "price": "321847882504775",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "5055499275933506",
+     "price": "1544869836022920",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "39",
+     "price": "321847882504775",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "4",
+    "18",
+    "1069292556732500",
+    "17",
+    "39",
+    "5055499275933506",
+    "16"
+   ]
+  },
+  {
+   "name": "random 11",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 250,
+   "candidates": [
+    {
+     "bid_id": "5",
+     "price": "96837210",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "30",
+     "price": "174306978",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "37",
+     "price": "145255815",
+     "eta_secs": 60,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "5",
+    "37",
+    "30"
+   ]
+  },
+  {
+   "name": "random 12",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "9",
+     "price": "20656604030605800",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "4677508386779628",
+     "price": "49575849673453920",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "32",
+     "price": "20656604030605800",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "3008817486357354",
+     "price": "41313208061211600",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "4276522239872392",
+     "price": "10328302015302900",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "39",
+     "price": "30984906045908700",
+     "eta_secs": 90,
+     "reputation": 25
+    },
+    {
+     "bid_id": "7125781853278740",
+     "price": "20656604030605800",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "1945585438025348",
+     "price": "41313208061211600",
+     "eta_secs": 30,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "4276522239872392",
+    "9",
+    "32",
+    "7125781853278740",
+    "39",
+    "1945585438025348",
+    "3008817486357354",
+    "4677508386779628"
+   ]
+  },
+  {
+   "name": "random 13",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "9",
+     "price": "111595920",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "8306283356001816",
+     "price": "46498300",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "5960239942569941",
+     "price": "46498300",
+     "eta_secs": 90,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "5960239942569941",
+    "8306283356001816",
+    "9"
+   ]
+  },
+  {
+   "name": "random 14",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "3525567219480041",
+     "price": "88337644583939490",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "25",
+     "price": "212010347001454776",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "3525567219480041",
+    "25"
+   ]
+  },
+  {
+   "name": "random 15",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "39",
+     "price": "88466938651449560",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "1286198002937144",
+     "price": "88466938651449560",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "3168185634314563",
+     "price": "44233469325724780",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "19",
+     "price": "132700407977174340",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "2256499170371804",
+     "price": "176933877302899120",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "3168185634314563",
+    "39",
+    "1286198002937144",
+    "19",
+    "2256499170371804"
+   ]
+  },
+  {
+   "name": "random 16",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "19",
+     "price": "15345234",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "39",
+     "price": "4262565",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "33",
+     "price": "17050260",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "2555403168902244",
+     "price": "17050260",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "10",
+     "price": "12787695",
+     "eta_secs": 30,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "39",
+    "10",
+    "19",
+    "2555403168902244",
+    "33"
+   ]
+  },
+  {
+   "name": "random 17",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 8230,
+   "candidates": [
+    {
+     "bid_id": "5989058803890428",
+     "price": "37800",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "3",
+     "price": "45360",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "18",
+     "price": "56700",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "658229227379504",
+     "price": "18900",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4687189369244360",
+     "price": "45360",
+     "eta_secs": 90,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "4687189369244360",
+    "18",
+    "5989058803890428",
+    "658229227379504",
+    "3"
+   ]
+  },
+  {
+   "name": "random 18",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "13",
+     "price": "73478355",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "3649627397638878",
+     "price": "58782684",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "5",
+     "price": "24492785",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "5017122151612127",
+     "price": "48985570",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "2310125266250252",
+     "price": "24492785",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "5",
+    "2310125266250252",
+    "3649627397638878",
+    "5017122151612127",
+    "13"
+   ]
+  },
+  {
+   "name": "random 19",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 50,
+   "candidates": [
+    {
+     "bid_id": "7504540671295040",
+     "price": "31439993690008950",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "8688610422545320",
+     "price": "125759974760035800",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "12",
+     "price": "150911969712042960",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "34",
+     "price": "94319981070026850",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "2502584477281036",
+     "price": "75455984856021480",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "6",
+     "price": "31439993690008950",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "2469986723016031",
+     "price": "62879987380017900",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "28",
+     "price": "113183977284032220",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "7504540671295040",
+    "6",
+    "2469986723016031",
+    "2502584477281036",
+    "8688610422545320",
+    "34",
+    "28",
+    "12"
+   ]
+  },
+  {
+   "name": "random 20",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "6",
+     "price": "158571760",
+     "eta_secs": 90,
+     "reputation": 50
+    },
+    {
+     "bid_id": "25",
+     "price": "158571760",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "29",
+     "price": "39642940",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "24",
+     "price": "39642940",
+     "eta_secs": 60,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "24",
+    "29",
+    "25",
+    "6"
+   ]
+  },
+  {
+   "name": "random 21",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "2780163298777404",
+     "price": "50408969510518506",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "6",
+     "price": "84014949184197510",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "34",
+     "price": "126022423776296265",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "858332709731237",
+     "price": "42007474592098755",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "24",
+     "price": "42007474592098755",
+     "eta_secs": 90,
+     "reputation": 25
+    },
+    {
+     "bid_id": "35",
+     "price": "168029898368395020",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "32",
+     "price": "42007474592098755",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "21",
+     "price": "126022423776296265",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "858332709731237",
+    "24",
+    "32",
+    "2780163298777404",
+    "6",
+    "34",
+    "21",
+    "35"
+   ]
+  },
+  {
+   "name": "random 22",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "4013397258134849",
+     "price": "83190121726523910",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "3136380507012423",
+     "price": "83190121726523910",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "16",
+     "price": "83190121726523910",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "11",
+     "price": "99828146071828692",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "20",
+     "price": "166380243453047820",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "2404819519049214",
+     "price": "166380243453047820",
+     "eta_secs": 30,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "4013397258134849",
+    "16",
+    "3136380507012423",
+    "11",
+    "2404819519049214",
+    "20"
+   ]
+  },
+  {
+   "name": "random 23",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "36",
+     "price": "16493244752980",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "5745487954410907",
+     "price": "4947973425894",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "5",
+     "price": "4947973425894",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "5574690290122046",
+     "price": "4123311188245",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "34",
+     "price": "4123311188245",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "5",
+    "5574690290122046",
+    "5745487954410907",
+    "34",
+    "36"
+   ]
+  },
+  {
+   "name": "random 24",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "25",
+     "price": "1056980",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "28",
+     "price": "528490",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "6160444224669997",
+     "price": "1268376",
+     "eta_secs": 90,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "28",
+    "25",
+    "6160444224669997"
+   ]
+  },
+  {
+   "name": "random 25",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "33",
+     "price": "12069420696",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "22",
+     "price": "2514462645",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "40",
+     "price": "9052065522",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "3",
+     "price": "5028925290",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "30",
+     "price": "7543387935",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "4586375790576956",
+     "price": "5028925290",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "4284591260637849",
+     "price": "7543387935",
+     "eta_secs": 60,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "22",
+    "4586375790576956",
+    "40",
+    "3",
+    "30",
+    "4284591260637849",
+    "33"
+   ]
+  },
+  {
+   "name": "random 26",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "6421070541799302",
+     "price": "200",
+     "eta_secs": 90,
+     "reputation": 50
+    },
+    {
+     "bid_id": "32",
+     "price": "50",
+     "eta_secs": 90,
+     "reputation": 50
+    },
+    {
+     "bid_id": "35",
+     "price": "150",
+     "eta_secs": 30,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "32",
+    "35",
+    "6421070541799302"
+   ]
+  },
+  {
+   "name": "random 27",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "3347230267054683",
+     "price": "124034697681916056",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4",
+     "price": "103362248068263380",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "5",
+     "price": "51681124034131690",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "25",
+     "price": "25840562017065845",
+     "eta_secs": 30,
+     "reputation": 50
+    },
+    {
+     "bid_id": "11",
+     "price": "77521686051197535",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "13",
+     "price": "51681124034131690",
+     "eta_secs": 90,
+     "reputation": 100
+    },
+    {
+     "bid_id": "26",
+     "price": "51681124034131690",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "6",
+     "price": "51681124034131690",
+     "eta_secs": 60,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "25",
+    "13",
+    "5",
+    "6",
+    "26",
+    "11",
+    "4",
+    "3347230267054683"
+   ]
+  },
+  {
+   "name": "random 28",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "19",
+     "price": "36099515890",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "8739811650668502",
+     "price": "43319419068",
+     "eta_secs": 90,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "19",
+    "8739811650668502"
+   ]
+  },
+  {
+   "name": "random 29",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 354,
+   "candidates": [
+    {
+     "bid_id": "2596735628829057",
+     "price": "1747580",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "34",
+     "price": "873790",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "7590269210657258",
+     "price": "1747580",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "33",
+     "price": "1572822",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "32",
+     "price": "1310685",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "7",
+     "price": "524274",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "29",
+     "price": "1310685",
+     "eta_secs": 60,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "29",
+    "33",
+    "7590269210657258",
+    "34",
+    "7",
+    "32",
+    "2596735628829057"
+   ]
+  },
+  {
+   "name": "random 30",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 10000,
+   "candidates": [
+    {
+     "bid_id": "738606952082492",
+     "price": "160945616288588220",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "6908742707475708",
+     "price": "48283684886576466",
+     "eta_secs": 30,
+     "reputation": 20
+    },
+    {
+     "bid_id": "4485701263411348",
+     "price": "80472808144294110",
+     "eta_secs": 90,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "6908742707475708",
+    "738606952082492",
+    "4485701263411348"
+   ]
+  },
+  {
+   "name": "random 31",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "25",
+     "price": "95925",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "646975721202163",
+     "price": "127900",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "3745956134559421",
+     "price": "31975",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4764812065661084",
+     "price": "38370",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "13",
+     "price": "38370",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "29",
+     "price": "95925",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "19",
+     "price": "127900",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "3745956134559421",
+    "4764812065661084",
+    "13",
+    "29",
+    "25",
+    "19",
+    "646975721202163"
+   ]
+  },
+  {
+   "name": "random 32",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "28",
+     "price": "4354987148675",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "31",
+     "price": "13064961446025",
+     "eta_secs": 90,
+     "reputation": 25
+    }
+   ],
+   "ranking": [
+    "28",
+    "31"
+   ]
+  },
+  {
+   "name": "random 33",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 100,
+   "candidates": [
+    {
+     "bid_id": "40",
+     "price": "118405860",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "9",
+     "price": "118405860",
+     "eta_secs": 60,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "9",
+    "40"
+   ]
+  },
+  {
+   "name": "random 34",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 2725,
+   "candidates": [
+    {
+     "bid_id": "7181711627426548",
+     "price": "819005430",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "21",
+     "price": "1965613032",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "3122128216437387",
+     "price": "1965613032",
+     "eta_secs": 60,
+     "reputation": 100
+    },
+    {
+     "bid_id": "10",
+     "price": "409502715",
+     "eta_secs": 60,
+     "reputation": 100
+    }
+   ],
+   "ranking": [
+    "10",
+    "3122128216437387",
+    "21",
+    "7181711627426548"
+   ]
+  },
+  {
+   "name": "random 35",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 50,
+   "candidates": [
+    {
+     "bid_id": "26",
+     "price": "25428509953750",
+     "eta_secs": 90,
+     "reputation": 25
+    },
+    {
+     "bid_id": "34",
+     "price": "12714254976875",
+     "eta_secs": 60,
+     "reputation": 25
+    },
+    {
+     "bid_id": "1029617074515442",
+     "price": "15257105972250",
+     "eta_secs": 60,
+     "reputation": 0
+    },
+    {
+     "bid_id": "4",
+     "price": "38142764930625",
+     "eta_secs": 90,
+     "reputation": 50
+    },
+    {
+     "bid_id": "7212825335767544",
+     "price": "25428509953750",
+     "eta_secs": 30,
+     "reputation": 100
+    },
+    {
+     "bid_id": "12",
+     "price": "61028423889000",
+     "eta_secs": 30,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "34",
+    "1029617074515442",
+    "7212825335767544",
+    "26",
+    "4",
+    "12"
+   ]
+  },
+  {
+   "name": "random 36",
+   "rule": "price_only",
+   "weight_hundredths": 0,
+   "candidates": [
+    {
+     "bid_id": "21",
+     "price": "1606691592880",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "26",
+     "price": "1928029911456",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "10",
+     "price": "1205018694660",
+     "eta_secs": 30,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "10",
+    "21",
+    "26"
+   ]
+  },
+  {
+   "name": "random 37",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 50,
+   "candidates": [
+    {
+     "bid_id": "23",
+     "price": "53134665596836890",
+     "eta_secs": 90,
+     "reputation": 20
+    },
+    {
+     "bid_id": "1767742579464753",
+     "price": "63761598716204268",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "15",
+     "price": "53134665596836890",
+     "eta_secs": 30,
+     "reputation": 25
+    },
+    {
+     "bid_id": "5740704193588381",
+     "price": "79701998395255335",
+     "eta_secs": 60,
+     "reputation": 50
+    },
+    {
+     "bid_id": "9",
+     "price": "95642398074306402",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "1",
+     "price": "95642398074306402",
+     "eta_secs": 60,
+     "reputation": 50
+    }
+   ],
+   "ranking": [
+    "15",
+    "23",
+    "1767742579464753",
+    "5740704193588381",
+    "1",
+    "9"
+   ]
+  },
+  {
+   "name": "random 38",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 50,
+   "candidates": [
+    {
+     "bid_id": "36",
+     "price": "156000",
+     "eta_secs": 30,
+     "reputation": 0
+    },
+    {
+     "bid_id": "45569582150289",
+     "price": "78000",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "6",
+     "price": "93600",
+     "eta_secs": 90,
+     "reputation": 0
+    }
+   ],
+   "ranking": [
+    "45569582150289",
+    "6",
+    "36"
+   ]
+  },
+  {
+   "name": "random 39",
+   "rule": "price_reputation_weighted",
+   "weight_hundredths": 50,
+   "candidates": [
+    {
+     "bid_id": "26",
+     "price": "259650",
+     "eta_secs": 90,
+     "reputation": 0
+    },
+    {
+     "bid_id": "6",
+     "price": "86550",
+     "eta_secs": 60,
+     "reputation": 20
+    },
+    {
+     "bid_id": "14",
+     "price": "86550",
+     "eta_secs": 90,
+     "reputation": 20
+    }
+   ],
+   "ranking": [
+    "6",
+    "14",
+    "26"
+   ]
+  }
+ ]
+}

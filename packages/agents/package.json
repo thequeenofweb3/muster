@@ -1,0 +1,15 @@
+{
+  "name": "@muster/agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.132.0",
+    "@muster/engine": "workspace:*",
+    "@muster/sdk": "workspace:*",
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

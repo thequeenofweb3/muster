@@ -1,0 +1,13 @@
+Muster
+Copyright 2026 the Stellar Institutional Kit contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository merges two projects of the Stellar Institutional Kit: muster
+(multi-agent coalitions on Soroban, previously MIT, relicensed to Apache-2.0
+by its author on 2026-11-27) and umbra (TEE attestations verified on Soroban,
+Apache-2.0). Third-party code copied into this repository, if any, is listed
+here with its source, commit and licence. None is copied at the time of the
+merge. Normal package-manager dependencies are not copied code and are
+recorded in the lockfiles. The Phala dstack simulator is downloaded at run
+time by `pnpm umbra:dstack-sim:fetch` into `.umbra/` and is never committed.

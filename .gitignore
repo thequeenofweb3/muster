@@ -1,0 +1,14 @@
+node_modules/
+target/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.muster/
+*.secret
+test_snapshots/
+.umbra/
+*.log
+target-wasm/
+!docs/evidence/**/*.log

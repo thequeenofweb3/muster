@@ -1,0 +1,28 @@
+[package]
+name = "attestation-verifier"
+description = "Umbra AttestationVerifier: on-chain verification of TEE attestation quotes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+verifier-interface = { path = "../verifier-interface" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+ed25519-dalek = "2"
+proptest = "1"
+
+[features]
+# Exposes the quote-signing test helpers to downstream contract tests.
+testutils = ["soroban-sdk/testutils", "dep:ed25519-dalek"]
+
+[dependencies.ed25519-dalek]
+version = "2"
+optional = true

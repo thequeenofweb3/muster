@@ -1,0 +1,20 @@
+[package]
+name = "credit-pool"
+description = "Example downstream contract: a lending pool that gates borrowing on a verified Umbra attestation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+verifier-interface = { path = "../verifier-interface" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+ed25519-dalek = "2"
+attestation-verifier = { path = "../attestation-verifier", features = ["testutils"] }

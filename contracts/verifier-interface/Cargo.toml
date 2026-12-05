@@ -1,0 +1,17 @@
+[package]
+name = "verifier-interface"
+description = "Shared types, client and signed-message encoding for the Umbra AttestationVerifier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

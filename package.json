@@ -1,0 +1,54 @@
+{
+  "name": "muster",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-agent coordination on Stellar: sealed-bid coalitions with committed splits and escrow, plus TEE-attested agent work (simulated enclaves). Testnet only.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "scripts": {
+    "build:contracts": "CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} stellar contract build",
+    "test:contracts": "CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} cargo test --workspace",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"packages/*/test/*.test.ts\" \"packages/*/src/**/*.test.ts\" \"services/*/src/**/*.test.ts\"",
+    "test:pg": "node --test packages/server/test/server.test.ts services/relay/src/relay.test.ts",
+    "deploy:testnet": "node packages/e2e/src/deploy.ts",
+    "e2e": "node packages/e2e/src/run.ts",
+    "server": "node packages/server/src/main.ts",
+    "muster": "node packages/agents/src/cli.ts",
+    "demo:selection": "node packages/engine/src/demo.ts",
+    "umbra:test:adapters": "node --test services/relay/src/adapters/adapters.test.ts",
+    "umbra:dstack-sim:fetch": "node scripts/dstack-simulator.ts",
+    "umbra:test:dstack-sim": "UMBRA_DSTACK_SIMULATOR_DIR=${UMBRA_DSTACK_SIMULATOR_DIR:-.umbra/dstack-simulator} node --test services/relay/src/adapters/adapters.test.ts",
+    "umbra:deploy:testnet": "node scripts/deploy.ts",
+    "umbra:enclave:alpha": "node services/enclave-sim/src/main.ts --vendor sim-alpha --port 4210",
+    "umbra:enclave:beta": "node services/enclave-sim/src/main.ts --vendor sim-beta --port 4211",
+    "umbra:enclave:dstack": "node services/enclave-app/src/main-dstack.ts",
+    "umbra:enclave:acurast-mock": "node services/enclave-app/src/mock-acurast.ts",
+    "umbra:relay": "node services/relay/src/main.ts",
+    "umbra:admin": "node --env-file-if-exists=.env scripts/admin.ts",
+    "umbra:attest:phala": "node scripts/attest-phala.ts",
+    "umbra:e2e": "node scripts/e2e.ts",
+    "umbra:drill": "node scripts/e2e.ts --only-drill",
+    "umbra:revoke": "node --env-file-if-exists=.env scripts/revoke.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@umbra/protocol": "workspace:*",
+    "@umbra/workloads": "workspace:*",
+    "@umbra/enclave-sim": "workspace:*",
+    "@umbra/relay": "workspace:*",
+    "@umbra/enclave-app": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.9.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": []
+  }
+}
