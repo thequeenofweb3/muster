@@ -13,9 +13,11 @@
 
 use muster_common::{
     admin::{self, ParamValue, PendingParam},
+    attested::AttestationVerifierClient,
     bump_instance, get,
     interfaces::BidRegistryClient,
-    put, selection, Award, Error, SelectionRule, Subtask, Task, TaskStatus, BPS,
+    put, selection, AttestationRequirement, AttestationRule, Award, Error, SelectionRule, Subtask,
+    Task, TaskStatus, BPS,
 };
 use soroban_sdk::{
     contract, contractevent, contractimpl, contracttype, symbol_short, Address, BytesN, Env,
@@ -31,6 +33,9 @@ pub const MIN_WINDOW: Symbol = symbol_short!("min_win");
 pub const BID_REGISTRY: Symbol = symbol_short!("registry");
 pub const ESCROW: Symbol = symbol_short!("escrow");
 pub const LIFECYCLE: Symbol = symbol_short!("lifecycle");
+/// Umbra `AttestationVerifier` that new attested tasks point at (ADR-0002).
+/// Timelocked like every parameter; tasks snapshot it when posted.
+pub const VERIFIER: Symbol = symbol_short!("verifier");
 
 pub const MAX_SUBTASKS: u32 = 16;
 
@@ -56,6 +61,7 @@ pub struct TaskPosted {
     pub subtasks: Vec<Subtask>,
     pub fast_path: bool,
     pub selection: SelectionRule,
+    pub attestation: AttestationRule,
 }
 
 #[contractevent]
@@ -121,6 +127,7 @@ fn create_task(
     min_reputation: Option<u32>,
     subtasks: Vec<Subtask>,
     rule: SelectionRule,
+    attestation: AttestationRule,
 ) -> Result<u64, Error> {
     requester.require_auth();
     admin::require_not_paused(e)?;
@@ -165,6 +172,7 @@ fn create_task(
         coalition_id: None,
         fast_path: false,
         selection: rule,
+        attestation,
     };
     put(e, &DataKey::Task(task.id), &task);
     bump_instance(e);
@@ -186,6 +194,7 @@ fn emit_posted(e: &Env, t: &Task) {
         subtasks: t.subtasks.clone(),
         fast_path: t.fast_path,
         selection: t.selection,
+        attestation: t.attestation.clone(),
     }
     .publish(e);
 }
@@ -252,6 +261,7 @@ impl TaskBoard {
             min_reputation,
             subtasks,
             SelectionRule::Manual,
+            AttestationRule::NotRequired,
         )
     }
 
@@ -278,6 +288,7 @@ impl TaskBoard {
             min_reputation,
             subtasks,
             SelectionRule::Manual,
+            AttestationRule::NotRequired,
         )
     }
 
@@ -312,6 +323,54 @@ impl TaskBoard {
             min_reputation,
             subtasks,
             rule,
+            AttestationRule::NotRequired,
+        )
+    }
+
+    /// Post a ruled task whose bidders and deliveries must carry a valid
+    /// execution attestation for `workload_tag` (ADR-0002). The verifier is
+    /// the TaskBoard's `verifier` parameter at posting time, snapshotted on the
+    /// task. `NotWired` if no verifier is set, `UnknownWorkload` if the
+    /// verifier does not know the workload.
+    #[allow(clippy::too_many_arguments)]
+    pub fn post_task_attested(
+        e: Env,
+        requester: Address,
+        spec_hash: BytesN<32>,
+        bounty: i128,
+        bounty_asset: Address,
+        bid_window_secs: u64,
+        min_reputation: Option<u32>,
+        subtasks: Vec<Subtask>,
+        rule: SelectionRule,
+        workload_tag: Symbol,
+    ) -> Result<u64, Error> {
+        let verifier = admin::addr(&e, &VERIFIER)?;
+        if AttestationVerifierClient::new(&e, &verifier)
+            .workload(&workload_tag)
+            .is_none()
+        {
+            return Err(Error::UnknownWorkload);
+        }
+        let subtasks = if subtasks.is_empty() {
+            default_subtasks(&e, &spec_hash)
+        } else {
+            subtasks
+        };
+        create_task(
+            &e,
+            requester,
+            spec_hash,
+            bounty,
+            bounty_asset,
+            bid_window_secs,
+            min_reputation,
+            subtasks,
+            rule,
+            AttestationRule::Required(AttestationRequirement {
+                verifier,
+                workload_tag,
+            }),
         )
     }
 
@@ -382,6 +441,7 @@ impl TaskBoard {
             fast_path: true,
             // Members were agreed off-chain: there is no auction to verify.
             selection: SelectionRule::Manual,
+            attestation: AttestationRule::NotRequired,
         };
         put(&e, &DataKey::Task(task.id), &task);
         bump_instance(&e);
@@ -558,6 +618,7 @@ impl TaskBoard {
         let ok = match (&key, &value) {
             (k, ParamValue::Num(n)) if *k == REVEAL_SECS => *n > 0,
             (k, ParamValue::Num(n)) if *k == BID_BOND || *k == MIN_WINDOW => *n >= 0,
+            (k, ParamValue::Addr(_)) if *k == VERIFIER => true,
             (k, _) => *k == admin::ADMIN || *k == admin::PAUSER || *k == admin::TL_DELAY,
         };
         if !ok {

@@ -1226,6 +1226,7 @@ name = "muster-common"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
+ "verifier-interface",
 ]
 
 [[package]]
@@ -1248,6 +1249,7 @@ dependencies = [
 name = "muster-tests"
 version = "0.1.0"
 dependencies = [
+ "attestation-verifier",
  "muster-bid-registry",
  "muster-coalition-escrow",
  "muster-coalition-lifecycle",

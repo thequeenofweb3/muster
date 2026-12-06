@@ -79,4 +79,12 @@ pub enum Error {
     AcceptWindowClosed = 73,
     AlreadyAccepted = 74,
     FormationPending = 75,
+    /// `post_task_attested` names a workload the verifier does not know.
+    UnknownWorkload = 76,
+    /// The task requires an execution attestation and the caller has no valid one.
+    AttestationRequired = 77,
+    /// The attestation predates the coalition or commits to a different output.
+    AttestationMismatch = 78,
+    /// `submit_attested` on a coalition whose task required no attestation.
+    NotAttestedTask = 79,
 }

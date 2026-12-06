@@ -16,6 +16,7 @@ muster-bid-registry = { path = "../bid-registry" }
 muster-coalition-escrow = { path = "../coalition-escrow" }
 muster-coalition-lifecycle = { path = "../coalition-lifecycle" }
 muster-reputation-bridge = { path = "../reputation-bridge" }
+attestation-verifier = { path = "../attestation-verifier", features = ["testutils"] }
 
 [dev-dependencies]
 proptest = "1"

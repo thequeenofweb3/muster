@@ -1,4 +1,4 @@
-use soroban_sdk::{contracttype, Address, BytesN, String, Vec};
+use soroban_sdk::{contracttype, Address, BytesN, String, Symbol, Vec};
 
 // ---------------------------------------------------------------- TaskBoard
 
@@ -76,6 +76,41 @@ pub struct Task {
     pub fast_path: bool,
     /// Rule committed at posting time; `award` must follow it.
     pub selection: SelectionRule,
+    /// Execution attestation bidders and deliveries must carry (ADR-0002).
+    pub attestation: AttestationRule,
+}
+
+/// An execution attestation a task requires (ADR-0002): the agent's latest
+/// attestation for `workload_tag` in the Umbra `AttestationVerifier` at
+/// `verifier` must be valid. Snapshotted when the task is posted.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AttestationRequirement {
+    pub verifier: Address,
+    pub workload_tag: Symbol,
+}
+
+/// Whether a task (and the coalition funded from it) requires an execution
+/// attestation. An enum rather than `Option<AttestationRequirement>`: Soroban's
+/// test conversions cannot carry an optional custom struct.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum AttestationRule {
+    NotRequired,
+    Required(AttestationRequirement),
+}
+
+impl AttestationRule {
+    pub fn requirement(&self) -> Option<&AttestationRequirement> {
+        match self {
+            AttestationRule::Required(req) => Some(req),
+            AttestationRule::NotRequired => None,
+        }
+    }
+
+    pub fn is_required(&self) -> bool {
+        matches!(self, AttestationRule::Required(_))
+    }
 }
 
 // -------------------------------------------------------------- BidRegistry
@@ -200,6 +235,9 @@ pub struct Coalition {
     /// When the coalition formed (equals `funded_at` if nobody had to accept;
     /// 0 while forming or if it was aborted).
     pub formed_at: u64,
+    /// The task's attestation requirement, snapshotted at funding. When set,
+    /// milestones are accepted only through `submit_attested`.
+    pub attestation: AttestationRule,
 }
 
 #[contracttype]
@@ -263,6 +301,8 @@ pub struct Attestation {
     /// True when the attestation was also written to the external
     /// (Stellar 8004) Validation Registry.
     pub external: bool,
+    /// True for a delivery accepted with an execution attestation (ADR-0002).
+    pub verified: bool,
 }
 
 #[contracttype]
@@ -273,6 +313,8 @@ pub struct AgentRecord {
     pub failed: u32,
     pub score: u32,
     pub last_ledger: u32,
+    /// Deliveries accepted with an execution attestation. Not part of `score`.
+    pub verified_delivered: u32,
 }
 
 /// Mirror of Stellar 8004's `ValidationSummary`.

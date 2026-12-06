@@ -17,9 +17,9 @@ It proves that an output commitment was signed by an issuer key registered for a
 
 ### 1. A task may require an execution attestation (TaskBoard)
 
-- New common type `AttestationRequirement { verifier: Address, workload_tag: Symbol }`. New field `Task.attestation: Option<AttestationRequirement>`, snapshotted at posting like `min_reputation` and `bid_bond`. A later change of the verifier parameter cannot alter a task already posted.
+- New common type `AttestationRequirement { verifier: Address, workload_tag: Symbol }`. New field `Task.attestation: AttestationRule` (`NotRequired` or `Required(AttestationRequirement)`; an enum because Soroban's test conversions cannot carry an optional custom struct), snapshotted at posting like `min_reputation` and `bid_bond`. A later change of the verifier parameter cannot alter a task already posted.
 - New TaskBoard parameter `verifier` (an address), set and changed only through the existing timelocked `propose_param` / `apply_param`. It is unset until the deployer applies it.
-- New entry point `post_task_attested(requester, spec_hash, bounty, bounty_asset, bid_window_secs, min_reputation, subtasks, rule, workload_tag)`. It is identical to `post_task_ruled` plus the tag. It fails with `NotWired` if no verifier is set, and with `UnknownWorkload` unless `verifier.workload(tag)` exists. The existing `post_task*` entry points and `post_fast` are unchanged and always produce `attestation: None`. The fast path stays unattested.
+- New entry point `post_task_attested(requester, spec_hash, bounty, bounty_asset, bid_window_secs, min_reputation, subtasks, rule, workload_tag)`. It is identical to `post_task_ruled` plus the tag. It fails with `NotWired` if no verifier is set, and with `UnknownWorkload` unless `verifier.workload(tag)` exists. The existing `post_task*` entry points and `post_fast` are unchanged and always produce `AttestationRule::NotRequired`. The fast path stays unattested.
 - `TaskPosted` gains the `attestation` field.
 
 ### 2. Attested bidding (BidRegistry)
@@ -30,7 +30,7 @@ It proves that an output commitment was signed by an issuer key registered for a
 
 ### 3. Attested delivery (CoalitionEscrow)
 
-- `Coalition.attestation: Option<AttestationRequirement>` is snapshotted from the task at `fund`.
+- `Coalition.attestation: AttestationRule` is snapshotted from the task at `fund`.
 - New entry point `submit_attested(agent, coalition_id, subtask_id, evidence)`. It accepts the milestone only if all of these hold:
   - the coalition has a requirement (else `NotAttestedTask`);
   - `verifier.try_latest_valid(tag, agent)` returns `Valid` (else `AttestationRequired`);

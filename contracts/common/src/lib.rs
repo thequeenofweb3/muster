@@ -3,6 +3,7 @@
 #![no_std]
 
 pub mod admin;
+pub mod attested;
 pub mod commitment;
 pub mod errors;
 pub mod interfaces;

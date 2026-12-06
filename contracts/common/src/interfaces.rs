@@ -51,6 +51,14 @@ pub trait CoalitionEscrowApi {
 #[contractclient(name = "ReputationBridgeClient")]
 pub trait ReputationBridgeApi {
     fn attest(e: Env, caller: Address, coalition_id: u64, agent: Address, outcome: Outcome);
+    fn attest_verified(
+        e: Env,
+        caller: Address,
+        coalition_id: u64,
+        agent: Address,
+        outcome: Outcome,
+        verified: bool,
+    );
     fn score(e: Env, agent: Address) -> u32;
 }
 

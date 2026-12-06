@@ -563,6 +563,7 @@ impl CoalitionEscrow {
                 now + admin::num(&e, &ACCEPT_SECS) as u64
             },
             formed_at: if formed { now } else { 0 },
+            attestation: task.attestation.clone(),
         };
         token::Client::new(&e, &coalition.asset).transfer(
             &requester,

@@ -11,3 +11,4 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
+verifier-interface = { path = "../verifier-interface" }

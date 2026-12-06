@@ -2,6 +2,7 @@
 //! contracts plus a Stellar Asset Contract into one `Env`, and offers the
 //! helpers the integration tests in `tests/` share.
 
+pub mod attest;
 pub mod mock8004;
 
 use muster_bid_registry::{BidRegistry, BidRegistryClient};

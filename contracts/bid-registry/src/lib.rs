@@ -20,7 +20,7 @@
 
 use muster_common::{
     admin::{self, ParamValue, PendingParam},
-    bump_instance,
+    attested, bump_instance,
     commitment::bid_commitment,
     get,
     interfaces::{ReputationBridgeClient, TaskBoardClient},
@@ -66,6 +66,9 @@ pub struct BidCommitted {
     pub commitment: BytesN<32>,
     pub reputation_at_bid: u32,
     pub bond: i128,
+    /// True when the task required an execution attestation and the bidder
+    /// held a valid one at commit (ADR-0002).
+    pub attested: bool,
 }
 
 #[contractevent]
@@ -218,6 +221,17 @@ impl BidRegistry {
             }
         }
 
+        // Attested task: only bidders holding a valid execution attestation
+        // for the workload may commit. Checked here only; the delivery gate
+        // in the escrow protects the funds if it is revoked later (ADR-0002).
+        let attested = match task.attestation.requirement() {
+            Some(req) => {
+                attested::latest_valid(&e, req, &bidder)?;
+                true
+            }
+            None => false,
+        };
+
         if task.bid_bond > 0 {
             token::Client::new(&e, &task.bounty_asset).transfer(
                 &bidder,
@@ -251,6 +265,7 @@ impl BidRegistry {
             commitment,
             reputation_at_bid: reputation,
             bond: task.bid_bond,
+            attested,
         }
         .publish(&e);
         Ok(bid_id)

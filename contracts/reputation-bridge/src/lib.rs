@@ -83,6 +83,7 @@ fn record(e: &Env, agent: &Address) -> AgentRecord {
         failed: 0,
         score: 0,
         last_ledger: 0,
+        verified_delivered: 0,
     })
 }
 
@@ -185,6 +186,7 @@ impl ReputationBridge {
                 ledger: e.ledger().sequence(),
                 timestamp: e.ledger().timestamp(),
                 external,
+                verified: false,
             },
         );
         bump_instance(&e);
