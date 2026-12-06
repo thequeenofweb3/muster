@@ -59,6 +59,8 @@ pub struct Attested {
     pub attestor: Address,
     pub score: u32,
     pub external: bool,
+    /// The delivery was accepted with an execution attestation (ADR-0002).
+    pub verified: bool,
 }
 
 #[contractevent]
@@ -89,7 +91,13 @@ fn record(e: &Env, agent: &Address) -> AgentRecord {
 
 /// Mirror an outcome into the 8004 Validation Registry. Returns whether the
 /// external write happened.
-fn write_external(e: &Env, coalition_id: u64, agent: &Address, outcome: Outcome) -> bool {
+fn write_external(
+    e: &Env,
+    coalition_id: u64,
+    agent: &Address,
+    outcome: Outcome,
+    verified: bool,
+) -> bool {
     let Ok(registry) = admin::addr(e, &VALIDATION) else {
         return false;
     };
@@ -97,6 +105,7 @@ fn write_external(e: &Env, coalition_id: u64, agent: &Address, outcome: Outcome)
     let client = ValidationRegistryClient::new(e, &registry);
     let request_hash = validation_request_hash(e, &this, coalition_id, agent);
     let (response, tag) = match outcome {
+        Outcome::Delivered if verified => (RESPONSE_DELIVERED, "muster:delivered-attested"),
         Outcome::Delivered => (RESPONSE_DELIVERED, "muster:delivered"),
         Outcome::Disputed => (RESPONSE_DISPUTED, "muster:disputed"),
         Outcome::Failed => (RESPONSE_FAILED, "muster:failed"),
@@ -150,6 +159,21 @@ impl ReputationBridge {
         agent: Address,
         outcome: Outcome,
     ) -> Result<(), Error> {
+        Self::attest_verified(e, caller, coalition_id, agent, outcome, false)
+    }
+
+    /// `attest`, saying whether a delivery came with an execution attestation
+    /// (ADR-0002). `verified` counts only for `Delivered` and never changes
+    /// the score; it is recorded, counted and mirrored with its own 8004 tag.
+    pub fn attest_verified(
+        e: Env,
+        caller: Address,
+        coalition_id: u64,
+        agent: Address,
+        outcome: Outcome,
+        verified: bool,
+    ) -> Result<(), Error> {
+        let verified = verified && outcome == Outcome::Delivered;
         caller.require_auth();
         if !e
             .storage()
@@ -159,7 +183,7 @@ impl ReputationBridge {
         {
             return Err(Error::NotAttestor);
         }
-        let external = write_external(&e, coalition_id, &agent, outcome);
+        let external = write_external(&e, coalition_id, &agent, outcome, verified);
 
         let mut r = record(&e, &agent);
         let index = r.delivered + r.disputed + r.failed;
@@ -167,6 +191,9 @@ impl ReputationBridge {
             Outcome::Delivered => r.delivered += 1,
             Outcome::Disputed => r.disputed += 1,
             Outcome::Failed => r.failed += 1,
+        }
+        if verified {
+            r.verified_delivered += 1;
         }
         r.score = compute_score(&r);
         r.last_ledger = e.ledger().sequence();
@@ -186,7 +213,7 @@ impl ReputationBridge {
                 ledger: e.ledger().sequence(),
                 timestamp: e.ledger().timestamp(),
                 external,
-                verified: false,
+                verified,
             },
         );
         bump_instance(&e);
@@ -198,6 +225,7 @@ impl ReputationBridge {
             attestor: caller,
             score: r.score,
             external,
+            verified,
         }
         .publish(&e);
         Ok(())

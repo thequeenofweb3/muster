@@ -46,7 +46,7 @@ It proves that an output commitment was signed by an issuer key registered for a
 
 ### 4. Reputation records say whether a delivery was attested (ReputationBridge)
 
-- Escrow passes `verified = coalition.attestation.is_some() && member.submitted_at > 0` when it records `Delivered`. The bridge gets `attest_verified(caller, coalition_id, agent, outcome, verified)`, and the existing `attest` calls it with `false`.
+- Escrow passes `verified = coalition.attestation.is_required() && member.submitted_at > 0` when it records `Delivered`. The bridge gets `attest_verified(caller, coalition_id, agent, outcome, verified)`, and the existing `attest` calls it with `false`.
 - `Attestation` (the outcome record) and the `Attested` event gain `verified: bool`. `AgentRecord` gains `verified_delivered: u32`.
 - **The score formula does not change.** An attested delivery is not proof of better work, and a score boost would reward running the simulator.
 - When the agent is linked to Stellar 8004, a verified delivery is mirrored with the tag `muster:delivered-attested` instead of `muster:delivered`, so 8004 readers can tell the two apart.
@@ -64,7 +64,7 @@ These are appended to `muster_common::Error`, so no existing code changes: `Unkn
 
 ## Tests, written before the code
 
-- **Posting:** an attested task with no verifier set gives `NotWired`; an unknown workload gives `UnknownWorkload`; the requirement is snapshotted, so a later `apply_param(verifier)` leaves existing tasks unchanged; plain tasks still have `None`.
+- **Posting:** an attested task with no verifier set gives `NotWired`; an unknown workload gives `UnknownWorkload`; the requirement is snapshotted, so a later `apply_param(verifier)` leaves existing tasks unchanged; plain tasks still have `NotRequired`.
 - **Bidding:** an unattested bidder, an expired attestation, a revoked measurement, a revoked issuer key and an attestation for another workload are each refused with `AttestationRequired`, and no bond moves. A valid bidder commits, and `attested` is true. A measurement revoked between commit and reveal still lets the bid reveal and win. Five attested bids in one ledger still land.
 - **Delivery:** the plain submit paths on an attested coalition give `AttestationRequired`; `submit_attested` on a plain coalition gives `NotAttestedTask`; a commitment mismatch, or an attestation verified before formation, gives `AttestationMismatch`; a valid submission pays on confirm and on auto-release. Revoked before submission: the non-delivery dispute refunds the requester. Revoked after submission: auto-release still pays. Invariants 6 and 7 are extended, and all 8 invariants plus the adversarial and property suites are re-run.
 - **Reputation:** a verified delivery increments `verified_delivered` and leaves the score unchanged; the 8004 mock records the `muster:delivered-attested` tag.

@@ -422,3 +422,63 @@ fn invariant_8_dissolve_requires_full_settlement() {
         Error::AlreadyDissolved
     );
 }
+
+/// 6, on an attested coalition (ADR-0002): revoking the code the members ran
+/// gives the requester no way around the escrow either.
+#[test]
+fn invariant_6_holds_on_attested_coalitions() {
+    let w = World::new();
+    let a = w.attestor();
+    let (m, id) = w.attested_coalition(&a);
+    let after_fund = w.balance(&w.requester);
+    let work = a.attest(&w, &m.agents[0], b"done");
+    w.escrow.submit_attested(&m.agents[0], &id, &0, &work);
+    a.revoke(&w);
+    a.revoke_issuer_key(&w);
+
+    assert_err!(
+        w.escrow.try_dissolve(&w.requester, &id),
+        Error::UnpaidMembers
+    );
+    assert_err!(
+        w.escrow.try_dispute(&w.requester, &id, &1, &(100 * UNIT)),
+        Error::DisputeNotAllowed
+    );
+    // The valid submission stands and auto-releases.
+    w.advance(AUTO_SECS);
+    w.escrow.auto_release(&m.agents[0], &id, &0);
+    assert_eq!(w.balance(&m.agents[0]), 10 * UNIT + m.prices[0]);
+    assert_eq!(w.balance(&w.requester), after_fund);
+    assert_eq!(w.escrow.get_coalition(&id).refunded, 0);
+}
+
+/// 7, on an attested coalition: with the escrow paused and the members'
+/// measurement revoked, in-flight settlement still completes, because no
+/// settlement path reads the verifier.
+#[test]
+fn invariant_7_holds_on_attested_coalitions() {
+    let w = World::new();
+    let a = w.attestor();
+    let (m, id) = w.attested_coalition(&a);
+    for i in 0..3u64 {
+        let agent = &m.agents[i as usize];
+        let work = a.attest(&w, agent, &[i as u8]);
+        w.escrow.submit_attested(agent, &id, &i, &work);
+    }
+    let d = w.escrow.dispute(&w.requester, &id, &2, &(10 * UNIT));
+    w.board.pause();
+    w.escrow.pause();
+    a.revoke(&w);
+
+    w.escrow.confirm_milestone(&w.requester, &id, &0);
+    w.advance(AUTO_SECS);
+    w.escrow.auto_release(&m.agents[1], &id, &1);
+    w.escrow
+        .resolve_dispute(&w.arbiter, &d, &DisputeOutcome::ForMember);
+    w.escrow.dissolve(&w.requester, &id);
+    assert_eq!(w.escrow_balance(), 0);
+    for i in 0..2 {
+        assert_eq!(w.balance(&m.agents[i]), 10 * UNIT + m.prices[i]);
+    }
+    assert_eq!(w.balance(&m.agents[2]), 10 * UNIT + m.prices[2] + 10 * UNIT);
+}

@@ -127,3 +127,69 @@ impl<'a> Attestor<'a> {
             .revoke_issuer(&self.pauser, &self.issuer.public_key(&w.e));
     }
 }
+
+impl<'a> World<'a> {
+    /// A funded three-member coalition on an attested task (bids 200 / 500 /
+    /// 100 tokens). Every member attests to `b"bid"` before bidding.
+    pub fn attested_coalition(&self, a: &Attestor) -> (crate::Awarded, u64) {
+        let awarded = self.attested_award(a);
+        let id = self.fund_proportional(&awarded);
+        (awarded, id)
+    }
+
+    /// An attested task awarded to three attested bidders, not yet funded.
+    pub fn attested_award(&self, a: &Attestor) -> crate::Awarded {
+        let prices = [200 * crate::UNIT, 500 * crate::UNIT, 100 * crate::UNIT];
+        let task_id = self.post_attested(
+            1_000 * crate::UNIT,
+            &[("scrape", 3_000), ("reason", 5_000), ("format", 2_000)],
+            SelectionRule::Manual,
+            &WORKLOAD,
+        );
+        let agents = [self.agent(10), self.agent(10), self.agent(10)];
+        let bids: std::vec::Vec<crate::SealedBid> = (0..3)
+            .map(|i| {
+                a.attest(self, &agents[i], b"bid");
+                self.commit(&agents[i], task_id, i as u64, prices[i], 60)
+            })
+            .collect();
+        self.close(task_id);
+        for b in &bids {
+            self.reveal(b);
+        }
+        self.end_reveal();
+        let ids = soroban_sdk::vec![&self.e, bids[0].bid_id, bids[1].bid_id, bids[2].bid_id];
+        self.board.award(&self.requester, &task_id, &ids);
+        crate::Awarded {
+            task_id,
+            agents,
+            prices,
+        }
+    }
+}
+
+impl<'a> Attestor<'a> {
+    /// Like `attest`, but returns `None` instead of panicking when the verifier refuses the quote.
+    pub fn attest_unchecked(
+        &self,
+        w: &World,
+        agent: &Address,
+        output: &[u8],
+    ) -> Option<BytesN<32>> {
+        let n = self.nonce.get().wrapping_add(1);
+        self.nonce.set(n);
+        let quote = self.issuer.disclosed_quote(
+            &w.e,
+            &self.client.address,
+            &WORKLOAD,
+            agent,
+            [n; 32],
+            w.now(),
+            output,
+        );
+        match self.client.try_verify(&self.relay, &WORKLOAD, &quote) {
+            Ok(Ok(att)) => Some(att.output_commitment),
+            _ => None,
+        }
+    }
+}

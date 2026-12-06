@@ -27,7 +27,7 @@
 
 use muster_common::{
     admin::{self, ParamValue, PendingParam},
-    bump_instance, get,
+    attested, bump_instance, get,
     interfaces::{ReputationBridgeClient, TaskBoardClient},
     put, split, Coalition, CoalitionStatus, Dispute, DisputeOutcome, DisputeStatus, Error, Member,
     MilestoneStatus, Outcome, SplitMethod, TaskStatus, BPS,
@@ -116,6 +116,8 @@ pub struct MilestoneSubmitted {
     pub agent: Address,
     pub evidence: Option<BytesN<32>>,
     pub auto_release_at: u64,
+    /// True when accepted through `submit_attested` (ADR-0002).
+    pub attested: bool,
 }
 
 /// A milestone was paid, by requester confirmation or by auto-release.
@@ -200,15 +202,22 @@ fn next(e: &Env, key: &DataKey) -> u64 {
 
 /// Best-effort reputation write. A failing or misconfigured bridge must never
 /// be able to block a payout, so the result is deliberately ignored.
-fn attest(e: &Env, coalition_id: u64, agent: &Address, outcome: Outcome) {
+fn attest(e: &Env, coalition_id: u64, agent: &Address, outcome: Outcome, verified: bool) {
     if let Ok(bridge) = admin::addr(e, &BRIDGE) {
-        let _ = ReputationBridgeClient::new(e, &bridge).try_attest(
+        let _ = ReputationBridgeClient::new(e, &bridge).try_attest_verified(
             &e.current_contract_address(),
             &coalition_id,
             agent,
             &outcome,
+            &verified,
         );
     }
+}
+
+/// A delivery counts as attested when the coalition required attestation and
+/// the member submitted (which, on such a coalition, only `submit_attested` allows).
+fn verified_delivery(c: &Coalition, m: &Member, outcome: Outcome) -> bool {
+    outcome == Outcome::Delivered && c.attestation.is_required() && m.submitted_at > 0
 }
 
 /// Milestones, disputes and dissolution exist only for a formed coalition.
@@ -318,7 +327,13 @@ fn pay(e: &Env, c: &mut Coalition, subtask_id: u64, auto_released: bool) -> Resu
         auto_released,
     }
     .publish(e);
-    attest(e, c.id, &m.agent, Outcome::Delivered);
+    attest(
+        e,
+        c.id,
+        &m.agent,
+        Outcome::Delivered,
+        verified_delivery(c, &m, Outcome::Delivered),
+    );
     sync_status(e, c)
 }
 
@@ -379,7 +394,7 @@ fn close_dispute(
     }
     .publish(e);
     if let Some(o) = outcome {
-        attest(e, c.id, &m.agent, o);
+        attest(e, c.id, &m.agent, o, verified_delivery(c, &m, o));
     }
     sync_status(e, c)
 }
@@ -709,7 +724,7 @@ impl CoalitionEscrow {
         coalition_id: u64,
         subtask_id: u64,
     ) -> Result<(), Error> {
-        Self::submit(e, agent, coalition_id, subtask_id, None)
+        Self::submit(e, agent, coalition_id, subtask_id, None, false)
     }
 
     /// Same as `submit_milestone`, additionally recording a hash of the
@@ -721,7 +736,21 @@ impl CoalitionEscrow {
         subtask_id: u64,
         evidence: BytesN<32>,
     ) -> Result<(), Error> {
-        Self::submit(e, agent, coalition_id, subtask_id, Some(evidence))
+        Self::submit(e, agent, coalition_id, subtask_id, Some(evidence), false)
+    }
+
+    /// Submit a milestone of an attested coalition (ADR-0002). Accepted only
+    /// when the member's latest execution attestation for the task's workload
+    /// is valid now, was verified after the coalition formed, and commits to
+    /// exactly `evidence`. On such a coalition this is the only way to submit.
+    pub fn submit_attested(
+        e: Env,
+        agent: Address,
+        coalition_id: u64,
+        subtask_id: u64,
+        evidence: BytesN<32>,
+    ) -> Result<(), Error> {
+        Self::submit(e, agent, coalition_id, subtask_id, Some(evidence), true)
     }
 
     /// The requester accepts a submitted milestone; the member's committed
@@ -1062,16 +1091,28 @@ impl CoalitionEscrow {
         coalition_id: u64,
         subtask_id: u64,
         evidence: Option<BytesN<32>>,
+        attested: bool,
     ) -> Result<(), Error> {
         agent.require_auth();
         let mut c = load(&e, coalition_id)?;
         require_formed(&c)?;
+        match (c.attestation.is_required(), attested) {
+            (true, false) => return Err(Error::AttestationRequired),
+            (false, true) => return Err(Error::NotAttestedTask),
+            _ => {}
+        }
         let mut m = member_at(&c, subtask_id)?;
         if m.agent != agent {
             return Err(Error::NotMember);
         }
         if m.status != MilestoneStatus::Pending {
             return Err(Error::MilestoneNotPending);
+        }
+        if let Some(req) = c.attestation.requirement() {
+            let att = attested::latest_valid(&e, req, &agent)?;
+            if att.verified_ts < c.formed_at || Some(att.output_commitment) != evidence {
+                return Err(Error::AttestationMismatch);
+            }
         }
         m.status = MilestoneStatus::Submitted;
         m.submitted_at = e.ledger().timestamp();
@@ -1083,6 +1124,7 @@ impl CoalitionEscrow {
             agent,
             evidence,
             auto_release_at: m.submitted_at + c.auto_release_secs,
+            attested,
         }
         .publish(&e);
         sync_status(&e, &mut c)

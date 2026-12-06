@@ -11,5 +11,7 @@ Measured by the contract tests on the native test host, with all auths mocked (`
 |---|---|---|---|
 | `commit_bid`, plain task | 797,469 | 402,584 | `attested_bidding::commit_bid_cost_with_and_without_the_gate` |
 | `commit_bid`, attested task | 998,184 (+200,715, +25%) | 477,082 | same |
+| `submit_with_evidence`, plain coalition | 715,139 | 425,698 | `attested_delivery::submit_cost_with_and_without_the_gate` |
+| `submit_attested`, attested coalition | 932,234 (+217,095, +30%) | 519,827 | same |
 
-The difference is one cross-contract call to the verifier's `latest_valid`, which reads the latest attestation, its measurement record and the issuer's revocation flag.
+In both cases the difference is one cross-contract call to the verifier's `latest_valid`, which reads the latest attestation, its measurement record and the issuer's revocation flag.
