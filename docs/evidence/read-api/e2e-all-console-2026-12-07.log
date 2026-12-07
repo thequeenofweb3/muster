@@ -1,0 +1,818 @@
+started 2026-12-07T17:29:28Z: muster, umbra, attested side by side on Stellar testnet
+[umbra   ] Umbra end-to-end run on Stellar testnet
+[umbra   ] NOTE: the enclaves in this run are SIMULATED processes with no confidentiality.
+[umbra   ] NOTE: demo registration timelock of 60s; production uses 172800s (48h).
+[umbra   ] 
+[umbra   ] == deploy contracts to testnet
+[umbra   ]    funding 10 throwaway testnet accounts via friendbot ...
+[muster  ] [deploy] funding deployment accounts with friendbot
+[attested] Muster attested coalition on Stellar testnet
+[attested] NOTE: the enclave in this run is a SIMULATED process: it proves which registered code signed a result, not hardware isolation.
+[attested] [deploy] funding deployment accounts with friendbot
+[muster  ] [deploy] admin GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF is a 2-of-3 account, master key weight 0 (already configured)
+[muster  ] [deploy] arbiter GDP2GF6ZAT6FQIFE3GHTQFEXHCKLQVLQR26D5GROFDIUKGPOBZGHBA57 is a 2-of-3 account, master key weight 0 (already configured)
+[muster  ] [deploy] pauser GAINJ46SEILNTVVSFLER3WFP5KDRS7XCTEU3L3KQUS4GOJ7MNY3R4JIT is a 1-of-2 account, master key weight 0 (already configured)
+[muster  ] [deploy] SAC for MUSDC already deployed at CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK
+[muster  ] [deploy] Stellar 8004 validation registry is live (version 0.1.0); wiring the ReputationBridge to it
+[umbra   ]      deployer GCXWCBGYHNXKSUBIOKMVGDVBHDOPYI6WP3JBDW6W3NCBUUCPLWWE3AOM
+[umbra   ]      admin   GDZTJDNWMZX5HLB6WR3MTVTXWWQY6P2NSGPTALILEI6YKAJOCRM4DADX
+[muster  ] [deploy] task_board: CBTWZ36DECVCFDAA7QXQKBVCPEW4TQVOBQM6AXPDUEJD7CSOSY5FN3DO (36612 bytes, tx 679e95d9887c7b19991533b772bfe72e869bc914d1430227df28d104bb44ff62)
+[umbra   ]      pauser  GBFMVQF76LNVTTF652EMBDMWNZ5KGGFRHCEV765DTM23KDLOUJP7YYO6
+[umbra   ]      relay   GBUSTAT4KACLBMCMQCFM4QFIZGHSYHORSBZKFPP5QADGJJ6HSPEI4A35
+[muster  ] [deploy] reputation_bridge: CAFA6TCGBDZ4HFC6SABAPQV6JBZZY47S2MM45TSHKIFJLFJ6VVPX7HZL (21480 bytes, tx 14bb1f42b0951d72c28e87ac04613ebcc937064759f525faccc7afabab17822c)
+[umbra   ]      lp      GBYW6WWEPPRHX642IXGA75J7TNKAQP24ENBVO4V6R6AMK45M5ODM2KM5
+[umbra   ]      alice   GCHX4I3TPL62N6D376W36NFG7QJWSXEVQ6JSF3TUK3TFU6DFLSBRQOTM
+[muster  ] [deploy] bid_registry: CBTLSOD43TMMWH3PEEYFDXFUYXZP57YCCBP6OMT6JJYZ66ZFPPM7EJXF (34847 bytes, tx ff94c9ea29a9110ec5d14326c447133eff822cb36bf5bfa8098d9c5214b6c8c4)
+[attested] [deploy] admin GCBBSXFEIT7UVFETHNAXCUPFPM7WHWUUOHZDFLI744POBDEPROSQVS5Z is a 2-of-3 account, master key weight 0 (tx 49ad87e684d547427b3e251999b94f271627e01568a7b294d9b8e65f8c5f8116)
+[umbra   ]      bob     GBFJZM4GZXBN3RWCQIKLCAPYS6PFV5Z7DCAOKESGETIQMH7TVSJNL7JO
+[attested] [deploy] arbiter GCBAUT6AP6FJ3G7CVYBZXBNHRTNSW3SJ4PYFFQE2ZA6TBJRNMCFKMD4D is a 2-of-3 account, master key weight 0 (tx f458b65e9e30da07b6faeda8e9ed035553a462f89ed4fb3bfa14e4fbffe21504)
+[umbra   ]      carol   GDYLTZQKU24W6KEJXITS3HWFYSQPLQN5RYBWLAVWD27OGGPNW3BZHZVB
+[muster  ] [deploy] coalition_escrow: CDYEMATMCS335T5KV3V3KBJZC3RI7PPEEGGZMLZWW7C4PNTIIU6UTNVZ (57698 bytes, tx a3055709705aa71648bfc8eea5501fd6234395adefedb9b53fbc8566e413c5e3)
+[attested] [deploy] pauser GAAF5JWM4PDMTFFWPCMNDKWMMPUBDPY2CMAZDVYDDQAACHIUJHOQMMBP is a 1-of-2 account, master key weight 0 (tx d5bace6084bb99431f30079c9a3a19d32099669890d4f9cf7f60763bae7c0eee)
+[umbra   ]      agent   GCSJZIDFNPFTJF7R7W5GG4ANQSRXIL2GBJUTQQGRUCXX5DW4QWUFJRF7
+[attested] [deploy] deployed SAC for MUSDC:GAZWTRQVSKUSKJVSWKDTA4QG6S5YKUODKRF7BPT2IW2LQMMH3S7HQNK7 -> CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON (tx bf0e2ef468ae1f0ef77de1244000140290e449f66e465debc149c0c789d7b835)
+[attested] [deploy] Stellar 8004 validation registry is live (version 0.1.0); wiring the ReputationBridge to it
+[umbra   ]      aux     GBRMD6EJLD7JHWBPQRZP6PMOQDYGBRIG232LSBKUQM5FJND5TFCI4IL2
+[umbra   ]    configuring the admin account as a 2-of-3 multisig ...
+[umbra   ]      admin GDZTJDNWMZX5HLB6WR3MTVTXWWQY6P2NSGPTALILEI6YKAJOCRM4DADX (tx 107da1803502911eb42c055a3090599c60f40a5dbf5bd19e5e2446057ba28cb3)
+[umbra   ]    configuring the pauser account as a 1-of-2 multisig ...
+[muster  ] [deploy] coalition_lifecycle: CDUICGT2S7BJH22QOXJ3WD3OK7FY5CC2SVWXKHXBTNQYRXWOMH3DSUBN (20916 bytes, tx 2a49b14ea038507125c23769cceb78ad4f9552d1c81c7a80b93d73f2174e8a45)
+[attested] [deploy] task_board: CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO (36612 bytes, tx ead4d1738e85798fe0d9dabd5cabf81effb7b0777d2c7de9f4800bc8a5a3f185)
+[umbra   ]      pauser GBFMVQF76LNVTTF652EMBDMWNZ5KGGFRHCEV765DTM23KDLOUJP7YYO6 (tx e2a43cd9b38eefce61351cb754100c9863719e9c06649cc177e2ff99ea28862a)
+[umbra   ]    uploading WASM ...
+[muster  ] [deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
+[umbra   ]      attestation_verifier.wasm -> c040c0c99de827a630c54d86ec09720b69e4b06158310f58942b2aaa6ea2f587 (tx 6d5a95308bef35a138a6e794f1364124572350f9a878a6d12c2558cb2771d107)
+[attested] [deploy] reputation_bridge: CCPPDZLCVFDLKZJGZ47Q3A2UFBGD65PYDH4KO67XASTPY2XXZDNVT5WQ (21480 bytes, tx e432d94e83face10d6cf36b15617012bb9013bbb79a26146ba6b7beb46ea94e2)
+[umbra   ]      credit_pool.wasm -> 817e77e36e812cb31b26bc61de12c28df1ed96a224f059580cce80e5db11180b (tx 6640a9170237cb790dce251916abae77ecec88040beea61449856299836dcd0a)
+[umbra   ]      signal_settlement.wasm -> 6b4b41b681097a96c66f9fe0c4f8f2ac5e91641fb21c9ca612233a035a1b7d95 (tx f061ff3001524f799b92b0db772b61150d3d298da714b298b653d970128bc19e)
+[umbra   ]    deploying AttestationVerifier with timelock_s=60 ...
+[muster  ] [deploy] attestation_verifier: CBF3MVYHDOBD6CIZMWPOIO3NDVUC2G6KCZ6FA2GEOEBJK2UPSNLJMY3L (22613 bytes, tx fe2be8c5f6652fc95911cc4e16b26a9c0717505b2bf57153ade7efe680ec11fd)
+[attested] [deploy] bid_registry: CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA (34847 bytes, tx 7e91d5328cf71fa8ce88f266a1c6632f30149e7a94c361217ab4e58592f60658)
+[umbra   ]      verifier CABLLQ5JEFOCI2LZJSUY226AYRJIEHCO3JMPTNWMLJT6NXCHE65J3M7O (tx cc29ad8bea814900ee11cd03826cd53c928c2e064a7ed0b88705fead4b68bee4)
+[muster  ] [deploy] verifier: registered workload "reason" (freshness 600s, disclosed; tx 631546b46d3755d547a9fdadc8243ef633befc9714b1a1319a17e276ded31b20)
+[umbra   ]      credit pool CCZM4UK77ID25VRHOW3RNRKSUJHDXLUSRLWA6KE7F34LNZGWQCGXIBUD (tx 0f2b8a5d015eb147f63144616ef2e219c3c644f5d9980f0af3819feae102222a)
+[muster  ] [deploy] TaskBoard: proposed verifier = CBF3MVYHDOBD6CIZMWPOIO3NDVUC2G6KCZ6FA2GEOEBJK2UPSNLJMY3L; applying after the 60s timelock (tx ea7a54f44e56e60a2a3c0ca4f5246903849a0f51a8c1ccfb4e0009701b1575be)
+[attested] [deploy] coalition_escrow: CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO (57698 bytes, tx 3c267cbd7338cb0d846e8477a6ef1d507612f0ce1e64f73fb00656942705e585)
+[umbra   ]      signal settlement CB2XLWULJERI2CKKLEBY4AEF4543RV42ZW2HXWM374ZEPVHCHVVPG3OF (tx 918658b912e99d9126440c4929f6e70cf0ec808cd3c8e6edb879357e7dfacc99)
+[umbra   ]      lp deposited 200 XLM into the credit pool (tx f25a631b85ac2d92a6a929ab3e2874710d6f21e83e8716d2edec1b4cdd891f40)
+[umbra   ]    tx  admin_multisig_setup: 107da1803502911eb42c055a3090599c60f40a5dbf5bd19e5e2446057ba28cb3
+[umbra   ]    tx  pauser_multisig_setup: e2a43cd9b38eefce61351cb754100c9863719e9c06649cc177e2ff99ea28862a
+[umbra   ]    tx  upload_verifier: 6d5a95308bef35a138a6e794f1364124572350f9a878a6d12c2558cb2771d107
+[umbra   ]    tx  upload_creditPool: 6640a9170237cb790dce251916abae77ecec88040beea61449856299836dcd0a
+[umbra   ]    tx  upload_signalSettlement: f061ff3001524f799b92b0db772b61150d3d298da714b298b653d970128bc19e
+[umbra   ]    tx  deploy_verifier: cc29ad8bea814900ee11cd03826cd53c928c2e064a7ed0b88705fead4b68bee4
+[umbra   ]    tx  deploy_credit_pool: 0f2b8a5d015eb147f63144616ef2e219c3c644f5d9980f0af3819feae102222a
+[umbra   ]    tx  deploy_signal_settlement: 918658b912e99d9126440c4929f6e70cf0ec808cd3c8e6edb879357e7dfacc99
+[umbra   ]    tx  pool_deposit: f25a631b85ac2d92a6a929ab3e2874710d6f21e83e8716d2edec1b4cdd891f40
+[umbra   ]    ok (100.2s)
+[umbra   ] 
+[umbra   ] == start two simulated enclaves and the relay (separate processes)
+[umbra   ]    sim-phala: Umbra enclave app on the in-repo MOCK dstack guest agent (run `pnpm umbra:dstack-sim:fetch` to use the official simulator)
+[attested] [deploy] coalition_lifecycle: CD5WUOY4WH4OZSIKO4IEKJY5A4ZXYUZPXPZXJAMWIPYHS5UJDUD2WI2W (20916 bytes, tx 5e69a9bf4108c28cd496048b70f1652e8b108f3ef481805c48500033ad50b630)
+[attested] [deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
+[attested] [deploy] attestation_verifier: CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG (22613 bytes, tx 19053e1382750f4cc0cdec5f66e6f171d2bc45e35d04f691a37b050d5f367126)
+[umbra   ]    sim-acurast: Acurast deployment script under the in-repo MOCK processor runtime
+[umbra   ]    checked: alpha identifies itself as a simulator
+[umbra   ]    checked: beta identifies itself as a simulator
+[umbra   ]    checked: on-chain timelock_s is 60
+[umbra   ]    ok (27.8s)
+[umbra   ] 
+[umbra   ] == register workloads (2-of-3 admin multisig; the relay holds no admin key)
+[umbra   ]    checked: admin account on-chain: three signers of weight 1, threshold 2, own key weight 0
+[umbra   ]    checked: the verifier's admin is that account
+[attested] [deploy] verifier: registered workload "reason" (freshness 600s, disclosed; tx 385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b)
+[umbra   ]    single-key endpoint refuses: 501 admin_key_not_configured
+[attested] [deploy] TaskBoard: proposed verifier = CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG; applying after the 60s timelock (tx c8c485d93d57bff92df94b7859d5ef045352535bf06a08a888307d3b58accaa5)
+[umbra   ]    tx  register_workload credit (disclosed, window 300s): 43edf67a066beaa2e5a537c5d5846fa6bbf1fdbe942ae5631c53c6d8b829bd8e
+[umbra   ]    tx  register_workload arb (committed_only, window 45s): 38482bb67839bad208d163073547480c8bfc6e6e654747b7dfe7039afe0bf4f9
+[muster  ] [deploy] TaskBoard: verifier applied (tx 1f454c64912bd9a4e4a40d6b1a1e38b3e1989a4a5571a8005454daa049c0b5e5)
+[muster  ] [deploy] wrote .muster/deployment.json
+[muster  ] [deploy] wrote .muster/relay.env (mode 0600): start the relay with `node --env-file=.muster/relay.env services/relay/src/main.ts`
+[muster  ] 17:32:10 [e2e] creating and funding the participants (friendbot + trustlines + test asset)
+[umbra   ]    tx  register_workload reason (disclosed, window 600s): 491964ccda67a87abaafbc4f6fdd9d81708bbaecce1bf691d832d38b2967cd6f
+[umbra   ]    ok (32.0s)
+[umbra   ] 
+[umbra   ] == multisig admin: register_measurement with 1 of 3 signatures is rejected, with 2 of 3 it succeeds
+[umbra   ]    proposal 2031005c-f6ce-45b2-857d-f607f01e63ab: register_measurement(GDZTJDNWMZX5HLB6WR3MTVTXWWQY6P2NSGPTALILEI6YKAJOCRM4DADX, 9b19c4970e2b72c75ad03ab9ec2cc1b6e55981e3d4a10fb3550893703a5636af, 74c20be2e4f886caaf3f0a1f0ae1867821e364c2c4d7b838898502981a5e1bde, credit) expires at ledger 6128937
+[umbra   ]    payload each signer signs: 09bde46bea084c4e9a59368563e1449d0b1954b00545848ccdd0a20442499106
+[umbra   ]    relay refuses to submit: 409 insufficient_signatures: signatures carry weight 1; the admin account requires 2
+[umbra   ]    checked: preflight with one signature rejected by the host: simulation rejection: HostError: HostError: Error(Auth, InvalidAction)
+[umbra   ]    checked: preflight signed only by the admin account's own key (weight 0) rejected: simulation rejection: HostError: HostError: Error(Auth, InvalidAction)
+[umbra   ]    tx  register_measurement with 1 of 3 admin signatures FAILED on-chain: 92a017c0f548ed260e627cd76c06837c8a9d9128063b447a9ee88578a59c3faf
+[umbra   ]    checked: rejected in a ledger, not only at preflight
+[umbra   ]    checked: nothing was registered
+[umbra   ]    checked: proposal submitted with two signatures
+[umbra   ]    tx  register_measurement credit@sim-alpha with 2 of 3 admin signatures: 9c08c35415e2f810b6b68e7dcc44ed91f4f2a63d203d6d6cded9b3f32c5f993d
+[umbra   ]      measurement 9b19c4970e2b72c75ad03ab9ec2cc1b6e55981e3d4a10fb3550893703a5636af issuer 74c20be2e4f886caaf3f0a1f0ae1867821e364c2c4d7b838898502981a5e1bde trusted_from 2026-12-07T17:33:29.000Z
+[umbra   ]    checked: the measurement is now in the registry
+[umbra   ]    ok (14.5s)
+[umbra   ] 
+[umbra   ] == timelock: a freshly registered measurement is not trusted yet
+[umbra   ]    checked: relay reports the measurement as pending_timelock
+[umbra   ]    checked: execution before the timelock fails with MeasurementPending (got failed/MeasurementPending)
+[umbra   ]    checked: nothing was recorded on-chain
+[umbra   ]    measurement 9b19c4970e2b72c7... becomes trusted at 2026-12-07T17:33:29.000Z
+[umbra   ]    ok (2.2s)
+[umbra   ] 
+[umbra   ] == register the remaining measurements (two issuers per workload)
+[umbra   ]    tx  register_measurement credit@sim-beta: cc68bff537e802db49d0a73002c2761ec771a373315e50cc3e187b3afa01c966
+[umbra   ]      measurement fbb9d927b3f27813d41979609aa6afbc01f2e559b859447e4012120483afad3d issuer 2b559aa42cde974fefb00974ffce72851199adfbc2b1b2478016cbfe4f981f88 trusted_from 2026-12-07T17:33:39.000Z
+[umbra   ]    tx  register_measurement arb@sim-alpha: d30b3fac8a416287c4a002edd750e0ec02d5b9e9d4edc0ce64a3730b39db5781
+[umbra   ]      measurement ecbb8314ca933c96c4f1b85a4b072bcb7a158c7590d7b12454210c44154fe6c9 issuer 74c20be2e4f886caaf3f0a1f0ae1867821e364c2c4d7b838898502981a5e1bde trusted_from 2026-12-07T17:33:49.000Z
+[umbra   ]    tx  register_measurement arb@sim-beta: c7c33823220aba234fe162345c99e3c48853579d132ea625e6443c421537ee22
+[umbra   ]      measurement c049da19bf6b830c145694d8a9738acfaf81df6a439c78b6fa2fbe6cbc406ef2 issuer 2b559aa42cde974fefb00974ffce72851199adfbc2b1b2478016cbfe4f981f88 trusted_from 2026-12-07T17:33:54.000Z
+[umbra   ]    checked: credit: two measurements registered on-chain
+[umbra   ]    checked: arb: two measurements registered on-chain
+[umbra   ]    checked: two distinct issuer keys
+[umbra   ]    checked: four distinct measurements
+[umbra   ]    ok (23.8s)
+[umbra   ] 
+[umbra   ] == partner adapters: register credit@sim-phala (dstack) and arb@sim-acurast (mock runtime)
+[attested] [deploy] TaskBoard: verifier applied (tx 21dd902160c27bf4b981346b068460f159e1c777accb50728c946fd131c9d498)
+[attested] [deploy] wrote .muster/attested-run/deployment.json
+[attested] [deploy] wrote .muster/attested-run/relay.env (mode 0600): start the relay with `node --env-file=.muster/attested-run/relay.env services/relay/src/main.ts`
+[attested] 17:33:00 [attested] funding the requester and two agents (friendbot, trustline, test asset)
+[umbra   ]    tx  register_measurement credit@sim-phala: 7b24461e3deccc131ddb0d41b30fdcf892b078f5462c0b2aead773139746d847
+[umbra   ]      measurement 95d150f1c4d63e3720a6febddaddb580ac281fb9801b1b28f395719e96c2ea15 issuer 665cf05370f7086c2f113716504a7581066aeb45e5f3033ac6cf3b42cd465549 trusted_from 2026-12-07T17:34:04.000Z
+[umbra   ]    tx  register_measurement arb@sim-acurast: f0b2a5bc15074b600b41efb292023943bb285a2d43c58401ae190ec1a60ce284
+[umbra   ]      measurement 8fcfa56d1426dea7338b23922adfe427d1def3d04f1ca72a26358e186ea7f417 issuer e9d8fe3583eb0c9cf0551839a4ac9bd2ae1accdba31f21145d3b991b81a0ffae trusted_from 2026-12-07T17:34:14.000Z
+[umbra   ]    checked: each partner enclave has its own issuer key
+[umbra   ]    checked: the relay labels sim-phala as simulated
+[umbra   ]    ok (19.6s)
+[umbra   ] 
+[umbra   ] == wait out the 60s registration timelock
+[muster  ] 17:33:43 [e2e] starting balances: requester=5000 scraper-a=20 scraper-b=20 reasoner=20 formatter=20 ghost=20 escrow=0 bid_registry=0
+[muster  ] [muster-api] listening on http://127.0.0.1:4310 (pglite, network testnet)
+[muster  ] 17:34:04 [e2e] webhook registered for 6 event types
+[muster  ] 17:34:04 [e2e] PASS  API rejects unauthenticated state-changing calls  (expected 401, got 401)
+[muster  ] 17:34:04 [e2e] PASS  SEP-10 stellar.toml advertises WEB_AUTH_ENDPOINT and SIGNING_KEY
+[muster  ] 17:34:05 [e2e] PASS  SEP-10 one of three arbiter signers cannot authenticate the arbiter account  (400 Muster API 400: invalid challenge: signers with weight 1 do not meet threshold 2")
+[muster  ] 17:34:06 [e2e] PASS  SEP-10 the arbiter account's own key (weight 0) cannot authenticate it  (400 Muster API 400: invalid challenge: None of the given signers match the transaction signatures)
+[muster  ] 17:34:06 [e2e] PASS  SEP-10 two arbiter signers authenticate the arbiter account  (expected token issued, got token issued)
+[muster  ] 17:34:07 [e2e] PASS  SEP-10 an account that does not exist yet authenticates with its master key  (expected token issued, got token issued)
+[muster  ] 17:34:07 [e2e] --- scenario M: admin parameter change by a 2-of-3 multisig admin
+[attested] 17:34:11 [attested] simulated enclave and relay are up
+[attested] 17:34:14 [attested] PASS  register_measurement with one of three admin signatures is refused  (relay POST /v1/admin/proposals/d02c2382-4b6c-4b58-ba44-c4d632dbc80c/submit: 409 insufficient_signatures: signatures carr)
+[muster  ] 17:34:15 [e2e] admin multisig: propose_param refused with 1 of 3 signatures (propose_param failed: rejected by the network: txBadAuth); accepted with 2 (tx 5639def6aff7ab28ec9d995444c3bb71bfc4a0619a29eaff93412ca2a88847b6)
+[muster  ] 17:34:15 [e2e] PASS  M the admin account is 2-of-3 with a dead master key  (expected [{"low":2,"med":2,"high":2},[0,1,1,1]], got [{"low":2,"med":2,"high":2},[0,1,1,1]])
+[muster  ] 17:34:15 [e2e] PASS  M propose_param with one admin signature is refused by the network  (propose_param failed: rejected by the network: txBadAuth)
+[muster  ] 17:34:15 [e2e] PASS  M nothing was queued by the refused proposal  (expected null, got null)
+[muster  ] 17:34:15 [e2e] PASS  M propose_param with two admin signatures is accepted  (tx 5639def6aff7ab28ec9d995444c3bb71bfc4a0619a29eaff93412ca2a88847b6)
+[muster  ] 17:34:15 [e2e] PASS  M the change is queued behind the timelock, not applied  (expected 60/50, got 60/50)
+[muster  ] 17:34:16 [e2e] PASS  M applying before the timelock is rejected  (apply_param failed: TimelockNotElapsed (contract error #7))
+[muster  ] 17:34:16 [e2e] --- scenario 0: five sealed bids simulated against the same state and submitted at once; then cancel
+[attested] 17:34:20 [attested] tx register_measurement reason@sim-alpha (2 of 3 admin signers): fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4
+[attested] 17:34:21 [attested] waiting 61s for the verifier's registration timelock
+[umbra   ]    ledger close time has passed every trusted_from
+[umbra   ]    ok (68.5s)
+[umbra   ] 
+[umbra   ] == partner adapters: quotes from sim-phala and sim-acurast verify on-chain
+[umbra   ]    checked: credit@sim-phala attested (got attested/undefined)
+[umbra   ]    checked: labelled sim-phala, simulated
+[umbra   ]    tx  verify credit@sim-phala for lp (enclave app on the in-repo MOCK dstack guest agent (run `pnpm umbra:dstack-sim:fetch` to use the official simulator)): 771920c8d62c8b0c7bd9ffa3966d8f25bfdb52fee55f1ade3c2f87148d09b7ea
+[umbra   ]    checked: on-chain record carries the TDX-derived measurement
+[muster  ] 17:34:35 [e2e] PASS  S0 all five concurrently submitted commitments succeeded without a retry  (expected 5, got 5)
+[muster  ] 17:34:35 [e2e] PASS  S0 at least two of them landed in the same ledger  (5 in one ledger; ledgers 6128245)
+[muster  ] 17:34:36 [e2e] PASS  S0 the registry lists five bids  (expected 5, got 5)
+[muster  ] 17:34:37 [e2e] PASS  S0 bid ids are the deterministic per-bidder ids  (expected 1116338673735192962,13772761408713470875,15829093545994403326,17448398694257082464,331315188878144392, got 1116338673735192962,13772761408713470875,15829093545994403326,17448398694257082464,331315188878144392)
+[attested] 17:34:37 [attested] waiting 46s for the verifier's registration timelock
+[umbra   ]    checked: arb@sim-acurast attested (got attested/undefined)
+[umbra   ]    checked: labelled sim-acurast, simulated
+[umbra   ]    tx  verify arb@sim-acurast for lp (deployment script under the MOCK processor runtime): a3ef485230a3f60f80cef387f3b738788eb535bbaa88bdffe8d4862789308b4e
+[umbra   ]    checked: sealed reply from the mock processor opens the attested commitment
+[umbra   ]    ok (15.6s)
+[umbra   ] 
+[umbra   ] == stale quote, part 1: take an arb quote (45s window) and prepare its transaction
+[umbra   ]    quote ts=1796664880; simulation passed while fresh; holding the signed transaction
+[umbra   ]    ok (1.2s)
+[umbra   ] 
+[umbra   ] == workload 1 (disclosed): confidential credit score for alice via sim-alpha
+[muster  ] 17:34:46 [e2e] PASS  S0 cancelling returned all five bonds  (expected 5, got 5)
+[muster  ] 17:34:46 [e2e] PASS  S0 bid registry holds nothing after the cancelled task  (expected 0, got 0)
+[umbra   ]    checked: execution attested (got attested/undefined)
+[umbra   ]    checked: API response labels the vendor as simulated
+[umbra   ]    tx  verify credit@sim-alpha for alice: c22c9aeb81b28de15d17db56e969c178d3334d0cc9722bb1ff134757f3d74323
+[umbra   ]    disclosed score: 790 (expires 2026-12-07T17:39:41.000Z)
+[muster  ] 17:34:46 [e2e] --- scenario 1: full sealed-bid flow, price-only selection, Shapley precommitted split
+[umbra   ]    checked: on-chain record carries the same disclosed score
+[umbra   ]    checked: attested by the sim-alpha measurement
+[umbra   ]    checked: verifier status: valid
+[umbra   ]    ok (6.2s)
+[umbra   ] 
+[umbra   ] == downstream: credit pool lends only against the verified score
+[umbra   ]    bob (no attestation): borrow rejected with NoAttestation
+[umbra   ]    credit limit for score 790: 46.4705882 XLM
+[attested] 17:34:54 [attested] waiting 31s for the verifier's registration timelock
+[umbra   ]    tx  credit_pool.borrow 20 XLM by alice (gated on verifier.latest_valid): 9e7c26e296daf578b1318acb375bdc7888aad94f71219126c6f136c6f309756d
+[umbra   ]    checked: pool liquidity decreased by exactly 20 XLM
+[muster  ] 17:34:57 [formatter] online as GBZ6YFW22ZYQZICXPTOPV3MU6PNQL3NIJSJTXFQ4LP2GVHRFQ36NLNMN, skill "format", asking 60
+[muster  ] 17:34:57 [ghost] online as GAUER5MSL6FNXN6TTVQ5OWWQEJ4O5FY54AZRAD5GVXBHAYGRVGDZJ6EE, skill "format", asking 40
+[muster  ] 17:34:58 [scraper-b] online as GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U, skill "scrape", asking 110
+[muster  ] 17:34:58 [reasoner] online as GCK6CLCDTYQTSSY6VOU7H7OWNGMENCHT55OO3M4VP75X6UUNQMA4SAKR, skill "reason", asking 220
+[muster  ] 17:34:58 [reasoner] reasoning engine: deterministic template (ANTHROPIC_API_KEY is not set; no LLM is involved)
+[muster  ] 17:34:58 [scraper-a] online as GCPCVJPG355HEC5QX6XBQEWNLVOLNETVLQCNABDLAWNAXLMXS7XBELXN, skill "scrape", asking 100
+[umbra   ]    tx  credit_pool.repay 20 XLM by alice: 29f248db0a4ab5e0b4bb83fa69f1a986a87ca64c209de730490519d58c71f489
+[umbra   ]    second draw on the same attestation rejected with AttestationAlreadyUsed
+[umbra   ]    ok (13.2s)
+[umbra   ] 
+[umbra   ] == workload 2 (committed-only): arbitrage signal for agent via sim-beta, then reveal
+[muster  ] 17:35:05 [lead] posted task 2 "scenario-1" with bounty 1000, selection rule price_only (enforced on-chain at award) (tx 0f1df53014017bb30ca7bfb7df9d82db7bd1df4749c87f9e275d959a2ece2014)
+[muster  ] 17:35:06 [lead] waiting 120s for the bid window to close
+[umbra   ]    checked: execution attested (got attested/undefined)
+[umbra   ]    tx  verify arb@sim-beta for agent: 01a1e24a01bd5816d5295759cb6bb87b94de39053458e3061caf333a41ecd1b2
+[umbra   ]    checked: relay response contains no disclosed output
+[umbra   ]    checked: on-chain record holds only the commitment
+[umbra   ]    commitment 981d64952e51fe27186e66949e847c38d17f60d270902c40e7b5a8f9f003ae1e
+[umbra   ]    checked: client-side: sealed reply opens the attested commitment
+[umbra   ]    signal (known only to the operator until reveal): {"v":1,"pair":"XLM/USDC","action":"arb","buyVenue":"soroswap","sellVenue":"aquarius","size":"1500.0000000","limitBuy":"0.1244000","limitSell":"0.1251000","edgeBps":56}
+[umbra   ]    checked: on-chain check_reveal accepts the true output
+[umbra   ]    checked: on-chain check_reveal rejects an altered output
+[muster  ] 17:35:10 [formatter] task 2: committed sealed bid #4976644230503386797 on "format" (tx 498c635f4505a8358ae5725252b09f3b51984c7a9dc553c104803b1a8cf910ad)
+[attested] 17:35:10 [attested] waiting 11s for the verifier's registration timelock
+[muster  ] 17:35:10 [reasoner] Stellar 8004: registered as agent #301 (tx 5b68808812f8ff3b08fba35b4e6ace6e90a8aefbf69908e4de9d1d7aa902959a) and linked it on the bridge (tx 580fbc4bb75fd1832cc15ea500e83a4ec9960b3a99ea6dabf7541408d93fc238)
+[muster  ] 17:35:15 [scraper-a] Stellar 8004: registered as agent #302 (tx f464692fd05cd9d686589f739d77419e64ebc9eafde28bb949bc6744c442beec) and linked it on the bridge (tx 59b086aaef35f8b23381249b6adcdd9673b44746022d285c53827c7e9252f280)
+[muster  ] 17:35:15 [ghost] task 2: committed sealed bid #7795196208399122935 on "format" (tx df0bdc4bd3c45961540b3d6ef005ce0778407de8e1de0e3599fe207791b05573)
+[muster  ] 17:35:15 [scraper-b] task 2: committed sealed bid #11572683007129738236 on "scrape" (tx b4a1f98d5c8cc3d212d09b51e99862370ca97199ab3a96bada2ff7a1adc208b1)
+[muster  ] 17:35:15 [reasoner] task 2: committed sealed bid #18405844328871673303 on "reason" (tx eb37d135a52491db3ce44a73eadbbe98efdd6d38746b8a3b5f3b228fd50e9102)
+[umbra   ]    tx  signal_settlement.reveal by agent: 2a79dd3aa7ba51ba07d8193643eb930ca2a0da433dfb738636d7c59aac10f4f0
+[umbra   ]    ok (15.0s)
+[umbra   ] 
+[umbra   ] == replay: a (measurement, nonce) pair verifies at most once
+[umbra   ]    checked: relay resubmission rejected: NonceReplayed
+[umbra   ]    resubmission rejected at simulation
+[muster  ] 17:35:20 [scraper-a] task 2: committed sealed bid #9357644747651246565 on "scrape" (tx b2e2a08fca6ee4d2dba0e1fd12f849e35026c7754ce9abaf1a6485bcefe7cae2)
+[umbra   ]    checked: exactly one of the two racing transactions succeeded
+[umbra   ]    tx  verify (racing submission that won): ac9a36f957fced02dbc10b03bbeceba47951c432699c2cfe44dde70ff7124205
+[umbra   ]    tx  verify replay FAILED on-chain: 020b74ec07e7edac1180f93c3a817581a1767e452314bcd075c4f83057d4b63d
+[umbra   ]    checked: the replay was rejected by the contract in a ledger, not just at preflight
+[umbra   ]    checked: failure reason: NonceReplayed (from the failed transaction's diagnostic events)
+[umbra   ]    ok (5.2s)
+[umbra   ] 
+[umbra   ] == stale quote, part 2: the held transaction is rejected once the window has passed
+[umbra   ]    waiting for the quote to go stale (8s of ledger time left)
+[muster  ] 17:35:22 [lead] waiting 105s for the bid window to close
+[attested] 17:35:24 [attested] waiting 1s for the verifier's registration timelock
+[umbra   ]    checked: relay submission rejected: QuoteStale
+[umbra   ]    tx  verify stale quote FAILED on-chain: 353d463d0c6f444f2703d84bf7be65a2d595e0323e385d8b962b34f78df6b3d9
+[umbra   ]    checked: failure reason: QuoteStale (from the failed transaction's diagnostic events)
+[umbra   ]    checked: nothing was recorded for the stale quote
+[umbra   ]    ok (14.6s)
+[umbra   ] 
+[umbra   ] == multi-issuer: both workloads attested by two distinct measurements
+[muster  ] 17:35:38 [lead] waiting 90s for the bid window to close
+[umbra   ]    checked: credit@sim-beta for bob attested (got attested/undefined)
+[umbra   ]    tx  verify credit@sim-beta for bob: 8630dc1e0a983e71391399513688698b907a9bf321b2a67557bd9321173eef14
+[attested] [muster-api] listening on http://127.0.0.1:4335 (pglite, network testnet)
+[umbra   ]    checked: credit@sim-alpha for carol attested (got attested/undefined)
+[umbra   ]    tx  verify credit@sim-alpha for carol: 6f0a2c3fa4da6b9e5d3f5c56c9b5f2293db3b18311faae6fa019dff377c08426
+[attested] 17:35:49 [attested] tx post_task_attested: 3f84d7578b15e975e0057b5f18e001f320afe02edbb2b3756405fbbb6ada9d2a
+[attested] 17:35:49 [attested] PASS  the API reports the task requires the reason workload on the deployment verifier  (expected CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG, got CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG)
+[attested] 17:35:50 [attested] PASS  the task on-chain snapshots the requirement  (expected reason, got reason)
+[attested] 17:35:51 [attested] PASS  an unattested bidder is refused by the contract  (expected AttestationRequired, got AttestationRequired)
+[attested] 17:35:51 [attested] PASS  the refused bidder keeps its bond  (expected 200000000, got 200000000)
+[umbra   ]    checked: arb@sim-alpha for agent attested (got attested/undefined)
+[umbra   ]    tx  verify arb@sim-alpha for agent: 6e0bdc4654d1843535fe805adf2397ee51ebf2872ec64b16f9626f2a31b4ddc2
+[umbra   ]    checked: credit: verified attestations from two distinct measurements are live on-chain
+[umbra   ]    checked: arb: latest attestation now comes from sim-alpha (earlier one came from sim-beta)
+[umbra   ]    ok (18.2s)
+[umbra   ] 
+[umbra   ] == drill: baseline before the incident
+[umbra   ]    checked: carol's alpha-attested score is valid
+[umbra   ]    checked: bob's beta-attested score is valid
+[umbra   ]    checked: both credit measurements are trusted
+[umbra   ]    ok (0.7s)
+[umbra   ] 
+[umbra   ] == drill: revoke the broken measurement via the relay (pauser)
+[muster  ] 17:35:54 [lead] waiting 75s for the bid window to close
+[attested] 17:35:56 [attested] tx verify readiness attestation (relay): cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba
+[attested] 17:35:56 [attested] PASS  the readiness attestation comes from the simulated enclave and says so
+[attested] 17:35:56 [attested] PASS  the attested agent is valid on the verifier  (expected valid, got valid)
+[attested] 17:36:00 [attested] tx commit_bid subtask 0 (attested): 7ef1cd1f6dad98ccd0b211d9e4967c90088a108f2e8b26c8e6258a0af1bf0556
+[umbra   ]    tx  revoke_measurement credit@sim-alpha: 45539dc71a9f630f982fe9bb65a4ad5e52756d83a7134e2c7751ab2381b72470
+[umbra   ]    incident 4384604a-2fd5-4318-b6a0-73479b825c59 opened; revocation on-chain 6189 ms after the request
+[umbra   ]    checked: registry shows the revocation and reason
+[umbra   ]    webhooks incident.opened and measurement.revoked delivered with valid HMAC
+[umbra   ]    ok (6.8s)
+[umbra   ] 
+[umbra   ] == drill: new attestations from the revoked measurement are rejected
+[umbra   ]    relay router: 409 measurement_revoked
+[umbra   ]    checked: contract rejects with MeasurementRevoked
+[umbra   ]    verifier: MeasurementRevoked (at simulation)
+[umbra   ]    ok (1.1s)
+[umbra   ] 
+[umbra   ] == drill: attestations verified under the revoked measurement stop being usable
+[umbra   ]    checked: carol's status is now revoked
+[umbra   ]    checked: the historical record is still readable
+[umbra   ]    credit pool refuses carol's borrow: AttestationRevoked
+[umbra   ]    ok (1.2s)
+[umbra   ] 
+[umbra   ] == drill: the other issuer's measurement is unaffected
+[umbra   ]    checked: bob's existing attestation is still valid
+[attested] 17:36:04 [attested] tx commit_bid subtask 1 (attested): 31c0bb94972c69176911fc5c80383f40ac52be48b5dd11b42fdc4227303229ba
+[muster  ] 17:36:11 [lead] waiting 55s for the bid window to close
+[umbra   ]    checked: a new sim-beta attestation verifies
+[umbra   ]    tx  verify credit@sim-beta (after revocation): 5416cdb4c5ec24ab6adaa7cce31dba99e154fb2d4df568813e6d57c917a4ffb9
+[umbra   ]    tx  credit_pool.borrow by bob (after revocation): 06af3cf7ca0a8a726a9151ed2bc3531be190fc92017bea0e5d5be5b24690a99a
+[umbra   ]    checked: carol re-attested by sim-beta
+[umbra   ]    tx  verify credit@sim-beta for carol: 4056d2949791b823de04c9d90eca09c815724eb1f55adbb8a8f099aa54afad8b
+[umbra   ]    checked: carol's status is valid again
+[umbra   ]    ok (22.3s)
+[umbra   ] 
+[umbra   ] == drill: close the incident with customer communications recorded
+[umbra   ]    checked: closed_at and customer_comms_sent_at are set
+[umbra   ]    ok (0.3s)
+[umbra   ] 
+[umbra   ] == drill: a revocation made directly on-chain is caught by the relay monitor
+[muster  ] 17:36:27 [lead] waiting 40s for the bid window to close
+[umbra   ]    tx  revoke_measurement arb@sim-beta (`pnpm umbra:revoke`, signed by the backup pauser signer alone): 019d7202f14bc2fc68ac4588e06d1f4856629529b666ba9cd762d14cb0390191
+[muster  ] 17:36:43 [lead] waiting 25s for the bid window to close
+[umbra   ]    monitor opened incident be8fc0f3-4a6b-4646-a318-d346c0424a17
+[umbra   ]    checked: relay status shows arb@sim-beta revoked
+[umbra   ]    ok (17.5s)
+[umbra   ] 
+[umbra   ] == drill: incident_log
+[umbra   ]    checked: incident_log has two rows
+[umbra   ]    incident be8fc0f3-4a6b-4646-a318-d346c0424a17 source=chain_monitor revoked=true revoked_at=2026-12-07T17:36:39.000Z comms_sent_at=null closed_at=null
+[umbra   ]    incident 4384604a-2fd5-4318-b6a0-73479b825c59 source=cve_feed_drill revoked=true revoked_at=2026-12-07T17:35:59.000Z comms_sent_at=2026-12-07T17:36:26.132Z closed_at=2026-12-07T17:36:26.132Z
+[umbra   ]    checked: drill incident row is complete
+[umbra   ]    ok (0.0s)
+[umbra   ] 
+[umbra   ] == webhooks: all five event types delivered with valid HMAC signatures
+[umbra   ]    checked: received attestation.verified
+[umbra   ]    checked: received attestation.rejected
+[umbra   ]    checked: received measurement.revoked
+[umbra   ]    checked: received incident.opened
+[umbra   ]    checked: received incident.closed
+[umbra   ]    checked: all 18 deliveries carried a valid signature
+[umbra   ]    ok (0.0s)
+[umbra   ] 
+[umbra   ] == relay status endpoint
+[umbra   ]    credit measurements: sim-alpha=revoked, sim-beta=trusted, sim-phala=trusted
+[umbra   ]    checked: every measurement is labelled simulated
+[umbra   ]    checked: revocation history has one entry
+[umbra   ]    checked: sim-phala is listed among the credit measurements
+[umbra   ]    uptime: {"relay_started_at":"2026-12-07T17:31:42.392Z","relay_uptime_s":301,"enclaves":[{"vendor":"sim-beta","simulated":true,"ok":true,"detail":"simulated enclave reachable"},{"vendor":"sim-phala","simulated":true,"ok":true,"detail":"enclave app on the dstack SIMULATOR reachable"}],"trusted_measurements":2,"attestations_24h":{"verified":6,"rejected":3,"verified_ratio":0.6666666666666666,"last_verified_at":"2026-12-07T17:36:24.538Z"},"revocation_monitor":{"last_pass_at":"2026-12-07T17:36:43.780Z","last_error":null}}
+[umbra   ]    ok (0.0s)
+[umbra   ] 
+[umbra   ] ================ SUMMARY ================
+[umbra   ] PASS  deploy contracts to testnet
+[umbra   ]         admin_multisig_setup
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/107da1803502911eb42c055a3090599c60f40a5dbf5bd19e5e2446057ba28cb3
+[umbra   ]         pauser_multisig_setup
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/e2a43cd9b38eefce61351cb754100c9863719e9c06649cc177e2ff99ea28862a
+[umbra   ]         upload_verifier
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/6d5a95308bef35a138a6e794f1364124572350f9a878a6d12c2558cb2771d107
+[umbra   ]         upload_creditPool
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/6640a9170237cb790dce251916abae77ecec88040beea61449856299836dcd0a
+[umbra   ]         upload_signalSettlement
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/f061ff3001524f799b92b0db772b61150d3d298da714b298b653d970128bc19e
+[umbra   ]         deploy_verifier
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/cc29ad8bea814900ee11cd03826cd53c928c2e064a7ed0b88705fead4b68bee4
+[umbra   ]         deploy_credit_pool
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/0f2b8a5d015eb147f63144616ef2e219c3c644f5d9980f0af3819feae102222a
+[umbra   ]         deploy_signal_settlement
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/918658b912e99d9126440c4929f6e70cf0ec808cd3c8e6edb879357e7dfacc99
+[umbra   ]         pool_deposit
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/f25a631b85ac2d92a6a929ab3e2874710d6f21e83e8716d2edec1b4cdd891f40
+[umbra   ] PASS  start two simulated enclaves and the relay (separate processes)
+[umbra   ] PASS  register workloads (2-of-3 admin multisig; the relay holds no admin key)
+[umbra   ]         register_workload credit (disclosed, window 300s)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/43edf67a066beaa2e5a537c5d5846fa6bbf1fdbe942ae5631c53c6d8b829bd8e
+[umbra   ]         register_workload arb (committed_only, window 45s)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/38482bb67839bad208d163073547480c8bfc6e6e654747b7dfe7039afe0bf4f9
+[umbra   ]         register_workload reason (disclosed, window 600s)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/491964ccda67a87abaafbc4f6fdd9d81708bbaecce1bf691d832d38b2967cd6f
+[umbra   ] PASS  multisig admin: register_measurement with 1 of 3 signatures is rejected, with 2 of 3 it succeeds
+[umbra   ]         register_measurement with 1 of 3 admin signatures FAILED on-chain
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/92a017c0f548ed260e627cd76c06837c8a9d9128063b447a9ee88578a59c3faf
+[umbra   ]         register_measurement credit@sim-alpha with 2 of 3 admin signatures
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/9c08c35415e2f810b6b68e7dcc44ed91f4f2a63d203d6d6cded9b3f32c5f993d
+[umbra   ] PASS  timelock: a freshly registered measurement is not trusted yet
+[umbra   ] PASS  register the remaining measurements (two issuers per workload)
+[umbra   ]         register_measurement credit@sim-beta
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/cc68bff537e802db49d0a73002c2761ec771a373315e50cc3e187b3afa01c966
+[umbra   ]         register_measurement arb@sim-alpha
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/d30b3fac8a416287c4a002edd750e0ec02d5b9e9d4edc0ce64a3730b39db5781
+[umbra   ]         register_measurement arb@sim-beta
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/c7c33823220aba234fe162345c99e3c48853579d132ea625e6443c421537ee22
+[umbra   ] PASS  partner adapters: register credit@sim-phala (dstack) and arb@sim-acurast (mock runtime)
+[umbra   ]         register_measurement credit@sim-phala
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/7b24461e3deccc131ddb0d41b30fdcf892b078f5462c0b2aead773139746d847
+[umbra   ]         register_measurement arb@sim-acurast
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/f0b2a5bc15074b600b41efb292023943bb285a2d43c58401ae190ec1a60ce284
+[umbra   ] PASS  wait out the 60s registration timelock
+[umbra   ] PASS  partner adapters: quotes from sim-phala and sim-acurast verify on-chain
+[umbra   ]         verify credit@sim-phala for lp (enclave app on the in-repo MOCK dstack guest agent (run `pnpm umbra:dstack-sim:fetch` to use the official simulator))
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/771920c8d62c8b0c7bd9ffa3966d8f25bfdb52fee55f1ade3c2f87148d09b7ea
+[umbra   ]         verify arb@sim-acurast for lp (deployment script under the MOCK processor runtime)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/a3ef485230a3f60f80cef387f3b738788eb535bbaa88bdffe8d4862789308b4e
+[umbra   ] PASS  stale quote, part 1: take an arb quote (45s window) and prepare its transaction
+[umbra   ] PASS  workload 1 (disclosed): confidential credit score for alice via sim-alpha
+[umbra   ]         verify credit@sim-alpha for alice
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/c22c9aeb81b28de15d17db56e969c178d3334d0cc9722bb1ff134757f3d74323
+[umbra   ] PASS  downstream: credit pool lends only against the verified score
+[umbra   ]         credit_pool.borrow 20 XLM by alice (gated on verifier.latest_valid)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/9e7c26e296daf578b1318acb375bdc7888aad94f71219126c6f136c6f309756d
+[umbra   ]         credit_pool.repay 20 XLM by alice
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/29f248db0a4ab5e0b4bb83fa69f1a986a87ca64c209de730490519d58c71f489
+[umbra   ] PASS  workload 2 (committed-only): arbitrage signal for agent via sim-beta, then reveal
+[umbra   ]         verify arb@sim-beta for agent
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/01a1e24a01bd5816d5295759cb6bb87b94de39053458e3061caf333a41ecd1b2
+[umbra   ]         signal_settlement.reveal by agent
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/2a79dd3aa7ba51ba07d8193643eb930ca2a0da433dfb738636d7c59aac10f4f0
+[umbra   ] PASS  replay: a (measurement, nonce) pair verifies at most once
+[umbra   ]         verify (racing submission that won)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/ac9a36f957fced02dbc10b03bbeceba47951c432699c2cfe44dde70ff7124205
+[umbra   ]         verify replay FAILED on-chain
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/020b74ec07e7edac1180f93c3a817581a1767e452314bcd075c4f83057d4b63d
+[umbra   ] PASS  stale quote, part 2: the held transaction is rejected once the window has passed
+[umbra   ]         verify stale quote FAILED on-chain
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/353d463d0c6f444f2703d84bf7be65a2d595e0323e385d8b962b34f78df6b3d9
+[umbra   ] PASS  multi-issuer: both workloads attested by two distinct measurements
+[umbra   ]         verify credit@sim-beta for bob
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/8630dc1e0a983e71391399513688698b907a9bf321b2a67557bd9321173eef14
+[umbra   ]         verify credit@sim-alpha for carol
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/6f0a2c3fa4da6b9e5d3f5c56c9b5f2293db3b18311faae6fa019dff377c08426
+[umbra   ]         verify arb@sim-alpha for agent
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/6e0bdc4654d1843535fe805adf2397ee51ebf2872ec64b16f9626f2a31b4ddc2
+[umbra   ] PASS  drill: baseline before the incident
+[umbra   ] PASS  drill: revoke the broken measurement via the relay (pauser)
+[umbra   ]         revoke_measurement credit@sim-alpha
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/45539dc71a9f630f982fe9bb65a4ad5e52756d83a7134e2c7751ab2381b72470
+[umbra   ] PASS  drill: new attestations from the revoked measurement are rejected
+[umbra   ] PASS  drill: attestations verified under the revoked measurement stop being usable
+[umbra   ] PASS  drill: the other issuer's measurement is unaffected
+[umbra   ]         verify credit@sim-beta (after revocation)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/5416cdb4c5ec24ab6adaa7cce31dba99e154fb2d4df568813e6d57c917a4ffb9
+[umbra   ]         credit_pool.borrow by bob (after revocation)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/06af3cf7ca0a8a726a9151ed2bc3531be190fc92017bea0e5d5be5b24690a99a
+[umbra   ]         verify credit@sim-beta for carol
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/4056d2949791b823de04c9d90eca09c815724eb1f55adbb8a8f099aa54afad8b
+[umbra   ] PASS  drill: close the incident with customer communications recorded
+[umbra   ] PASS  drill: a revocation made directly on-chain is caught by the relay monitor
+[umbra   ]         revoke_measurement arb@sim-beta (`pnpm umbra:revoke`, signed by the backup pauser signer alone)
+[umbra   ]           https://stellar.expert/explorer/testnet/tx/019d7202f14bc2fc68ac4588e06d1f4856629529b666ba9cd762d14cb0390191
+[umbra   ] PASS  drill: incident_log
+[umbra   ] PASS  webhooks: all five event types delivered with valid HMAC signatures
+[umbra   ] PASS  relay status endpoint
+[umbra   ] 
+[umbra   ] 26/26 steps passed
+[umbra   ] Reminder: enclaves were SIMULATED. Nothing in this run is evidence of confidentiality.
+[muster  ] 17:36:59 [lead] waiting 10s for the bid window to close
+[muster  ] 17:37:10 [reasoner] task 2: revealed bid #18405844328871673303 at 220 (tx 92a9034589447d259b76002dfe18cc99346c35dbf3f938fc617d62c81a5ecc3a)
+[muster  ] 17:37:10 [scraper-b] task 2: revealed bid #11572683007129738236 at 110 (tx 181490e11c3efbfcdf5e16fa23316345b22ba9438ec9c7aa5168d8ee46bd3dec)
+[muster  ] 17:37:10 [scraper-a] task 2: revealed bid #9357644747651246565 at 100 (tx fed3b619d1ac1e724929f15a67805e79c208e0e621d8cd047d1851a7113e5ca5)
+[muster  ] 17:37:10 [formatter] task 2: revealed bid #4976644230503386797 at 60 (tx 38af770d6a9e315493bbef5160871a368ec634af30e889f5754d40de15ddb781)
+[muster  ] 17:37:15 [lead] closed bidding (tx a722b91694a74190454ed55ff4c38efc16de3280c59e4234cabbaf9e5e199ff2)
+[muster  ] 17:37:15 [lead] waiting 80s for the reveal window to close
+[attested] 17:37:30 [attested] tx close_bidding: 454f129944afba94e2217c06b9b7e6e8c5748902d9e02050d83216d85f3e4e5e
+[muster  ] 17:37:31 [lead] waiting 65s for the reveal window to close
+[attested] 17:37:35 [attested] tx reveal_bid 1045632715202407165: 0c11eb88cfde11105853a45e1c086e19039cf85aecd80bc5340496ee17c9fa47
+[attested] 17:37:40 [attested] tx reveal_bid 9406808264952295894: a1e618df559e474ad1a9723bbb4eeaff81cc2fb3f38a768c946c89dfc4add72b
+[muster  ] 17:37:48 [lead] waiting 50s for the reveal window to close
+[muster  ] 17:38:04 [lead] waiting 35s for the reveal window to close
+[muster  ] 17:38:20 [lead] waiting 15s for the reveal window to close
+[muster  ] 17:38:36 [ghost] task 2: bid #7795196208399122935 was not revealed; its bond is forfeit
+[muster  ] 17:38:40 [lead] swept 1 unrevealed bid(s); their bonds are forfeit to the requester (tx 5a090900d17d9aac565681cf3173f0a3d2688fd8addfb1f0060c653756390611)
+[muster  ] 17:38:42 [lead] tried to award "scrape" to bid 11572683007129738236 against the committed rule: Muster API 422: award failed: RuleViolation (contract error #34)
+[muster  ] 17:38:50 [reasoner] task 2: won "reason" at 220
+[muster  ] 17:38:50 [lead] rule price_only: "scrape" -> GCPCVJPG... at 100 (reputation 0)
+[muster  ] 17:38:50 [lead] rule price_only: "reason" -> GCK6CLCD... at 220 (reputation 0)
+[muster  ] 17:38:50 [lead] rule price_only: "format" -> GBZ6YFW2... at 60 (reputation 0)
+[muster  ] 17:38:50 [lead] awarded task 2 for 380 (tx 8227126c2d61a42e9a0b642bc794afdef747373bbe4804e90da2d7c231f846ae)
+[muster  ] 17:38:51 [scraper-a] task 2: won "scrape" at 100
+[muster  ] 17:38:51 [formatter] task 2: won "format" at 60
+[muster  ] 17:38:52 [scraper-b] task 2: lost at 110; lowering asking price to 88
+[muster  ] 17:38:54 [lead] funded coalition 1 with 380, split shapley_precommit: 5167bps=196.346, 3667bps=139.346, 1166bps=44.308 (tx 4e279ff9cdd936dcaf73184be7b6cd511373afa2fe1d3f2e58c1797a289b4cfd)
+[muster  ] 17:38:54 [lead] coalition 1 is forming: member(s) of subtask 1, 2 were committed less than they bid and must accept
+[muster  ] 17:38:59 [reasoner] coalition 1: accepted 139.346 for "reason" although I bid 220 (tx 22f9f933c4a721ccb1f04a31c940c923322b54275b530e920f21b19cc11e1f87)
+[attested] 17:39:00 [attested] tx award (price_only, checked on-chain): 4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16
+[muster  ] 17:39:05 [formatter] coalition 1: accepted 44.308 for "format" although I bid 60 (tx c9f291efbaab355dde09ac61ab916d3af302f26316d11ea463d66b772c01e284)
+[attested] 17:39:06 [attested] tx fund (coalition snapshots the requirement): d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57
+[attested] 17:39:06 [attested] PASS  the coalition on-chain requires the reason workload  (expected reason, got reason)
+[attested] 17:39:06 [attested] PASS  the API shows the coalition requires an attestation, simulated  (expected reason/true, got reason/true)
+[muster  ] 17:39:10 [reasoner] coalition 1: filed Stellar 8004 validation request naming the bridge as validator (tx 51af90d884be84350f867bf27b3861199c78aa771ed0efd3b5cf21712f36f4cb)
+[muster  ] 17:39:15 [scraper-a] coalition 1: filed Stellar 8004 validation request naming the bridge as validator (tx 344b24fe86d17bec9891b21ae2a864e37f352b64701c6bc71a7e806c444e5ebc)
+[muster  ] 17:39:25 [scraper-a] coalition 1: delivered "scrape" (artifact 076c59afdcb5..., tx 4075ab9aad9fa1c5665ba8c103ed1f7938716a2a003c9ad98b4fdbf479bd8942)
+[muster  ] 17:39:30 [reasoner] coalition 1: delivered "reason" (artifact 4b3b39acb3f0..., tx 3e1bfdb6fed8bf5f4965b0c9cee7a2f40fca8840eb82745b473ac4d49c7f97bc)
+[attested] 17:39:30 [attested-reasoner] coalition 1: delivered "reason" (artifact 0e6911a345f2..., tx 22c6a3cbf3b48a9c11a015bb713603a74e590fc643812e9f4b14fca1b46f1095) with an execution attestation (simulated enclave)
+[attested] 17:39:31 [attested] PASS  milestone 0 is submitted through submit_attested  (expected submitted, got submitted)
+[attested] 17:39:31 [attested] PASS  the evidence is the digest the verifier accepted  (expected 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac, got 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac)
+[attested] 17:39:31 [attested] PASS  the published artifact hashes to the evidence  (expected 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac, got 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac)
+[attested] 17:39:31 [attested] PASS  the artifact says it came from the attested workload in a simulated enclave  (expected {"engine":"deterministic","attested_workload":"reason","simulated_enclave":true}, got {"engine":"deterministic","attested_workload":"reason","simulated_enclave":true})
+[muster  ] 17:39:35 [lead] confirmed milestone 0: 196.346 paid to GCPCVJPG... (tx a5bf29c33bb6d5e57d0f9db47e4f9abadd40bfe2685a4b1ae46afcbdba261aaa)
+[attested] 17:39:35 [attested] tx confirm_milestone 0: 5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704
+[muster  ] 17:39:35 [formatter] coalition 1: delivered "format" (artifact b640a242bd9b..., tx 6bcab787940c78c56e01bf685561e2f286f893df4a7417bd3fe844b1bb63ef2d)
+[attested] 17:39:36 [attested] PASS  reputation counts one verified delivery  (expected 1, got 1)
+[attested] 17:39:36 [attested] PASS  reputation delivered count  (expected 1, got 1)
+[attested] 17:39:40 [attested] tx revoke_measurement (one of two pauser signers, via the relay): 9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13
+[attested] 17:39:41 [attested] PASS  the agent attestation is now revoked on the verifier  (expected revoked, got revoked)
+[attested] 17:39:42 [attested] PASS  the next delivery is refused before anything is sealed: no trusted enclave is left for the workload  (the relay lists no live sim-alpha enclave for reason)
+[attested] 17:39:42 [attested] PASS  re-submitting with the revoked attestation is refused by the escrow  (expected AttestationRequired, got AttestationRequired)
+[attested] 17:39:43 [attested] PASS  milestone 1 stays pending  (expected pending, got pending)
+[attested] 17:39:44 [attested] waiting 26s for milestone 1's delivery deadline
+[muster  ] 17:39:46 [lead] confirmed milestone 1: 139.346 paid to GCK6CLCD... (tx 4f6a76e8f8830f69f8c77c3ce48199cac2b4a517083f49c19377d0f3852dd6e3)
+[muster  ] 17:39:50 [lead] confirmed milestone 2: 44.308 paid to GBZ6YFW2... (tx 77a72d746272769659e0e6d46439a9629a3122508423b7cf3bb85e26185e9768)
+[muster  ] 17:39:54 [lead] dissolved coalition 1 (tx f1612c1c2249f288dedb5ddfe8f2ae97a2fbb39aa518e715032ef2e659c4f68c)
+[muster  ] 17:39:56 [e2e] PASS  S1 the task committed on-chain to price_only  (expected price_only, got price_only)
+[muster  ] 17:39:56 [e2e] PASS  S1 awarding a non-winner under the committed rule is rejected by the contract (RuleViolation)  (bids 11572683007129738236,18405844328871673303,4976644230503386797: Muster API 422: award failed: RuleViolation (contract error #34))
+[muster  ] 17:39:56 [e2e] PASS  S1 the losing bid the requester tried to award was scraper-b's  (expected GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U, got GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U)
+[muster  ] 17:39:56 [e2e] PASS  S1 awarded bids = the contract's own rule_winners = the engine's selection  (expected 9357644747651246565,18405844328871673303,4976644230503386797, got 9357644747651246565,18405844328871673303,4976644230503386797)
+[muster  ] 17:39:56 [e2e] PASS  S1 engine and contract agree  (expected 9357644747651246565,18405844328871673303,4976644230503386797, got 9357644747651246565,18405844328871673303,4976644230503386797)
+[muster  ] 17:39:56 [e2e] PASS  S1 the Shapley split committed "reason" and "format" to less than their bids  (expected shapley_precommit:1+2:accepted, got shapley_precommit:1+2:accepted)
+[muster  ] 17:39:56 [e2e] PASS  S1 both members accepted on-chain before the coalition formed  (funded 1796665134, formed 1796665144)
+[muster  ] 17:39:56 [e2e] PASS  S1 accepted amounts are below the bids, and are exactly what was paid  (196.346/100 139.346/220 44.308/60)
+[muster  ] 17:39:56 [e2e] PASS  S1 two split_accepted events, the second forming the coalition  (expected false,true, got false,true)
+[muster  ] 17:39:56 [e2e] PASS  S1 the reasoner's artifact declares its engine (deterministic: ANTHROPIC_API_KEY not set)  (expected deterministic, got deterministic)
+[muster  ] 17:39:56 [e2e] PASS  S1 five sealed bids were committed  (expected 5, got 5)
+[muster  ] 17:39:56 [e2e] PASS  S1 cheapest scraper (scraper-a) won "scrape"  (expected GCPCVJPG355HEC5QX6XBQEWNLVOLNETVLQCNABDLAWNAXLMXS7XBELXN, got GCPCVJPG355HEC5QX6XBQEWNLVOLNETVLQCNABDLAWNAXLMXS7XBELXN)
+[muster  ] 17:39:56 [e2e] PASS  S1 losing bidder (scraper-b) was rejected  (expected rejected, got rejected)
+[muster  ] 17:39:56 [e2e] PASS  S1 non-revealing bidder is void  (expected void, got void)
+[muster  ] 17:39:56 [e2e] PASS  S1 non-revealing bidder bond no longer held  (expected 0, got 0)
+[muster  ] 17:39:56 [e2e] PASS  S1 one unrevealed bid swept  (expected 1, got 1)
+[muster  ] 17:39:56 [e2e] PASS  S1 escrow funded with the sum of accepted bids  (expected 3800000000, got 3800000000)
+[muster  ] 17:39:56 [e2e] PASS  S1 split method is shapley_precommit  (expected shapley_precommit, got shapley_precommit)
+[muster  ] 17:39:56 [e2e] PASS  S1 on-chain split commitment = hash of the declared characteristic function  (expected 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d, got 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d)
+[muster  ] 17:39:56 [e2e] PASS  S1 committed shares = Shapley shares  (expected 5167/3667/1166, got 5167/3667/1166)
+[muster  ] 17:39:56 [e2e] PASS  S1 shares sum to 10000 bps  (expected 10000, got 10000)
+[muster  ] 17:39:56 [e2e] PASS  S1 all members paid  (expected paid,paid,paid, got paid,paid,paid)
+[muster  ] 17:39:56 [e2e] PASS  S1 paid amounts sum to funded amount  (expected 3800000000, got 3800000000)
+[muster  ] 17:39:56 [e2e] PASS  S1 coalition dissolved  (expected dissolved, got dissolved)
+[muster  ] 17:39:57 [e2e] PASS  S1 task complete  (expected complete, got complete)
+[muster  ] 17:39:57 [e2e] PASS  S1 scraper-a reputation after one delivery  (expected 20, got 20)
+[muster  ] 17:39:57 [e2e] --- scenario 2: reputation-weighted selection, requester silent on "reason" -> auto-release
+[attested] 17:40:00 [attested] waiting 6s for milestone 1's delivery deadline
+[attested] 17:40:09 [attested] waiting 1s for milestone 1's delivery deadline
+[muster  ] 17:40:10 [lead] posted task 3 "scenario-2" with bounty 1000, selection rule price_reputation_weighted (enforced on-chain at award) (tx d8cb83ddf45781a8d9aed5fec56f5fafaba6ad0d48ca3a8d92052d33313aea72)
+[muster  ] 17:40:11 [lead] waiting 120s for the bid window to close
+[muster  ] 17:40:14 [reasoner] task 3: committed sealed bid #8019343974228528344 on "reason" (tx 242441b3e5bffe5cd7423fac3fca5d0d42742207e238769d0f74c2b4300633df)
+[attested] 17:40:14 [attested] tx dispute (non-delivery): 4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3
+[muster  ] 17:40:15 [scraper-a] task 3: committed sealed bid #11031307543825349654 on "scrape" (tx fdceb67efe2cfd56988893e3f9edeeebc96d7bbb6574a90ea16d158521ba8166)
+[muster  ] 17:40:20 [formatter] task 3: committed sealed bid #2337481651041181057 on "format" (tx 27e0544122cb1944af46387f87b53192265b15621d22ed9747b7919211dfb0d6)
+[attested] 17:40:20 [attested] tx resolve_dispute for_requester (2 of 3 arbiter signers): ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e
+[muster  ] 17:40:21 [scraper-b] task 3: committed sealed bid #3352142631912346842 on "scrape" (tx 775df22e4fd1434bb1fee81c092520eac25617dd73e16eddc30d513b2677a8ae)
+[attested] 17:40:25 [attested] tx dissolve: c458ba76134a4276e09e53597b87c38929ab73a01ff911c8ec19d5a89195ee25
+[attested] 17:40:25 [attested] PASS  requester paid exactly the delivered milestone  (expected 1500000000, got 1500000000)
+[attested] 17:40:25 [attested] PASS  the attested agent received exactly that milestone  (expected 1500000000, got 1500000000)
+[attested] 17:40:25 [attested] PASS  the refused bidder lost nothing  (expected 0, got 0)
+[attested] 17:40:25 [attested] PASS  nothing is left in the escrow  (expected 0, got 0)
+[attested] 17:40:25 [attested] PASS  nothing is left in the bid registry  (expected 0, got 0)
+[attested] 17:40:25 [attested] PASS  balances net to zero  (expected 0, got 0)
+[muster  ] 17:40:28 [lead] waiting 105s for the bid window to close
+[attested] 17:40:35 [attested] PASS  the run export carries the verifier's events next to Muster's  (27 events)
+[attested] 17:40:35 [attested] PASS  the coalition timeline runs from the task to dissolution and shows the attestation the delivery relied on  (task_posted > attestation_verified > bid_committed > bid_committed > bid_window_closed > bid_revealed > bid_revealed > bids_settled > task_awarded > task_status_changed > coalition_funded > attestation_verified > milestone_submitted > coalition_status_changed > milestone_confirmed > attested > milestone_disputed > task_status_changed > coalition_status_changed > dispute_closed > attested > task_status_changed > coalition_status_changed > coalition_dissolved)
+[attested] 17:40:35 [attested] PASS  the verifier registry shows the measurement as revoked  (expected revoked, got revoked)
+[attested] 17:40:35 [attested] PASS  the agent profile counts one verified delivery and reads its attestation as revoked  (expected 1/revoked, got 1/revoked)
+[attested] 17:40:36 [attested] 29/29 checks passed in 11.0 min; report in .muster/attested-run/report.json
+[muster  ] 17:40:44 [lead] waiting 90s for the bid window to close
+[muster  ] 17:41:00 [lead] waiting 70s for the bid window to close
+[muster  ] 17:41:18 [lead] waiting 55s for the bid window to close
+[muster  ] 17:41:34 [lead] waiting 40s for the bid window to close
+[muster  ] 17:41:50 [lead] waiting 20s for the bid window to close
+[muster  ] 17:42:06 [lead] waiting 5s for the bid window to close
+[muster  ] 17:42:14 [reasoner] task 3: revealed bid #8019343974228528344 at 220 (tx 3a7130453fc7569c6950d4a6e462de7ed8bea45d71f9f5fa0cdf3fb4417d05b3)
+[muster  ] 17:42:15 [formatter] task 3: revealed bid #2337481651041181057 at 60 (tx ad191399c87cb7e6a8ee3975b2797f13b5c94e643fc9e05f1fc405e8dd364146)
+[muster  ] 17:42:19 [lead] closed bidding (tx ccefabcf39d44edfa288a027c0b248173b670c544f65605d1eb2ef7bf6297ae8)
+[muster  ] 17:42:20 [scraper-a] task 3: revealed bid #11031307543825349654 at 100 (tx 4f8c1d01852512d51165038b9071763ed0753d3d282dbf892364c5d36bedec52)
+[muster  ] 17:42:21 [lead] waiting 80s for the reveal window to close
+[muster  ] 17:42:21 [scraper-b] task 3: revealed bid #3352142631912346842 at 88 (tx 0a2f700d5ca0de3a0f430bd6eda2785712957b8aedfdf586a2c2eccb98586a27)
+[muster  ] 17:42:37 [lead] waiting 65s for the reveal window to close
+[muster  ] 17:42:54 [lead] waiting 50s for the reveal window to close
+[muster  ] 17:43:11 [lead] waiting 30s for the reveal window to close
+[muster  ] 17:43:27 [lead] waiting 15s for the reveal window to close
+[muster  ] 17:43:50 [lead] rule price_reputation_weighted: "scrape" -> GCPCVJPG... at 100 (reputation 20)
+[muster  ] 17:43:50 [lead] rule price_reputation_weighted: "reason" -> GCK6CLCD... at 220 (reputation 20)
+[muster  ] 17:43:50 [lead] rule price_reputation_weighted: "format" -> GBZ6YFW2... at 60 (reputation 20)
+[muster  ] 17:43:50 [lead] awarded task 3 for 380 (tx 369e12e6f4a42c0184e4cccfdb623703798636245bc0b2c21af8825c2496ee3d)
+[muster  ] 17:43:51 [scraper-a] task 3: won "scrape" at 100
+[muster  ] 17:43:51 [formatter] task 3: won "format" at 60
+[muster  ] 17:43:51 [reasoner] task 3: won "reason" at 220
+[muster  ] 17:43:52 [scraper-b] task 3: lost at 88; lowering asking price to 70.4
+[muster  ] 17:43:55 [lead] funded coalition 2 with 380, split proportional_to_bid: 2631bps=100, 5789bps=220, 1580bps=60 (tx 7b6bd39686256185978cb631b9f3c85939654267a6eec6f7d03589c775abeb51)
+[muster  ] 17:44:05 [reasoner] coalition 2: filed Stellar 8004 validation request naming the bridge as validator (tx 7daedee110b181c852d527348db062eee065adb3252142eee5cc41f49e637b91)
+[muster  ] 17:44:14 [scraper-a] coalition 2: filed Stellar 8004 validation request naming the bridge as validator (tx fb86d9f606160586c4bb9f6cfa75fde3336a4eec68064521d8823c4d9e349e1f)
+[muster  ] 17:45:11 [scraper-a] tick failed: scrape failed: fetch failed
+[muster  ] 17:45:40 [reasoner] tick failed: Cannot convert undefined or null to object
+[muster  ] 17:48:20 [scraper-a] coalition 2: delivered "scrape" (artifact fd89862d0b83..., tx e295edec7d21b7c31a1872c86e2d64f5f76287d6395e22044ac1864a34eea630)
+[muster  ] [muster-api] indexer: fetch failed
+[muster  ] 17:49:39 [reasoner] coalition 2: delivered "reason" (artifact ca739497219b..., tx 566aa4b8d81699f0b6e54f05122acf6ac57e28015ea4e985109fcd372206d3ba)
+[muster  ] 17:49:40 [lead] confirmed milestone 0: 100 paid to GCPCVJPG... (tx 5d3bf001dd804659147cd173e4f2673124babfa651457a545c505cc23d4d041c)
+[muster  ] 17:49:45 [formatter] coalition 2: delivered "format" (artifact 96c75ef860f9..., tx da91a9ea7efccbdd6b7a4a270551fa1554d106696c09c4c760422815218332e1)
+[muster  ] 17:49:50 [lead] confirmed milestone 2: 60 paid to GBZ6YFW2... (tx d680ec4b76c4e1f05ac419513101b03c068cbe9ca6b4950489deb0fdaad83b29)
+[muster  ] 17:50:15 [reasoner] coalition 2: requester silent, auto-released 220 to myself (tx 84cc294e111731d9c07da2a131fc3f971532a978d0405356a384cbca89fbd353)
+[muster  ] 17:50:20 [lead] dissolved coalition 2 (tx 6de213635304199fc37088a3d728398c1cc9c03223ff27114f4965be84a9e370)
+[muster  ] 17:50:22 [e2e] PASS  S2 the task committed on-chain to price_reputation_weighted, weight 1.00  (expected {"kind":"price_reputation_weighted","weightHundredths":100}, got {"kind":"price_reputation_weighted","weightHundredths":100})
+[muster  ] 17:50:22 [e2e] PASS  S2 awarded bids = the contract's own rule_winners  (expected 11031307543825349654,8019343974228528344,2337481651041181057, got 11031307543825349654,8019343974228528344,2337481651041181057)
+[muster  ] 17:50:22 [e2e] PASS  S2 a proportional split needs nobody's further consent  (expected not_needed, got not_needed)
+[muster  ] 17:50:22 [e2e] PASS  S2 price-only would have picked the cheaper newcomer (scraper-b)  (expected GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U, got GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U)
+[muster  ] 17:50:22 [e2e] PASS  S2 reputation-weighted rule picked the veteran (scraper-a)  (expected GCPCVJPG355HEC5QX6XBQEWNLVOLNETVLQCNABDLAWNAXLMXS7XBELXN, got GCPCVJPG355HEC5QX6XBQEWNLVOLNETVLQCNABDLAWNAXLMXS7XBELXN)
+[muster  ] 17:50:22 [e2e] PASS  S2 reputation changed the outcome versus price-only
+[muster  ] 17:50:22 [e2e] PASS  S2 split method is proportional_to_bid  (expected proportional_to_bid, got proportional_to_bid)
+[muster  ] 17:50:22 [e2e] PASS  S2 every member is paid exactly its bid  (expected 1000000000,2200000000,600000000, got 1000000000,2200000000,600000000)
+[muster  ] 17:50:22 [e2e] PASS  S2 requester never confirmed "reason"
+[muster  ] 17:50:22 [e2e] PASS  S2 "reason" was paid by auto_release  (expected true, got true)
+[muster  ] 17:50:22 [e2e] PASS  S2 coalition dissolved  (expected dissolved, got dissolved)
+[muster  ] 17:50:22 [e2e] --- scenario 3: manual selection, flat split declined then proportional, dispute on "format", 2-of-3 arbiter
+[muster  ] 17:50:29 [lead] posted task 4 "scenario-3" with bounty 1000, selection rule manual (NOT verified on-chain) (tx 86664574c0f59d0190f96e953805868010acf304b828975b857f82fd285750c3)
+[muster  ] 17:50:31 [lead] waiting 120s for the bid window to close
+[muster  ] 17:50:34 [scraper-a] task 4: committed sealed bid #878066852817070491 on "scrape" (tx c16beea31a19517545ecaab63d4c3379ef151224166f87893fb6721c6682a78d)
+[muster  ] 17:50:35 [formatter] task 4: committed sealed bid #12064769222361037222 on "format" (tx 8925630acf65808085e5676679a9616f0282c518886541d090e355f119e6d7da)
+[muster  ] 17:50:35 [scraper-b] task 4: committed sealed bid #7569008941462198504 on "scrape" (tx 076b0802478eb73df90c12ad2efee3a7abc2053db3c3982d4080ef38e42fac99)
+[muster  ] 17:50:40 [reasoner] task 4: committed sealed bid #14115348686288913385 on "reason" (tx 2b6aedd2fe928c2043f1307152e25f7457b342ec445ca0201ca0aad486c9c235)
+[muster  ] 17:50:48 [lead] waiting 105s for the bid window to close
+[muster  ] 17:51:04 [lead] waiting 90s for the bid window to close
+[muster  ] 17:51:20 [lead] waiting 70s for the bid window to close
+[muster  ] 17:51:36 [lead] waiting 55s for the bid window to close
+[muster  ] 17:51:53 [lead] waiting 40s for the bid window to close
+[muster  ] 17:52:08 [lead] waiting 25s for the bid window to close
+[muster  ] 17:52:25 [lead] waiting 10s for the bid window to close
+[muster  ] 17:52:39 [scraper-b] task 4: revealed bid #7569008941462198504 at 70.4 (tx 44ee0508433f8c7bd4d767e5dfe420043ae77bf09ff31406b2e07a9c9802aa26)
+[muster  ] 17:52:39 [formatter] task 4: revealed bid #12064769222361037222 at 60 (tx fde469574f0682848e44ac843b60f96a9575d0fb8f4ad59ae2a8999621d6f515)
+[muster  ] 17:52:39 [scraper-a] task 4: revealed bid #878066852817070491 at 100 (tx 69e5cfb034e569834310ee712d2a85d1e7d0405eb23e67576917348abd17026b)
+[muster  ] 17:52:40 [reasoner] task 4: revealed bid #14115348686288913385 at 220 (tx 49c09f8ebf1adfe7ea8c58900418ddd06dbe3d0bf4cd77747f206de02d63f30d)
+[muster  ] 17:52:45 [lead] closed bidding (tx 3554ac30316b76739d3f439ab0b2549e5c28721e3878ca07e22b6495992a16ec)
+[muster  ] 17:52:46 [lead] waiting 75s for the reveal window to close
+[muster  ] 17:53:11 [lead] waiting 55s for the reveal window to close
+[muster  ] 17:53:29 [lead] waiting 35s for the reveal window to close
+[muster  ] 17:53:46 [lead] waiting 15s for the reveal window to close
+[muster  ] 17:54:10 [lead] rule manual: "scrape" -> GCX7QNK4... at 70.4 (reputation 0)
+[muster  ] 17:54:10 [lead] rule manual: "reason" -> GCK6CLCD... at 220 (reputation 40)
+[muster  ] 17:54:10 [lead] rule manual: "format" -> GBZ6YFW2... at 60 (reputation 40)
+[muster  ] 17:54:10 [lead] awarded task 4 for 350.4 (tx 8f8f3bc311c954bc6fac046ef00aeefcbaafadc245f888363ef5ee33fad675d4)
+[muster  ] 17:54:12 [scraper-a] task 4: lost at 100
+[muster  ] 17:54:12 [scraper-b] task 4: won "scrape" at 70.4
+[muster  ] 17:54:12 [reasoner] task 4: won "reason" at 220
+[muster  ] 17:54:13 [formatter] task 4: won "format" at 60
+[muster  ] 17:54:15 [lead] funded coalition 3 with 350.4, split flat: 3334bps=116.82336, 3333bps=116.78832, 3333bps=116.78832 (tx 02e4b266aa428f019e05a7866968e01459386c32db770026b545b0f95fdde9c0)
+[muster  ] 17:54:15 [lead] coalition 3 is forming: member(s) of subtask 1 were committed less than they bid and must accept
+[muster  ] 17:54:20 [reasoner] coalition 3: declined 116.78832 for "reason", too far below my bid of 220; the requester is refunded (tx b95b73eb5c6e3a1b9f32bbebe36f19ea76b796792819c41b9fe3055e87edebdf)
+[muster  ] 17:54:21 [lead] coalition 3 did not form (declined); the deposit was returned. Funding again, paying every member its bid
+[muster  ] 17:54:25 [lead] funded coalition 4 with 350.4, split proportional_to_bid: 2009bps=70.4, 6278bps=220, 1713bps=60 (tx 5f4103dc58cf6c66835b6a91c5c65e13158ebc56b5ff0c3e836ded49b3b36013)
+[muster  ] 17:54:30 [reasoner] coalition 4: filed Stellar 8004 validation request naming the bridge as validator (tx da5aadfbd83a721088d43f4e8fadbd2e248f3418cbe2ab6d00d52ca82f48fafd)
+[muster  ] 17:54:35 [scraper-b] coalition 4: delivered "scrape" (artifact ce45a3d27762..., tx 589be30dbf8e1c13d2358ef1dd179639f934c9fb4c2e4254eff62828396262b6)
+[muster  ] 17:54:40 [lead] confirmed milestone 0: 70.4 paid to GCX7QNK4... (tx 1958c3c25b32405d01a3156c214beb9ee134e12fe3093a0576f007d8e841eb2e)
+[muster  ] 17:54:44 [reasoner] coalition 4: delivered "reason" (artifact 41e70e5c41c1..., tx 449c604b5d305cf1af82b8c8f7213e7311183ca0a8851021f1a1ac445505b48c)
+[muster  ] 17:54:50 [lead] confirmed milestone 1: 220 paid to GCK6CLCD... (tx a6970dc5dff8e4b210bb815d139aa9c0b3522de00bb1e09cce6a856a4b4a2a01)
+[muster  ] 17:54:54 [formatter] coalition 4: delivered "format" (artifact f564de243ea2..., tx fbd8f363a6680851ab7724bab7316a0f2290511a8856f1ac2bb637e1b9f7fc64)
+[muster  ] 17:54:59 [lead] disputed milestone 2 with bond 6: dispute 1 (tx f4e9d38f6393df883c127ddf806eb4421f6b3e5696fe197377d56f8359074c85)
+[muster  ] 17:55:01 [e2e] arbiter saw dispute 1 on coalition 4 (via webhook)
+[muster  ] 17:55:02 [e2e] PASS  S3 other members were paid while the dispute was open  (expected paid,paid,disputed, got paid,paid,disputed)
+[muster  ] 17:55:02 [e2e] PASS  S3 exactly one dispute open  (expected 1, got 1)
+[muster  ] 17:55:02 [e2e] PASS  S3 coalition status is disputed  (expected disputed, got disputed)
+[muster  ] 17:55:02 [e2e] PASS  S3 escrow holds exactly the frozen share plus the bond  (expected 660000000, got 660000000)
+[muster  ] 17:55:10 [e2e] arbiter multisig: resolve_dispute refused with 1 of 3 signatures (resolve_dispute failed: rejected by the network: txBadAuth); accepted with 2 (tx 6913c23f8d98e011925c2679f23c3e310c840030952bdde3186ef477b4a59aab)
+[muster  ] 17:55:10 [e2e] PASS  S3 the arbiter account is 2-of-3 with a dead master key  (expected [{"low":2,"med":2,"high":2},[0,1,1,1]], got [{"low":2,"med":2,"high":2},[0,1,1,1]])
+[muster  ] 17:55:10 [e2e] PASS  S3 resolve_dispute with one of three arbiter signatures is refused by the network  (resolve_dispute failed: rejected by the network: txBadAuth)
+[muster  ] 17:55:10 [e2e] PASS  S3 the dispute is still open after the refused ruling  (expected open, got open)
+[muster  ] 17:55:10 [e2e] PASS  S3 resolve_dispute with two arbiter signatures is accepted  (tx 6913c23f8d98e011925c2679f23c3e310c840030952bdde3186ef477b4a59aab)
+[muster  ] 17:55:10 [e2e] arbiter resolved dispute 1: 60% to the member, 40% back to the requester (tx 6913c23f8d98e011925c2679f23c3e310c840030952bdde3186ef477b4a59aab)
+[muster  ] 17:55:15 [lead] dissolved coalition 4 (tx 6466a3b792ec5b89349627b41a7bef1a856f10b85c3e35fa5945d9a2058fdfff)
+[muster  ] 17:55:16 [e2e] PASS  S3 the task is labelled manual: its selection is not verified on-chain  (expected manual, got manual)
+[muster  ] 17:55:16 [e2e] PASS  S3 the API says so too  (expected {"rule":"manual","weight_hundredths":null,"verified_on_chain":false}, got {"rule":"manual","weight_hundredths":null,"verified_on_chain":false})
+[muster  ] 17:55:16 [e2e] PASS  S3 manual rule awarded "scrape" to scraper-b  (expected GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U, got GCX7QNK4W6GJFKDBRGJ735TMJGPTMX36XIAQNO3JMR2ZL7FYGBXLO46U)
+[muster  ] 17:55:16 [e2e] PASS  S3 funding attempts: flat declined, then proportional  (expected flat:1:declined proportional_to_bid::not_needed, got flat:1:declined proportional_to_bid::not_needed)
+[muster  ] 17:55:16 [e2e] PASS  S3 it was the reasoner that declined  (expected GCK6CLCDTYQTSSY6VOU7H7OWNGMENCHT55OO3M4VP75X6UUNQMA4SAKR, got GCK6CLCDTYQTSSY6VOU7H7OWNGMENCHT55OO3M4VP75X6UUNQMA4SAKR)
+[muster  ] 17:55:16 [e2e] PASS  S3 the declined coalition is aborted with the whole deposit refunded  (expected aborted/true/0, got aborted/true/0)
+[muster  ] 17:55:16 [e2e] PASS  S3 the declined split was flat  (expected flat 3334/3333/3333, got flat 3334/3333/3333)
+[muster  ] 17:55:16 [e2e] PASS  S3 the flat split offered the reasoner less than 60% of its bid  (116.78832 of 220)
+[muster  ] 17:55:16 [e2e] PASS  S3 the task was funded again and its live coalition is the second one  (expected 4, got 4)
+[muster  ] 17:55:16 [e2e] PASS  S3 split method is proportional_to_bid after the decline  (expected proportional_to_bid, got proportional_to_bid)
+[muster  ] 17:55:16 [e2e] PASS  S3 proportional shares  (expected 2009/6278/1713, got 2009/6278/1713)
+[muster  ] 17:55:16 [e2e] PASS  S3 disputed member received 60% of its share  (expected 360000000, got 360000000)
+[muster  ] 17:55:16 [e2e] PASS  S3 requester refunded the remaining 40%  (expected 240000000, got 240000000)
+[muster  ] 17:55:16 [e2e] PASS  S3 released + refunded = funded  (expected 3504000000, got 3504000000)
+[muster  ] 17:55:17 [e2e] PASS  S3 dispute status  (expected resolved_split, got resolved_split)
+[muster  ] 17:55:17 [e2e] PASS  S3 coalition dissolved  (expected dissolved, got dissolved)
+[muster  ] 17:55:17 [e2e] PASS  S3 formatter carries a "disputed" attestation  (expected 1, got 1)
+[muster  ] 17:55:17 [e2e] --- scenario 4: CoalitionLifecycle fast path
+[muster  ] 17:55:19 [e2e] fast_form_and_execute: coalition 5 posted, awarded and funded in ledger 6128494 (tx 6d453103ccc994759d50114943232e98cb4a15ae6fa364c6b69c53a733513354)
+[muster  ] 17:55:30 [reasoner] coalition 5: filed Stellar 8004 validation request naming the bridge as validator (tx 2ee3c574120c789114979011e2cf394c78cb15d48217bfae31a72ee3fb9f7877)
+[muster  ] 17:55:35 [scraper-a] coalition 5: filed Stellar 8004 validation request naming the bridge as validator (tx da4324e5fb78618d12204d5a0c92201a0f5618e91ba432cfa4e3e50d277d759f)
+[muster  ] 17:55:40 [scraper-a] coalition 5: delivered "fast" (artifact 3196a3b1dcf5..., tx dae24de3a0ee263efec04552b78e7eff23874843e3c166f8c5f737ec1d1a5f16)
+[muster  ] 17:55:45 [reasoner] coalition 5: delivered "fast" (artifact 2e0de02c4dc7..., tx 9a14d37fb99feca6900a846a8fb7d99d46c902d0cc5c2b0bc9eaa3b7ff3bc338)
+[muster  ] 17:55:50 [formatter] coalition 5: delivered "fast" (artifact f9397baf4d0c..., tx c49424e9ea2651db0e5ce9b7ad11a7cacc360c8ea1cead33187d81d3c86bc8b3)
+[muster  ] 17:55:53 [e2e] PASS  S4 all fast-path members submitted  (expected submitted,submitted,submitted, got submitted,submitted,submitted)
+[muster  ] 17:56:00 [e2e] fast_settle confirmed 3 milestones and dissolved in ledger 6128502 (tx eeaf80f8707a848cad17183311a64b43bd7b8c78f0e87f7827bce3287202266a)
+[muster  ] 17:56:00 [e2e] fast path spanned 9 ledgers end to end (form 6128494, submits 6128498/6128499/6128500, settle 6128502)
+[muster  ] 17:56:00 [e2e] PASS  S4 fast_settle confirmed three milestones  (expected 3, got 3)
+[muster  ] 17:56:00 [e2e] PASS  S4 fast coalition dissolved  (expected dissolved, got dissolved)
+[muster  ] 17:56:00 [e2e] PASS  S4 fast members paid their pre-agreed prices  (expected 300000000,500000000,200000000, got 300000000,500000000,200000000)
+[muster  ] 17:56:00 [e2e] PASS  S4 fast task flagged fast_path and complete
+[muster  ] 17:56:00 [e2e] PASS  S4 fast path is far shorter than the auction path  (9 ledgers vs 59 for scenario 1)
+[muster  ] 17:56:00 [e2e] --- scenario 5: below-bid member stays silent -> deposit returned after the acceptance deadline
+[muster  ] 17:56:12 [e2e] PASS  S5 the coalition is forming, not formed  (expected forming, got forming)
+[muster  ] 17:56:12 [e2e] PASS  S5 only the member committed below its price has to accept  (expected 6/30/false 54/30/true, got 6/30/false 54/30/true)
+[muster  ] 17:56:12 [e2e] PASS  S5 the escrow holds the deposit meanwhile  (expected 600000000, got 600000000)
+[muster  ] 17:56:12 [e2e] PASS  S5 the task has not started  (expected awarded, got awarded)
+[muster  ] 17:56:13 [e2e] PASS  S5 nobody can unwind it before the acceptance deadline  (Muster API 422: abort_unformed failed: AcceptWindowOpen (contract error #72))
+[muster  ] 17:56:14 [e2e] PASS  S5 the requester has no call that returns the deposit early  (Muster API 422: dissolve failed: CoalitionNotFormed (contract error #70))
+[muster  ] 17:56:15 [e2e] waiting for the acceptance deadline (175s)
+[muster  ] 17:59:15 [e2e] PASS  S5 after the deadline a third party aborted it  (expected aborted, got aborted)
+[muster  ] 17:59:15 [e2e] PASS  S5 the whole deposit went back to the requester  (expected 600000000/0, got 600000000/0)
+[muster  ] 17:59:15 [e2e] PASS  S5 the escrow is empty again  (expected 0, got 0)
+[muster  ] 17:59:20 [e2e] PASS  M after the timelock anyone applies the change the admin signers proposed  (expected 60, got 60)
+[muster  ] 17:59:20 [e2e] --- scenario 6: balances, reputation, indexer, webhooks
+[muster  ] 17:59:31 [e2e] PASS  balance: scraper-a changed by exactly what the contracts paid it  (expected 3263460000, got 3263460000)
+[muster  ] 17:59:31 [e2e] PASS  balance: scraper-b changed by exactly what the contracts paid it  (expected 704000000, got 704000000)
+[muster  ] 17:59:31 [e2e] PASS  balance: reasoner changed by exactly what the contracts paid it  (expected 6293460000, got 6293460000)
+[muster  ] 17:59:31 [e2e] PASS  balance: formatter changed by exactly what the contracts paid it  (expected 1603080000, got 1603080000)
+[muster  ] 17:59:31 [e2e] PASS  balance: ghost changed by exactly what the contracts paid it  (expected -10000000, got -10000000)
+[muster  ] 17:59:31 [e2e] PASS  balance: requester = -(funded) + refunds + forfeited bid bond  (expected -11854000000, got -11854000000)
+[muster  ] 17:59:31 [e2e] PASS  balance: funded = released + refunded across all coalitions  (expected 16208000000, got 16208000000)
+[muster  ] 17:59:31 [e2e] PASS  balance: escrow holds nothing  (expected 0, got 0)
+[muster  ] 17:59:31 [e2e] PASS  balance: bid registry holds no bonds  (expected 0, got 0)
+[muster  ] 17:59:31 [e2e] PASS  balance: no token created or destroyed  (expected 0, got 0)
+[muster  ] 17:59:32 [e2e] PASS  reputation: API score matches the contract  (expected 60, got 60)
+[muster  ] 17:59:32 [e2e] PASS  reputation: scraper-a delivered three coalitions (S1, S2, fast)  (expected 3, got 3)
+[muster  ] 17:59:32 [e2e] PASS  reputation: API returns the attestation history  (3 rows)
+[muster  ] 17:59:32 [e2e] PASS  reputation: one attestation per settled member  (expected 12, got 12)
+[muster  ] 17:59:32 [e2e] PASS  reputation: outcomes mirrored into the live Stellar 8004 Validation Registry  (3 validation responses, average 100)
+[muster  ] 17:59:32 [e2e] PASS  reputation: API reports the 8004 score  (expected 100, got 100)
+[muster  ] 17:59:32 [e2e] PASS  reputation: an agent that did not opt in has no 8004 record but keeps its native score  (expected null/3, got null/3)
+[muster  ] 17:59:32 [e2e] PASS  API: task 1 indexed with status complete  (complete)
+[muster  ] 17:59:32 [e2e] PASS  API: task 1 lists five bids  (expected 5, got 5)
+[muster  ] 17:59:32 [e2e] PASS  API: task 1 bid statuses  (expected rejected,selected,selected,selected,void, got rejected,selected,selected,selected,void)
+[muster  ] 17:59:32 [e2e] PASS  API: coalition 3 status  (expected dissolved, got dissolved)
+[muster  ] 17:59:32 [e2e] PASS  API: coalition 3 dispute indexed with its reason  (expected report formatting does not match the brief, got report formatting does not match the brief)
+[muster  ] 17:59:32 [e2e] PASS  API: coalition 3 milestone statuses  (expected paid,paid,paid, got paid,paid,paid)
+[muster  ] 17:59:32 [e2e] PASS  API: the declined coalition is indexed as aborted, with who had not accepted  (expected aborted/true,false,true, got aborted/true,false,true)
+[muster  ] 17:59:32 [e2e] PASS  API: task 1 reports its committed rule as verified on-chain  (expected {"rule":"price_only","weight_hundredths":null,"verified_on_chain":true}, got {"rule":"price_only","weight_hundredths":null,"verified_on_chain":true})
+[muster  ] 17:59:32 [e2e] PASS  indexer: chain events ingested  (132 events)
+[muster  ] 17:59:35 [e2e] PASS  webhooks: all six event types delivered  (expected coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed, got coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed)
+[muster  ] 17:59:35 [e2e] PASS  webhooks: every delivery carried a valid HMAC signature  (30 deliveries)
+[muster  ] 17:59:48 [e2e] export: 132 events in .muster/e2e-export.json (replayable with no chain)
+[muster  ] 
+[muster  ] ================ Muster e2e summary ================
+[muster  ] network: testnet   asset: MUSDC (CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK)
+[muster  ]   TaskBoard           CBTWZ36DECVCFDAA7QXQKBVCPEW4TQVOBQM6AXPDUEJD7CSOSY5FN3DO
+[muster  ]   BidRegistry         CBTLSOD43TMMWH3PEEYFDXFUYXZP57YCCBP6OMT6JJYZ66ZFPPM7EJXF
+[muster  ]   CoalitionEscrow     CDYEMATMCS335T5KV3V3KBJZC3RI7PPEEGGZMLZWW7C4PNTIIU6UTNVZ
+[muster  ]   CoalitionLifecycle  CDUICGT2S7BJH22QOXJ3WD3OK7FY5CC2SVWXKHXBTNQYRXWOMH3DSUBN
+[muster  ]   ReputationBridge    CAFA6TCGBDZ4HFC6SABAPQV6JBZZY47S2MM45TSHKIFJLFJ6VVPX7HZL
+[muster  ] 
+[muster  ] scenario-1: task 2, coalition 1
+[muster  ]   post_task          0f1df53014017bb30ca7bfb7df9d82db7bd1df4749c87f9e275d959a2ece2014
+[muster  ]   close_bidding      a722b91694a74190454ed55ff4c38efc16de3280c59e4234cabbaf9e5e199ff2
+[muster  ]   sweep_unrevealed   5a090900d17d9aac565681cf3173f0a3d2688fd8addfb1f0060c653756390611
+[muster  ]   award              8227126c2d61a42e9a0b642bc794afdef747373bbe4804e90da2d7c231f846ae
+[muster  ]   fund               4e279ff9cdd936dcaf73184be7b6cd511373afa2fe1d3f2e58c1797a289b4cfd
+[muster  ]   confirm_0          a5bf29c33bb6d5e57d0f9db47e4f9abadd40bfe2685a4b1ae46afcbdba261aaa
+[muster  ]   confirm_1          4f6a76e8f8830f69f8c77c3ce48199cac2b4a517083f49c19377d0f3852dd6e3
+[muster  ]   confirm_2          77a72d746272769659e0e6d46439a9629a3122508423b7cf3bb85e26185e9768
+[muster  ]   dissolve           f1612c1c2249f288dedb5ddfe8f2ae97a2fbb39aa518e715032ef2e659c4f68c
+[muster  ]   accept_split_1     22f9f933c4a721ccb1f04a31c940c923322b54275b530e920f21b19cc11e1f87
+[muster  ]   accept_split_2     c9f291efbaab355dde09ac61ab916d3af302f26316d11ea463d66b772c01e284
+[muster  ] 
+[muster  ] scenario-2: task 3, coalition 2
+[muster  ]   post_task          d8cb83ddf45781a8d9aed5fec56f5fafaba6ad0d48ca3a8d92052d33313aea72
+[muster  ]   close_bidding      ccefabcf39d44edfa288a027c0b248173b670c544f65605d1eb2ef7bf6297ae8
+[muster  ]   award              369e12e6f4a42c0184e4cccfdb623703798636245bc0b2c21af8825c2496ee3d
+[muster  ]   fund               7b6bd39686256185978cb631b9f3c85939654267a6eec6f7d03589c775abeb51
+[muster  ]   confirm_0          5d3bf001dd804659147cd173e4f2673124babfa651457a545c505cc23d4d041c
+[muster  ]   confirm_2          d680ec4b76c4e1f05ac419513101b03c068cbe9ca6b4950489deb0fdaad83b29
+[muster  ]   dissolve           6de213635304199fc37088a3d728398c1cc9c03223ff27114f4965be84a9e370
+[muster  ]   auto_release_1     84cc294e111731d9c07da2a131fc3f971532a978d0405356a384cbca89fbd353
+[muster  ] 
+[muster  ] scenario-3: task 4, coalition 4
+[muster  ]   post_task          86664574c0f59d0190f96e953805868010acf304b828975b857f82fd285750c3
+[muster  ]   close_bidding      3554ac30316b76739d3f439ab0b2549e5c28721e3878ca07e22b6495992a16ec
+[muster  ]   award              8f8f3bc311c954bc6fac046ef00aeefcbaafadc245f888363ef5ee33fad675d4
+[muster  ]   fund               02e4b266aa428f019e05a7866968e01459386c32db770026b545b0f95fdde9c0
+[muster  ]   fund_declined      b95b73eb5c6e3a1b9f32bbebe36f19ea76b796792819c41b9fe3055e87edebdf
+[muster  ]   fund_retry         5f4103dc58cf6c66835b6a91c5c65e13158ebc56b5ff0c3e836ded49b3b36013
+[muster  ]   confirm_0          1958c3c25b32405d01a3156c214beb9ee134e12fe3093a0576f007d8e841eb2e
+[muster  ]   confirm_1          a6970dc5dff8e4b210bb815d139aa9c0b3522de00bb1e09cce6a856a4b4a2a01
+[muster  ]   dispute_2          f4e9d38f6393df883c127ddf806eb4421f6b3e5696fe197377d56f8359074c85
+[muster  ]   dissolve           6466a3b792ec5b89349627b41a7bef1a856f10b85c3e35fa5945d9a2058fdfff
+[muster  ]   resolve_dispute    6913c23f8d98e011925c2679f23c3e310c840030952bdde3186ef477b4a59aab
+[muster  ] 
+[muster  ] multisig (2-of-3):
+[muster  ]   admin propose_param   5639def6aff7ab28ec9d995444c3bb71bfc4a0619a29eaff93412ca2a88847b6   (1 signature: propose_param failed: rejected by the network: txBadAuth)
+[muster  ]   admin apply_param     b7506a53083f97605f4fe5506ef9a88c83a0bdf674726a324e63dc4481ec6ea7
+[muster  ]   arbiter resolve       6913c23f8d98e011925c2679f23c3e310c840030952bdde3186ef477b4a59aab   (1 signature: resolve_dispute failed: rejected by the network: txBadAuth)
+[muster  ] 
+[muster  ] consent timeout: coalition 6
+[muster  ]   fund (forming)     fea0854b6c9f01dad6210e09078cba204dacf7a392044d5625fc5c13e6cf2b52
+[muster  ]   abort_unformed     5ed8e9175eaf7749f6d56dbdb4f9f26834f912a5d6e38e8665374daa2eb0aab4
+[muster  ] 
+[muster  ] fast path: coalition 5, 9 ledgers
+[muster  ]   fast_form          6d453103ccc994759d50114943232e98cb4a15ae6fa364c6b69c53a733513354
+[muster  ]   fast_settle        eeaf80f8707a848cad17183311a64b43bd7b8c78f0e87f7827bce3287202266a
+[muster  ] 
+[muster  ] balance changes (MUSDC):
+[muster  ]   requester      -1185.4
+[muster  ]   scraper-a      326.346
+[muster  ]   scraper-b         70.4
+[muster  ]   reasoner       629.346
+[muster  ]   formatter      160.308
+[muster  ]   ghost               -1
+[muster  ]   escrow               0
+[muster  ]   bid_registry         0
+[muster  ] 
+[muster  ] 124/124 checks passed. Report: .muster/e2e-report.json
+
+PASS  muster    30.3 min  (exit 0, .muster/e2e-all/muster.log)
+PASS  umbra     7.3 min  (exit 0, .muster/e2e-all/umbra.log)
+PASS  attested  11.1 min  (exit 0, .muster/e2e-all/attested.log)
+FAIL  whole run 30.3 min (limit 30)
+summary: .muster/e2e-all/summary.json

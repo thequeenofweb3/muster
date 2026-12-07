@@ -1,0 +1,1045 @@
+{
+  "format": "muster-run-export/v1",
+  "exported_at": "2026-12-07T17:40:34.985Z",
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "deployment": {
+    "network": "testnet",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "friendbotUrl": "https://friendbot.stellar.org",
+    "taskBoard": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+    "bidRegistry": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+    "coalitionEscrow": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+    "coalitionLifecycle": "CD5WUOY4WH4OZSIKO4IEKJY5A4ZXYUZPXPZXJAMWIPYHS5UJDUD2WI2W",
+    "reputationBridge": "CCPPDZLCVFDLKZJGZ47Q3A2UFBGD65PYDH4KO67XASTPY2XXZDNVT5WQ",
+    "asset": {
+      "contractId": "CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON",
+      "code": "MUSDC",
+      "issuer": "GAZWTRQVSKUSKJVSWKDTA4QG6S5YKUODKRF7BPT2IW2LQMMH3S7HQNK7",
+      "decimals": 7
+    },
+    "admin": "GCBBSXFEIT7UVFETHNAXCUPFPM7WHWUUOHZDFLI744POBDEPROSQVS5Z",
+    "pauser": "GAAF5JWM4PDMTFFWPCMNDKWMMPUBDPY2CMAZDVYDDQAACHIUJHOQMMBP",
+    "arbiter": "GCBAUT6AP6FJ3G7CVYBZXBNHRTNSW3SJ4PYFFQE2ZA6TBJRNMCFKMD4D",
+    "deployer": "GDAD6GKUYPAPG2G645G3YDLA6UZAZY5Y2JQBCADHUN5YMCHPBKQ7URJM",
+    "multisig": {
+      "admin": {
+        "threshold": 2,
+        "signers": [
+          "GBGCDKKFWED2BIYUFC43NDQL4WZ444OYH2G5IVRLJG4X3S7OYNBAHKCT",
+          "GBPZ6S7OA7UJ72TOAPNDCXLDQXF3FQ2LRO27VX2635ZCH6HTDENEVY6K",
+          "GDCIS5KYY4WBX3MWXZJW3DRDCTMZJVSDZTOL52WSXUH6KNWC54YH6YP3"
+        ]
+      },
+      "arbiter": {
+        "threshold": 2,
+        "signers": [
+          "GAV24EFW65HDCP7DCSWSJV2QEZWOV4XBTWXUFJSRXA6QSLFGRLYCGVKV",
+          "GAQ6TWK4U4FQ7BH42FHDBL2SS3NY26JLKXB2QRTX26BALJ4SW7WAUMBG",
+          "GA3P3NGDWAZPNEGX5QY5XNCOPUTUZ7FU6WL7ATNA267VYXMEPBIM3USI"
+        ]
+      },
+      "pauser": {
+        "threshold": 1,
+        "signers": [
+          "GDLIFYJFCFLDVTTMWYNUAGTZ4H6PUY4NWG6PYMLICIIA7637MXIJPO6B",
+          "GC2LAUUBHXQDIKJMGLJB5DJSDWCE6MQH3WSSGLL5CKRRERAYGIJNLL3I"
+        ]
+      }
+    },
+    "stellar8004": {
+      "identityRegistry": "CDE3K4COIAGWNNJQQLL26SYI3KBJF5FUDHXG5FA6GYDJCG7T5V7FIWZH",
+      "reputationRegistry": "CBZEAGIEI3HXMDRLF44KLQJQQOH6LCYWWSGJVSYQYQO2HQ6DDGZ7HT55",
+      "validationRegistry": "CC5USZRO26MOIAVNYTTJDS63C2OBBLREOAOET4CPF2EZWO3YFKLMO3SL"
+    },
+    "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+    "umbra": {
+      "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "timelockS": 60,
+      "demoTimelock": true,
+      "relay": "GCTDCM4CCTTZ76IM6SW7BEWK2ROGFZPHLYZGXZVE6Y4ANFRX5SVC2LNS",
+      "workloads": [
+        "reason"
+      ],
+      "simulatedEnclaves": true
+    },
+    "startLedger": 6128192,
+    "params": {
+      "timelock_delay_secs": 60,
+      "reveal_secs": 90,
+      "bid_bond": "10000000",
+      "min_bid_window_secs": 20,
+      "max_bids_per_task": 50,
+      "auto_release_secs": 30,
+      "dispute_expiry_secs": 600,
+      "dispute_bond_bps": 1000,
+      "delivery_grace_secs": 30,
+      "accept_secs": 180,
+      "fast_eta_secs": 120,
+      "fast_max_members": 8
+    },
+    "deployedAt": "2026-12-07T17:33:00.518Z",
+    "deployTxs": {
+      "multisig_admin": "49ad87e684d547427b3e251999b94f271627e01568a7b294d9b8e65f8c5f8116",
+      "multisig_arbiter": "f458b65e9e30da07b6faeda8e9ed035553a462f89ed4fb3bfa14e4fbffe21504",
+      "multisig_pauser": "d5bace6084bb99431f30079c9a3a19d32099669890d4f9cf7f60763bae7c0eee",
+      "asset_contract": "bf0e2ef468ae1f0ef77de1244000140290e449f66e465debc149c0c789d7b835",
+      "upload_task_board": "e35e2670b9a47759994b76f3e5210cbe06acda96e4c52d0ae83965d9bbdac4fe",
+      "create_task_board": "ead4d1738e85798fe0d9dabd5cabf81effb7b0777d2c7de9f4800bc8a5a3f185",
+      "upload_reputation_bridge": "50978253ec200d1ea453b01a57054b6b0138e147c14c36d24bc39538551539b2",
+      "create_reputation_bridge": "e432d94e83face10d6cf36b15617012bb9013bbb79a26146ba6b7beb46ea94e2",
+      "upload_bid_registry": "e4d4a7e3904457ee977b2022e5cf84a6e7e802dfe7eb37dbc059bb32d7736367",
+      "create_bid_registry": "7e91d5328cf71fa8ce88f266a1c6632f30149e7a94c361217ab4e58592f60658",
+      "upload_coalition_escrow": "390bfc735183ee25f4c1b7676fa83d69fffc80b670983374f5bbeb945a439801",
+      "create_coalition_escrow": "3c267cbd7338cb0d846e8477a6ef1d507612f0ce1e64f73fb00656942705e585",
+      "upload_coalition_lifecycle": "87051f701eb906bc859606c3b5ab468d723651735105e4a20f4fa9696d49448a",
+      "create_coalition_lifecycle": "5e69a9bf4108c28cd496048b70f1652e8b108f3ef481805c48500033ad50b630",
+      "wire_task_board": "07c6b543ffa6b9d067493cc4a6b0de85b815264ee044e4b47ebe33515d60d039",
+      "wire_reputation_bridge": "e19ed09be94407937170a09482da45dbdbc484b54c62d929a20d28c25cabbe13",
+      "upload_attestation_verifier": "8f06b77f4dd689f6aae336bd70b7e218f8a462829680d30d1421137b5723ad22",
+      "create_attestation_verifier": "19053e1382750f4cc0cdec5f66e6f171d2bc45e35d04f691a37b050d5f367126",
+      "register_workload_reason": "385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b",
+      "propose_verifier": "c8c485d93d57bff92df94b7859d5ef045352535bf06a08a888307d3b58accaa5",
+      "apply_verifier": "21dd902160c27bf4b981346b068460f159e1c777accb50728c946fd131c9d498"
+    }
+  },
+  "indexer": {
+    "last_ledger": 6128316
+  },
+  "simulated_enclaves": true,
+  "attestation_scope": "runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet",
+  "tasks": [
+    {
+      "indexed": true,
+      "id": "aa97dbfb-c8fb-4067-8dbc-524cef29e616",
+      "contract_task_id": "1",
+      "requester_account": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+      "spec_hash": "53230db10b1ce72f542123f14116584de1eda3d97dc35517a16b40251bc07fb0",
+      "spec_uri": "/v1/specs/53230db10b1ce72f542123f14116584de1eda3d97dc35517a16b40251bc07fb0",
+      "bounty_amount": "4000000000",
+      "bounty_asset": "CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON",
+      "bid_window_closes_at": "2026-12-07T17:37:19.000Z",
+      "reveal_window_closes_at": "2026-12-07T17:38:49.000Z",
+      "bid_bond": "10000000",
+      "min_reputation_score": null,
+      "status": "complete",
+      "awarded_amount": "3000000000",
+      "fast_path": false,
+      "selection": {
+        "rule": "price_only",
+        "weight_hundredths": null,
+        "verified_on_chain": true
+      },
+      "required_attestation": {
+        "workload_tag": "reason",
+        "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+        "simulated": true,
+        "scope": "runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet"
+      },
+      "created_at": "2026-12-07T17:35:49.000Z",
+      "updated_at": "2026-12-07T17:40:19.000Z",
+      "subtasks": [
+        {
+          "id": "4dacc551-73bd-454d-9cb0-d5b86c32ac7e",
+          "subtask_id": 0,
+          "label": "reason",
+          "spec_hash": "c6fb5a634dcd77a5a58ed99c266a53ad9411f7c48cf3952daec351e35a705273",
+          "weight_bps": 5000
+        },
+        {
+          "id": "25cfe493-152b-4c8d-9b28-d7cd8dd5973c",
+          "subtask_id": 1,
+          "label": "reason-followup",
+          "spec_hash": "5f20eee6eedfd82f9f9b9577705bf4e478b8be9d6b4a83ff9cb468e12f8e11f5",
+          "weight_bps": 5000
+        }
+      ],
+      "bids": [
+        {
+          "id": "1d6cdf9d-6d37-46a9-93f0-c48db1ecd299",
+          "contract_bid_id": "1045632715202407165",
+          "subtask_id": 0,
+          "bidder_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+          "commitment_hash": "ff668e376b70da1e087643b9e97a39db54b3ffffeefc44ce029cf9f3635d4a63",
+          "revealed_price": "1500000000",
+          "revealed_eta_s": 30,
+          "reputation_score_at_bid": 0,
+          "attested": true,
+          "status": "selected",
+          "created_at": "2026-12-07T17:35:59.000Z"
+        },
+        {
+          "id": "07d7b112-e3b8-407c-922b-45dad89eca05",
+          "contract_bid_id": "9406808264952295894",
+          "subtask_id": 1,
+          "bidder_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+          "commitment_hash": "109924abba699154ada27cdd2d798d698ba31629af478f55da4236bd8e022b73",
+          "revealed_price": "1500000000",
+          "revealed_eta_s": 30,
+          "reputation_score_at_bid": 0,
+          "attested": true,
+          "status": "selected",
+          "created_at": "2026-12-07T17:36:04.000Z"
+        }
+      ],
+      "award": {
+        "awarded": true,
+        "awarded_amount": "3000000000",
+        "winning_bid_ids": [
+          "1045632715202407165",
+          "9406808264952295894"
+        ]
+      },
+      "coalition": {
+        "id": "9c5c9d37-cc3e-405f-a130-aac18e3c2bd7",
+        "contract_escrow_id": "1",
+        "status": "dissolved"
+      }
+    }
+  ],
+  "coalitions": [
+    {
+      "indexed": true,
+      "id": "9c5c9d37-cc3e-405f-a130-aac18e3c2bd7",
+      "contract_escrow_id": "1",
+      "task_id": "aa97dbfb-c8fb-4067-8dbc-524cef29e616",
+      "contract_task_id": "1",
+      "requester_account": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+      "bounty_asset": "CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON",
+      "task_spec_hash": "53230db10b1ce72f542123f14116584de1eda3d97dc35517a16b40251bc07fb0",
+      "split_method": "proportional_to_bid",
+      "split_commitment": null,
+      "funded_amount": "3000000000",
+      "funded_at": "2026-12-07T17:39:04.000Z",
+      "funded_tx_hash": "d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+      "arbiter_account": "GCBAUT6AP6FJ3G7CVYBZXBNHRTNSW3SJ4PYFFQE2ZA6TBJRNMCFKMD4D",
+      "auto_release_secs": 30,
+      "dispute_expiry_secs": 600,
+      "fast_path": false,
+      "status": "dissolved",
+      "accept_deadline": null,
+      "formed_at": "2026-12-07T17:39:04.000Z",
+      "required_attestation": {
+        "workload_tag": "reason",
+        "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+        "simulated": true,
+        "scope": "runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet"
+      },
+      "members": [
+        {
+          "agent_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+          "subtask_id": 0,
+          "label": "reason",
+          "committed_share_bps": 5000,
+          "committed_amount": "1500000000",
+          "bid_price": "1500000000",
+          "accepted": true,
+          "paid_amount": "1500000000",
+          "milestone_status": "paid",
+          "evidence_hash": "0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac",
+          "attested": true,
+          "auto_release_at": "2026-12-07T17:39:59.000Z",
+          "paid_tx_hash": "5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704"
+        },
+        {
+          "agent_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+          "subtask_id": 1,
+          "label": "reason-followup",
+          "committed_share_bps": 5000,
+          "committed_amount": "1500000000",
+          "bid_price": "1500000000",
+          "accepted": true,
+          "paid_amount": "0",
+          "milestone_status": "refunded",
+          "evidence_hash": null,
+          "attested": false,
+          "auto_release_at": null,
+          "paid_tx_hash": null
+        }
+      ],
+      "disputes": [
+        {
+          "id": "29d9802b-b490-4cf7-af01-7d5cd1f95a23",
+          "contract_dispute_id": "1",
+          "subtask_id": 1,
+          "member_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+          "raised_by": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+          "reason": null,
+          "bond_amount": "150000000",
+          "status": "resolved_for_requester",
+          "expires_at": "2026-12-07T17:50:14.000Z",
+          "opened_at": "2026-12-07T17:40:14.000Z",
+          "resolved_at": "2026-12-07T17:40:19.000Z"
+        }
+      ]
+    }
+  ],
+  "disputes": [
+    {
+      "id": "29d9802b-b490-4cf7-af01-7d5cd1f95a23",
+      "contract_dispute_id": "1",
+      "contract_escrow_id": "1",
+      "contract_task_id": "1",
+      "subtask_id": 1,
+      "requester_account": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+      "member_account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+      "raised_by": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+      "raised_by_requester": true,
+      "reason": null,
+      "bond_amount": "150000000",
+      "status": "resolved_for_requester",
+      "expires_at": "2026-12-07T17:50:14.000Z",
+      "opened_at": "2026-12-07T17:40:14.000Z",
+      "resolved_at": "2026-12-07T17:40:19.000Z"
+    }
+  ],
+  "agents": [
+    {
+      "account": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+      "score": 0,
+      "bids_committed": 2,
+      "attested_bids": 2,
+      "bids_won": 2,
+      "coalitions_joined": 2,
+      "paid_total": "1500000000",
+      "outcomes": {
+        "delivered": 1,
+        "disputed": 0,
+        "failed": 1,
+        "verified_delivered": 1
+      },
+      "stellar_8004_agent_id": null
+    }
+  ],
+  "verifier": {
+    "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+    "governance": {
+      "admin": "GCBBSXFEIT7UVFETHNAXCUPFPM7WHWUUOHZDFLI744POBDEPROSQVS5Z",
+      "pauser": "GAAF5JWM4PDMTFFWPCMNDKWMMPUBDPY2CMAZDVYDDQAACHIUJHOQMMBP",
+      "multisig": {
+        "admin": {
+          "threshold": 2,
+          "signers": [
+            "GBGCDKKFWED2BIYUFC43NDQL4WZ444OYH2G5IVRLJG4X3S7OYNBAHKCT",
+            "GBPZ6S7OA7UJ72TOAPNDCXLDQXF3FQ2LRO27VX2635ZCH6HTDENEVY6K",
+            "GDCIS5KYY4WBX3MWXZJW3DRDCTMZJVSDZTOL52WSXUH6KNWC54YH6YP3"
+          ]
+        },
+        "arbiter": {
+          "threshold": 2,
+          "signers": [
+            "GAV24EFW65HDCP7DCSWSJV2QEZWOV4XBTWXUFJSRXA6QSLFGRLYCGVKV",
+            "GAQ6TWK4U4FQ7BH42FHDBL2SS3NY26JLKXB2QRTX26BALJ4SW7WAUMBG",
+            "GA3P3NGDWAZPNEGX5QY5XNCOPUTUZ7FU6WL7ATNA267VYXMEPBIM3USI"
+          ]
+        },
+        "pauser": {
+          "threshold": 1,
+          "signers": [
+            "GDLIFYJFCFLDVTTMWYNUAGTZ4H6PUY4NWG6PYMLICIIA7637MXIJPO6B",
+            "GC2LAUUBHXQDIKJMGLJB5DJSDWCE6MQH3WSSGLL5CKRRERAYGIJNLL3I"
+          ]
+        }
+      }
+    },
+    "registration_timelock_s": 60,
+    "simulated": true,
+    "scope": "runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet",
+    "as_of": "2026-12-07T17:40:35.056Z",
+    "workloads": [
+      {
+        "workload_tag": "reason",
+        "freshness_window_s": 600,
+        "output_disclosure": "disclosed",
+        "registered_at": "2026-12-07T17:31:44.000Z",
+        "tx_hash": "385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b",
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b"
+      }
+    ],
+    "measurements": [
+      {
+        "workload_tag": "reason",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "issuer_key": "bdebaae60f73ff5935687d74c80fa1a10ac00a027577c5957fd56e7baec979b8",
+        "registered_at": "2026-12-07T17:34:19.000Z",
+        "trusted_from": "2026-12-07T17:35:19.000Z",
+        "tx_hash": "fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4",
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4",
+        "revoked": {
+          "reason": "e2e_drill",
+          "revoked_at": "2026-12-07T17:39:39.000Z",
+          "tx_hash": "9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13",
+          "explorer_url": "https://stellar.expert/explorer/testnet/tx/9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13"
+        },
+        "status": "revoked",
+        "issuer_revoked": false
+      }
+    ],
+    "attestations": [
+      {
+        "workload_tag": "reason",
+        "subject": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "output_commitment": "403ed04d8c9e9dbbdfce1b243837ab5f507c023b2ad3e0ed9a49b8060884378a",
+        "expires_at": "2026-12-07T17:49:19.000Z",
+        "verified_at": "2026-12-07T17:39:24.000Z",
+        "tx_hash": "884e572d62d09772f6caa16ded961ee3849667d0ac1ec757a16fa98fe53e4150",
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/884e572d62d09772f6caa16ded961ee3849667d0ac1ec757a16fa98fe53e4150"
+      },
+      {
+        "workload_tag": "reason",
+        "subject": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "output_commitment": "f510b2ae21bb2d1caa50de51e818f1eff5e11ca7462201b36194c82a1b3c2a07",
+        "expires_at": "2026-12-07T17:45:51.000Z",
+        "verified_at": "2026-12-07T17:35:54.000Z",
+        "tx_hash": "cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba",
+        "explorer_url": "https://stellar.expert/explorer/testnet/tx/cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "0026320465828061184-0000000000",
+      "ledger": 6128211,
+      "closed_at": "2026-12-07T17:31:44.000Z",
+      "tx_hash": "385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/385a17f7111af3c36165f9e05b2b2814eb984e2d7c6d31d5f9124a2ce873147b",
+      "contract": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "contract_role": "attestation_verifier",
+      "event": "workload_registered",
+      "phase": "registry",
+      "keys": [
+        "reason"
+      ],
+      "data": {
+        "disclosure": 0,
+        "freshness_window_s": "600"
+      }
+    },
+    {
+      "id": "0026320598972047360-0000000000",
+      "ledger": 6128242,
+      "closed_at": "2026-12-07T17:34:19.000Z",
+      "tx_hash": "fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4",
+      "contract": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "contract_role": "attestation_verifier",
+      "event": "measurement_registered",
+      "phase": "registry",
+      "keys": [
+        "reason"
+      ],
+      "data": {
+        "issuer_key": "bdebaae60f73ff5935687d74c80fa1a10ac00a027577c5957fd56e7baec979b8",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "trusted_from": "1796664919"
+      }
+    },
+    {
+      "id": "0026320676281454592-0000000000",
+      "ledger": 6128260,
+      "closed_at": "2026-12-07T17:35:49.000Z",
+      "tx_hash": "3f84d7578b15e975e0057b5f18e001f320afe02edbb2b3756405fbbb6ada9d2a",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/3f84d7578b15e975e0057b5f18e001f320afe02edbb2b3756405fbbb6ada9d2a",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "task_posted",
+      "phase": "post",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "bounty": "4000000000",
+        "bid_bond": "10000000",
+        "subtasks": [
+          {
+            "label": "reason",
+            "spec_hash": "c6fb5a634dcd77a5a58ed99c266a53ad9411f7c48cf3952daec351e35a705273",
+            "weight_bps": 5000
+          },
+          {
+            "label": "reason-followup",
+            "spec_hash": "5f20eee6eedfd82f9f9b9577705bf4e478b8be9d6b4a83ff9cb468e12f8e11f5",
+            "weight_bps": 5000
+          }
+        ],
+        "fast_path": false,
+        "requester": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+        "selection": [
+          "PriceOnly"
+        ],
+        "spec_hash": "53230db10b1ce72f542123f14116584de1eda3d97dc35517a16b40251bc07fb0",
+        "attestation": [
+          "Required",
+          {
+            "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+            "workload_tag": "reason"
+          }
+        ],
+        "bounty_asset": "CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON",
+        "bid_closes_at": "1796665039",
+        "reveal_closes_at": "1796665129"
+      }
+    },
+    {
+      "id": "0026320680576430080-0000000000",
+      "ledger": 6128261,
+      "closed_at": "2026-12-07T17:35:54.000Z",
+      "tx_hash": "cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba",
+      "contract": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "contract_role": "attestation_verifier",
+      "event": "attestation_verified",
+      "phase": "attestation",
+      "keys": [
+        "reason",
+        "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q"
+      ],
+      "data": {
+        "nonce": "cbee553b2f3cc7c26a4da33d403dc2bfa04dbfea94065d29f009e0a778ae23de",
+        "expires_at": "1796665551",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "output_commitment": "f510b2ae21bb2d1caa50de51e818f1eff5e11ca7462201b36194c82a1b3c2a07"
+      }
+    },
+    {
+      "id": "0026320684871356416-0000000001",
+      "ledger": 6128262,
+      "closed_at": "2026-12-07T17:35:59.000Z",
+      "tx_hash": "7ef1cd1f6dad98ccd0b211d9e4967c90088a108f2e8b26c8e6258a0af1bf0556",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/7ef1cd1f6dad98ccd0b211d9e4967c90088a108f2e8b26c8e6258a0af1bf0556",
+      "contract": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+      "contract_role": "bid_registry",
+      "event": "bid_committed",
+      "phase": "bidding",
+      "keys": [
+        "1",
+        "1045632715202407165"
+      ],
+      "data": {
+        "bond": "10000000",
+        "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "attested": true,
+        "commitment": "ff668e376b70da1e087643b9e97a39db54b3ffffeefc44ce029cf9f3635d4a63",
+        "subtask_id": "0",
+        "reputation_at_bid": 0
+      }
+    },
+    {
+      "id": "0026320689166323712-0000000001",
+      "ledger": 6128263,
+      "closed_at": "2026-12-07T17:36:04.000Z",
+      "tx_hash": "31c0bb94972c69176911fc5c80383f40ac52be48b5dd11b42fdc4227303229ba",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/31c0bb94972c69176911fc5c80383f40ac52be48b5dd11b42fdc4227303229ba",
+      "contract": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+      "contract_role": "bid_registry",
+      "event": "bid_committed",
+      "phase": "bidding",
+      "keys": [
+        "1",
+        "9406808264952295894"
+      ],
+      "data": {
+        "bond": "10000000",
+        "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "attested": true,
+        "commitment": "109924abba699154ada27cdd2d798d698ba31629af478f55da4236bd8e022b73",
+        "subtask_id": "1",
+        "reputation_at_bid": 0
+      }
+    },
+    {
+      "id": "0026320762180784128-0000000000",
+      "ledger": 6128280,
+      "closed_at": "2026-12-07T17:37:29.000Z",
+      "tx_hash": "454f129944afba94e2217c06b9b7e6e8c5748902d9e02050d83216d85f3e4e5e",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/454f129944afba94e2217c06b9b7e6e8c5748902d9e02050d83216d85f3e4e5e",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "bid_window_closed",
+      "phase": "bidding",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "reveal_closes_at": "1796665129"
+      }
+    },
+    {
+      "id": "0026320766475735040-0000000001",
+      "ledger": 6128281,
+      "closed_at": "2026-12-07T17:37:34.000Z",
+      "tx_hash": "0c11eb88cfde11105853a45e1c086e19039cf85aecd80bc5340496ee17c9fa47",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/0c11eb88cfde11105853a45e1c086e19039cf85aecd80bc5340496ee17c9fa47",
+      "contract": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+      "contract_role": "bid_registry",
+      "event": "bid_revealed",
+      "phase": "reveal",
+      "keys": [
+        "1",
+        "1045632715202407165"
+      ],
+      "data": {
+        "price": "1500000000",
+        "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "eta_secs": "30"
+      }
+    },
+    {
+      "id": "0026320770770714624-0000000001",
+      "ledger": 6128282,
+      "closed_at": "2026-12-07T17:37:39.000Z",
+      "tx_hash": "a1e618df559e474ad1a9723bbb4eeaff81cc2fb3f38a768c946c89dfc4add72b",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a1e618df559e474ad1a9723bbb4eeaff81cc2fb3f38a768c946c89dfc4add72b",
+      "contract": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+      "contract_role": "bid_registry",
+      "event": "bid_revealed",
+      "phase": "reveal",
+      "keys": [
+        "1",
+        "9406808264952295894"
+      ],
+      "data": {
+        "price": "1500000000",
+        "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "eta_secs": "30"
+      }
+    },
+    {
+      "id": "0026320839490162688-0000000000",
+      "ledger": 6128298,
+      "closed_at": "2026-12-07T17:38:59.000Z",
+      "tx_hash": "4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16",
+      "contract": "CC24IHGMZELR55WEEEUJKY6SUYOIYMX4GPYBDAZPKRQSPPAJEHYOYFYA",
+      "contract_role": "bid_registry",
+      "event": "bids_settled",
+      "phase": "award",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "rejected": [],
+        "selected": [
+          "1045632715202407165",
+          "9406808264952295894"
+        ]
+      }
+    },
+    {
+      "id": "0026320839490162688-0000000001",
+      "ledger": 6128298,
+      "closed_at": "2026-12-07T17:38:59.000Z",
+      "tx_hash": "4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "task_awarded",
+      "phase": "award",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "awards": [
+          {
+            "price": "1500000000",
+            "bid_id": "1045632715202407165",
+            "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+            "eta_secs": "30",
+            "subtask_id": "0"
+          },
+          {
+            "price": "1500000000",
+            "bid_id": "9406808264952295894",
+            "bidder": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+            "eta_secs": "30",
+            "subtask_id": "1"
+          }
+        ],
+        "awarded_amount": "3000000000"
+      }
+    },
+    {
+      "id": "0026320843785150464-0000000001",
+      "ledger": 6128299,
+      "closed_at": "2026-12-07T17:39:04.000Z",
+      "tx_hash": "d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "task_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Executing"
+        ],
+        "coalition_id": "1"
+      }
+    },
+    {
+      "id": "0026320843785150464-0000000002",
+      "ledger": 6128299,
+      "closed_at": "2026-12-07T17:39:04.000Z",
+      "tx_hash": "d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "coalition_funded",
+      "phase": "formation",
+      "keys": [
+        "1",
+        "1"
+      ],
+      "data": {
+        "asset": "CC3APAL3CYVVWMD5EOFTAPRDEAXHTIUU6VRMFAZH2N3QZ2ST2KPA6UON",
+        "status": [
+          "Funded"
+        ],
+        "arbiter": "GCBAUT6AP6FJ3G7CVYBZXBNHRTNSW3SJ4PYFFQE2ZA6TBJRNMCFKMD4D",
+        "members": [
+          {
+            "agent": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+            "amount": "1500000000",
+            "status": [
+              "Pending"
+            ],
+            "accepted": true,
+            "deadline": "1796665204",
+            "evidence": null,
+            "bid_price": "1500000000",
+            "share_bps": 5000,
+            "dispute_id": null,
+            "subtask_id": "0",
+            "paid_amount": "0",
+            "submitted_at": "0"
+          },
+          {
+            "agent": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+            "amount": "1500000000",
+            "status": [
+              "Pending"
+            ],
+            "accepted": true,
+            "deadline": "1796665204",
+            "evidence": null,
+            "bid_price": "1500000000",
+            "share_bps": 5000,
+            "dispute_id": null,
+            "subtask_id": "1",
+            "paid_amount": "0",
+            "submitted_at": "0"
+          }
+        ],
+        "requester": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+        "split_method": [
+          "ProportionalToBid"
+        ],
+        "funded_amount": "3000000000",
+        "accept_deadline": "0",
+        "auto_release_secs": "30",
+        "dispute_expiry_secs": "600"
+      }
+    },
+    {
+      "id": "0026320860965064704-0000000000",
+      "ledger": 6128303,
+      "closed_at": "2026-12-07T17:39:24.000Z",
+      "tx_hash": "884e572d62d09772f6caa16ded961ee3849667d0ac1ec757a16fa98fe53e4150",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/884e572d62d09772f6caa16ded961ee3849667d0ac1ec757a16fa98fe53e4150",
+      "contract": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "contract_role": "attestation_verifier",
+      "event": "attestation_verified",
+      "phase": "attestation",
+      "keys": [
+        "reason",
+        "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q"
+      ],
+      "data": {
+        "nonce": "0b429a63e534fcb4a9eee0f1bdd3c23471221a231d079b859ff73434dd40312f",
+        "expires_at": "1796665759",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54",
+        "output_commitment": "403ed04d8c9e9dbbdfce1b243837ab5f507c023b2ad3e0ed9a49b8060884378a"
+      }
+    },
+    {
+      "id": "0026320865260044288-0000000000",
+      "ledger": 6128304,
+      "closed_at": "2026-12-07T17:39:29.000Z",
+      "tx_hash": "22c6a3cbf3b48a9c11a015bb713603a74e590fc643812e9f4b14fca1b46f1095",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/22c6a3cbf3b48a9c11a015bb713603a74e590fc643812e9f4b14fca1b46f1095",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "milestone_submitted",
+      "phase": "delivery",
+      "keys": [
+        "1",
+        "0"
+      ],
+      "data": {
+        "agent": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "attested": true,
+        "evidence": "0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac",
+        "auto_release_at": "1796665199"
+      }
+    },
+    {
+      "id": "0026320865260044288-0000000001",
+      "ledger": 6128304,
+      "closed_at": "2026-12-07T17:39:29.000Z",
+      "tx_hash": "22c6a3cbf3b48a9c11a015bb713603a74e590fc643812e9f4b14fca1b46f1095",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/22c6a3cbf3b48a9c11a015bb713603a74e590fc643812e9f4b14fca1b46f1095",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "coalition_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Executing"
+        ]
+      }
+    },
+    {
+      "id": "0026320869555019776-0000000001",
+      "ledger": 6128305,
+      "closed_at": "2026-12-07T17:39:34.000Z",
+      "tx_hash": "5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "milestone_confirmed",
+      "phase": "payment",
+      "keys": [
+        "1",
+        "0"
+      ],
+      "data": {
+        "agent": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "amount": "1500000000",
+        "auto_released": false
+      }
+    },
+    {
+      "id": "0026320869555019776-0000000002",
+      "ledger": 6128305,
+      "closed_at": "2026-12-07T17:39:34.000Z",
+      "tx_hash": "5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704",
+      "contract": "CCPPDZLCVFDLKZJGZ47Q3A2UFBGD65PYDH4KO67XASTPY2XXZDNVT5WQ",
+      "contract_role": "reputation_bridge",
+      "event": "attested",
+      "phase": "reputation",
+      "keys": [
+        "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "1"
+      ],
+      "data": {
+        "score": 20,
+        "outcome": [
+          "Delivered"
+        ],
+        "attestor": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+        "external": false,
+        "verified": true,
+        "attestation_id": "1"
+      }
+    },
+    {
+      "id": "0026320873849991168-0000000000",
+      "ledger": 6128306,
+      "closed_at": "2026-12-07T17:39:39.000Z",
+      "tx_hash": "9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13",
+      "contract": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG",
+      "contract_role": "attestation_verifier",
+      "event": "measurement_revoked",
+      "phase": "registry",
+      "keys": [
+        "reason"
+      ],
+      "data": {
+        "reason": "e2e_drill",
+        "revoked_at": "1796665179",
+        "measurement": "f074f90e0657e5edf0b2d95b428bee9c95cf5f50519cbc92dea4e34b3bd40f54"
+      }
+    },
+    {
+      "id": "0026320903914721280-0000000001",
+      "ledger": 6128313,
+      "closed_at": "2026-12-07T17:40:14.000Z",
+      "tx_hash": "4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "milestone_disputed",
+      "phase": "dispute",
+      "keys": [
+        "1",
+        "1"
+      ],
+      "data": {
+        "bond": "150000000",
+        "member": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "raised_by": "GD3QUBSOVU44X7OYDMRGYZUUMJF4IY6L6FLE3AHF643PFCK2PUFD2LI7",
+        "dispute_id": "1",
+        "expires_at": "1796665814"
+      }
+    },
+    {
+      "id": "0026320903914721280-0000000002",
+      "ledger": 6128313,
+      "closed_at": "2026-12-07T17:40:14.000Z",
+      "tx_hash": "4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "task_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Disputed"
+        ],
+        "coalition_id": "1"
+      }
+    },
+    {
+      "id": "0026320903914721280-0000000003",
+      "ledger": 6128313,
+      "closed_at": "2026-12-07T17:40:14.000Z",
+      "tx_hash": "4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "coalition_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Disputed"
+        ]
+      }
+    },
+    {
+      "id": "0026320908209717248-0000000002",
+      "ledger": 6128314,
+      "closed_at": "2026-12-07T17:40:19.000Z",
+      "tx_hash": "ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "dispute_closed",
+      "phase": "dispute",
+      "keys": [
+        "1",
+        "1"
+      ],
+      "data": {
+        "member": "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "status": [
+          "ResolvedForRequester"
+        ],
+        "to_member": "0",
+        "dispute_id": "1",
+        "to_requester": "1500000000",
+        "milestone_status": [
+          "Refunded"
+        ]
+      }
+    },
+    {
+      "id": "0026320908209717248-0000000003",
+      "ledger": 6128314,
+      "closed_at": "2026-12-07T17:40:19.000Z",
+      "tx_hash": "ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "contract": "CCPPDZLCVFDLKZJGZ47Q3A2UFBGD65PYDH4KO67XASTPY2XXZDNVT5WQ",
+      "contract_role": "reputation_bridge",
+      "event": "attested",
+      "phase": "reputation",
+      "keys": [
+        "GCEMDSNBEQ5WWJSL4JFCYU3ZGVX4NSOSF2ZLXGC3NTYPQSSOYCASIB6Q",
+        "1"
+      ],
+      "data": {
+        "score": 0,
+        "outcome": [
+          "Failed"
+        ],
+        "attestor": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+        "external": false,
+        "verified": false,
+        "attestation_id": "2"
+      }
+    },
+    {
+      "id": "0026320908209717248-0000000004",
+      "ledger": 6128314,
+      "closed_at": "2026-12-07T17:40:19.000Z",
+      "tx_hash": "ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "contract": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+      "contract_role": "task_board",
+      "event": "task_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Complete"
+        ],
+        "coalition_id": "1"
+      }
+    },
+    {
+      "id": "0026320908209717248-0000000005",
+      "ledger": 6128314,
+      "closed_at": "2026-12-07T17:40:19.000Z",
+      "tx_hash": "ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "coalition_status_changed",
+      "phase": "admin",
+      "keys": [
+        "1"
+      ],
+      "data": {
+        "status": [
+          "Complete"
+        ]
+      }
+    },
+    {
+      "id": "0026320912504639488-0000000000",
+      "ledger": 6128315,
+      "closed_at": "2026-12-07T17:40:24.000Z",
+      "tx_hash": "c458ba76134a4276e09e53597b87c38929ab73a01ff911c8ec19d5a89195ee25",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/c458ba76134a4276e09e53597b87c38929ab73a01ff911c8ec19d5a89195ee25",
+      "contract": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+      "contract_role": "coalition_escrow",
+      "event": "coalition_dissolved",
+      "phase": "settlement",
+      "keys": [
+        "1",
+        "1"
+      ],
+      "data": {
+        "refunded": "1500000000",
+        "released": "1500000000"
+      }
+    }
+  ]
+}

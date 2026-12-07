@@ -1,0 +1,176 @@
+{
+  "ranAt": "2026-12-07T17:29:37.028Z",
+  "minutes": "11.0",
+  "deployment": {
+    "taskBoard": "CAVYEUW4HILONFQEIIMWELXQRG3IQM7K3TGW6BFTRKJOU2IBMG7JYLUO",
+    "coalitionEscrow": "CBUNIKPR7VZSXRXE6SMVQ4O3KVZ5276WMZZHXJPH7FGCZHIKMUJBDLWO",
+    "verifier": "CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG"
+  },
+  "taskId": "1",
+  "coalitionId": "1",
+  "txs": {
+    "register_measurement reason@sim-alpha (2 of 3 admin signers)": "fe89728b3c570ce70992573e3cc10d7f4301f8ffc1fd69b6f94cdc11a3bd38f4",
+    "post_task_attested": "3f84d7578b15e975e0057b5f18e001f320afe02edbb2b3756405fbbb6ada9d2a",
+    "verify readiness attestation (relay)": "cd5346b984edf5ff94f4129278358a90087706e8f3a510b195f7d399e849f8ba",
+    "commit_bid subtask 0 (attested)": "7ef1cd1f6dad98ccd0b211d9e4967c90088a108f2e8b26c8e6258a0af1bf0556",
+    "commit_bid subtask 1 (attested)": "31c0bb94972c69176911fc5c80383f40ac52be48b5dd11b42fdc4227303229ba",
+    "close_bidding": "454f129944afba94e2217c06b9b7e6e8c5748902d9e02050d83216d85f3e4e5e",
+    "reveal_bid 1045632715202407165": "0c11eb88cfde11105853a45e1c086e19039cf85aecd80bc5340496ee17c9fa47",
+    "reveal_bid 9406808264952295894": "a1e618df559e474ad1a9723bbb4eeaff81cc2fb3f38a768c946c89dfc4add72b",
+    "award (price_only, checked on-chain)": "4494e06c0c7fff6e878ebfda80bd8f53648e16aeb485f5a4e6f4d47140e22c16",
+    "fund (coalition snapshots the requirement)": "d1cb29350caadf1647979e19319d6039e708ba3533faffe5d422ce445ee3bc57",
+    "confirm_milestone 0": "5f8e9a2ad2458498fca0addac3fc54ed3a9dbd32f775e10b75742870c250c704",
+    "revoke_measurement (one of two pauser signers, via the relay)": "9e2f31c94bbc823e883e288a15a8705d2a75ecc8a85bfc73bb18fdd785380d13",
+    "dispute (non-delivery)": "4fde2287530a732953fdc3e050a54e05335ae252dddc9aa91b9bfc7c4e638bb3",
+    "resolve_dispute for_requester (2 of 3 arbiter signers)": "ef7298c587ae31ec49bbdf960315a5c84f706f11bb50b369e98425a7c13eff6e",
+    "dissolve": "c458ba76134a4276e09e53597b87c38929ab73a01ff911c8ec19d5a89195ee25"
+  },
+  "checks": [
+    {
+      "name": "register_measurement with one of three admin signatures is refused",
+      "ok": true,
+      "detail": "relay POST /v1/admin/proposals/d02c2382-4b6c-4b58-ba44-c4d632dbc80c/submit: 409 insufficient_signatures: signatures carr"
+    },
+    {
+      "name": "the API reports the task requires the reason workload on the deployment verifier",
+      "ok": true,
+      "detail": "expected CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG, got CD2RAYHPNXIYCYYM5PKPI53C4R42MONCW2W3JPUNTMQEV6PKBJWVCEWG"
+    },
+    {
+      "name": "the task on-chain snapshots the requirement",
+      "ok": true,
+      "detail": "expected reason, got reason"
+    },
+    {
+      "name": "an unattested bidder is refused by the contract",
+      "ok": true,
+      "detail": "expected AttestationRequired, got AttestationRequired"
+    },
+    {
+      "name": "the refused bidder keeps its bond",
+      "ok": true,
+      "detail": "expected 200000000, got 200000000"
+    },
+    {
+      "name": "the readiness attestation comes from the simulated enclave and says so",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the attested agent is valid on the verifier",
+      "ok": true,
+      "detail": "expected valid, got valid"
+    },
+    {
+      "name": "the coalition on-chain requires the reason workload",
+      "ok": true,
+      "detail": "expected reason, got reason"
+    },
+    {
+      "name": "the API shows the coalition requires an attestation, simulated",
+      "ok": true,
+      "detail": "expected reason/true, got reason/true"
+    },
+    {
+      "name": "milestone 0 is submitted through submit_attested",
+      "ok": true,
+      "detail": "expected submitted, got submitted"
+    },
+    {
+      "name": "the evidence is the digest the verifier accepted",
+      "ok": true,
+      "detail": "expected 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac, got 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac"
+    },
+    {
+      "name": "the published artifact hashes to the evidence",
+      "ok": true,
+      "detail": "expected 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac, got 0e6911a345f2ce26d0705e1f0241eaaa5627a5c2c4fbcdcdc24dfd732afd29ac"
+    },
+    {
+      "name": "the artifact says it came from the attested workload in a simulated enclave",
+      "ok": true,
+      "detail": "expected {\"engine\":\"deterministic\",\"attested_workload\":\"reason\",\"simulated_enclave\":true}, got {\"engine\":\"deterministic\",\"attested_workload\":\"reason\",\"simulated_enclave\":true}"
+    },
+    {
+      "name": "reputation counts one verified delivery",
+      "ok": true,
+      "detail": "expected 1, got 1"
+    },
+    {
+      "name": "reputation delivered count",
+      "ok": true,
+      "detail": "expected 1, got 1"
+    },
+    {
+      "name": "the agent attestation is now revoked on the verifier",
+      "ok": true,
+      "detail": "expected revoked, got revoked"
+    },
+    {
+      "name": "the next delivery is refused before anything is sealed: no trusted enclave is left for the workload",
+      "ok": true,
+      "detail": "the relay lists no live sim-alpha enclave for reason"
+    },
+    {
+      "name": "re-submitting with the revoked attestation is refused by the escrow",
+      "ok": true,
+      "detail": "expected AttestationRequired, got AttestationRequired"
+    },
+    {
+      "name": "milestone 1 stays pending",
+      "ok": true,
+      "detail": "expected pending, got pending"
+    },
+    {
+      "name": "requester paid exactly the delivered milestone",
+      "ok": true,
+      "detail": "expected 1500000000, got 1500000000"
+    },
+    {
+      "name": "the attested agent received exactly that milestone",
+      "ok": true,
+      "detail": "expected 1500000000, got 1500000000"
+    },
+    {
+      "name": "the refused bidder lost nothing",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "nothing is left in the escrow",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "nothing is left in the bid registry",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "balances net to zero",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "the run export carries the verifier's events next to Muster's",
+      "ok": true,
+      "detail": "27 events"
+    },
+    {
+      "name": "the coalition timeline runs from the task to dissolution and shows the attestation the delivery relied on",
+      "ok": true,
+      "detail": "task_posted > attestation_verified > bid_committed > bid_committed > bid_window_closed > bid_revealed > bid_revealed > bids_settled > task_awarded > task_status_changed > coalition_funded > attestation_verified > milestone_submitted > coalition_status_changed > milestone_confirmed > attested > milestone_disputed > task_status_changed > coalition_status_changed > dispute_closed > attested > task_status_changed > coalition_status_changed > coalition_dissolved"
+    },
+    {
+      "name": "the verifier registry shows the measurement as revoked",
+      "ok": true,
+      "detail": "expected revoked, got revoked"
+    },
+    {
+      "name": "the agent profile counts one verified delivery and reads its attestation as revoked",
+      "ok": true,
+      "detail": "expected 1/revoked, got 1/revoked"
+    }
+  ],
+  "simulatedEnclave": true
+}

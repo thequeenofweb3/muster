@@ -41,6 +41,17 @@ import type { Db, Row } from './db.ts';
 import { HttpError, optHash, RawResponse, reqAmount, reqInt, reqString, Router, type Ctx } from './http.ts';
 import type { Indexer } from './indexer.ts';
 import { WEBHOOK_EVENT_TYPES } from './projections.ts';
+import {
+  agentProfile,
+  allEvents,
+  ATTESTATION_SCOPE,
+  coalitionTimeline,
+  getDispute,
+  listAgents,
+  listDisputes,
+  taskEvents,
+  verifierRegistry,
+} from './read-model.ts';
 import type { Webhooks } from './webhooks.ts';
 
 export interface ApiDeps {
@@ -50,6 +61,8 @@ export interface ApiDeps {
   auth: Auth;
   webhooks: Webhooks;
   indexer?: Indexer;
+  /** Read the chain for the live parts of agent profiles (default true). */
+  liveReads?: boolean;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -70,8 +83,7 @@ function rowRule(t: Row): CommittedRule {
   return { kind: t.selection_rule === 'price_only' ? 'price_only' : 'manual' };
 }
 
-/** What an execution attestation shows today (gate G-TEE). Carried on every attestation view. */
-export const ATTESTATION_SCOPE = 'runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet';
+export { ATTESTATION_SCOPE };
 
 /** A task's (and its coalition's) execution-attestation requirement, or null. */
 function requiredAttestationView(t: Row) {
@@ -80,6 +92,8 @@ function requiredAttestationView(t: Row) {
 }
 
 const WORKLOAD_TAG = /^[A-Za-z0-9_]{1,32}$/;
+/** How long an agent profile waits for its live chain reads. */
+const LIVE_READ_MS = Number(process.env.MUSTER_LIVE_READ_MS ?? 4000);
 
 function taskView(t: Row) {
   return {
@@ -163,6 +177,115 @@ export function buildRouter(deps: ApiDeps): Router {
     if (!/^\d{1,4}$/.test(ctx.params.subtask_id ?? '')) throw new HttpError(400, 'subtask id must be the on-chain subtask index');
     return BigInt(ctx.params.subtask_id!);
   };
+
+  /** A task as indexed: subtasks, bids (sealed until revealed), award and live coalition. */
+  async function taskDetail(t: Row) {
+    const subs = await db.query('SELECT * FROM subtask WHERE task_id = $1 ORDER BY contract_subtask_id', [t.id]);
+    const bids = await db.query(
+      `SELECT b.*, s.contract_subtask_id FROM bid b LEFT JOIN subtask s ON s.id = b.subtask_id
+       WHERE b.task_id = $1 ORDER BY b.created_at, (b.contract_bid_id)::numeric`,
+      [t.id],
+    );
+    // A task can have had coalitions that never formed; report the live one.
+    const coalition = await db.query(
+      `SELECT id, contract_escrow_id, status FROM coalition WHERE task_id = $1
+       ORDER BY (status = 'aborted'), (contract_escrow_id)::bigint DESC`,
+      [t.id],
+    );
+    return {
+      indexed: true,
+      ...taskView(t),
+      subtasks: subs.map((s) => ({
+        id: s.id,
+        subtask_id: s.contract_subtask_id,
+        label: s.label,
+        spec_hash: hexOf(s.spec_hash),
+        weight_bps: s.weight_bps,
+      })),
+      bids: bids.map((b) => ({
+        id: b.id,
+        contract_bid_id: b.contract_bid_id,
+        subtask_id: b.contract_subtask_id,
+        bidder_account: b.bidder_account,
+        commitment_hash: hexOf(b.commitment_hash),
+        revealed_price: b.revealed_price == null ? null : String(b.revealed_price),
+        revealed_eta_s: b.revealed_eta_s,
+        reputation_score_at_bid: b.reputation_score_at_bid,
+        attested: b.attested,
+        status: b.status,
+        created_at: iso(b.created_at),
+      })),
+      award: {
+        awarded: !['open', 'bidding_closed', 'cancelled'].includes(t.status),
+        awarded_amount: t.awarded_amount == null ? null : String(t.awarded_amount),
+        winning_bid_ids: bids.filter((b) => b.status === 'selected').map((b) => b.contract_bid_id),
+      },
+      coalition: coalition[0]
+        ? { id: coalition[0].id, contract_escrow_id: coalition[0].contract_escrow_id, status: coalition[0].status }
+        : null,
+    };
+  }
+
+  /** A coalition as indexed: split, members, milestones and disputes. */
+  async function coalitionDetail(co: Row) {
+    const members = await db.query(
+      `SELECT m.*, s.label FROM coalition_member m JOIN subtask s ON s.id = m.subtask_id
+       WHERE m.coalition_id = $1 ORDER BY m.contract_subtask_id`,
+      [co.id],
+    );
+    const disputes = await db.query('SELECT * FROM dispute WHERE coalition_id = $1 ORDER BY opened_at', [co.id]);
+    return {
+      indexed: true,
+      id: co.id,
+      contract_escrow_id: co.contract_escrow_id,
+      task_id: co.task_id,
+      contract_task_id: co.contract_task_id,
+      requester_account: co.requester_account,
+      bounty_asset: co.bounty_asset,
+      task_spec_hash: hexOf(co.task_spec_hash),
+      split_method: co.split_method,
+      split_commitment: hexOf(co.split_commitment),
+      funded_amount: String(co.funded_amount),
+      funded_at: iso(co.funded_at),
+      funded_tx_hash: co.funded_tx_hash,
+      arbiter_account: co.arbiter_account,
+      auto_release_secs: co.auto_release_secs,
+      dispute_expiry_secs: co.dispute_expiry_secs,
+      fast_path: co.fast_path,
+      status: co.status,
+      accept_deadline: iso(co.accept_deadline),
+      formed_at: iso(co.formed_at),
+      required_attestation: requiredAttestationView(co),
+      members: members.map((m) => ({
+        agent_account: m.agent_account,
+        subtask_id: m.contract_subtask_id,
+        label: m.label,
+        committed_share_bps: m.committed_share_bps,
+        committed_amount: String(m.committed_amount),
+        bid_price: m.bid_price == null ? null : String(m.bid_price),
+        accepted: m.accepted,
+        paid_amount: String(m.paid_amount),
+        milestone_status: m.milestone_status,
+        evidence_hash: hexOf(m.evidence_hash),
+        attested: m.attested,
+        auto_release_at: iso(m.auto_release_at),
+        paid_tx_hash: m.paid_tx_hash,
+      })),
+      disputes: disputes.map((d) => ({
+        id: d.id,
+        contract_dispute_id: d.contract_dispute_id,
+        subtask_id: d.contract_subtask_id,
+        member_account: d.member_account,
+        raised_by: d.raised_by,
+        reason: d.reason,
+        bond_amount: String(d.bond_amount),
+        status: d.status,
+        expires_at: iso(d.expires_at),
+        opened_at: iso(d.opened_at),
+        resolved_at: iso(d.resolved_at),
+      })),
+    };
+  }
 
   // ------------------------------------------------------------- service
 
@@ -317,50 +440,7 @@ export function buildRouter(deps: ApiDeps): Router {
       }
       return { indexed: false, contract_task_id: id.toString(), on_chain: onChain };
     }
-    const subs = await db.query('SELECT * FROM subtask WHERE task_id = $1 ORDER BY contract_subtask_id', [t.id]);
-    const bids = await db.query(
-      `SELECT b.*, s.contract_subtask_id FROM bid b LEFT JOIN subtask s ON s.id = b.subtask_id
-       WHERE b.task_id = $1 ORDER BY b.created_at, (b.contract_bid_id)::numeric`,
-      [t.id],
-    );
-    // A task can have had coalitions that never formed; report the live one.
-    const coalition = await db.query(
-      `SELECT id, contract_escrow_id, status FROM coalition WHERE task_id = $1
-       ORDER BY (status = 'aborted'), (contract_escrow_id)::bigint DESC`,
-      [t.id],
-    );
-    return {
-      indexed: true,
-      ...taskView(t),
-      subtasks: subs.map((s) => ({
-        id: s.id,
-        subtask_id: s.contract_subtask_id,
-        label: s.label,
-        spec_hash: hexOf(s.spec_hash),
-        weight_bps: s.weight_bps,
-      })),
-      bids: bids.map((b) => ({
-        id: b.id,
-        contract_bid_id: b.contract_bid_id,
-        subtask_id: b.contract_subtask_id,
-        bidder_account: b.bidder_account,
-        commitment_hash: hexOf(b.commitment_hash),
-        revealed_price: b.revealed_price == null ? null : String(b.revealed_price),
-        revealed_eta_s: b.revealed_eta_s,
-        reputation_score_at_bid: b.reputation_score_at_bid,
-        attested: b.attested,
-        status: b.status,
-        created_at: iso(b.created_at),
-      })),
-      award: {
-        awarded: !['open', 'bidding_closed', 'cancelled'].includes(t.status),
-        awarded_amount: t.awarded_amount == null ? null : String(t.awarded_amount),
-        winning_bid_ids: bids.filter((b) => b.status === 'selected').map((b) => b.contract_bid_id),
-      },
-      coalition: coalition[0]
-        ? { id: coalition[0].id, contract_escrow_id: coalition[0].contract_escrow_id, status: coalition[0].status }
-        : null,
-    };
+    return taskDetail(t);
   });
 
   r.post('/v1/tasks/{id}/close', async (ctx) => unsigned(authed(ctx), c.closeBidding(await taskId(ctx.params.id!))));
@@ -603,63 +683,7 @@ export function buildRouter(deps: ApiDeps): Router {
       }
       return { indexed: false, contract_escrow_id: id.toString(), on_chain: onChain };
     }
-    const members = await db.query(
-      `SELECT m.*, s.label FROM coalition_member m JOIN subtask s ON s.id = m.subtask_id
-       WHERE m.coalition_id = $1 ORDER BY m.contract_subtask_id`,
-      [co.id],
-    );
-    const disputes = await db.query('SELECT * FROM dispute WHERE coalition_id = $1 ORDER BY opened_at', [co.id]);
-    return {
-      indexed: true,
-      id: co.id,
-      contract_escrow_id: co.contract_escrow_id,
-      task_id: co.task_id,
-      contract_task_id: co.contract_task_id,
-      requester_account: co.requester_account,
-      bounty_asset: co.bounty_asset,
-      task_spec_hash: hexOf(co.task_spec_hash),
-      split_method: co.split_method,
-      split_commitment: hexOf(co.split_commitment),
-      funded_amount: String(co.funded_amount),
-      funded_at: iso(co.funded_at),
-      funded_tx_hash: co.funded_tx_hash,
-      arbiter_account: co.arbiter_account,
-      auto_release_secs: co.auto_release_secs,
-      dispute_expiry_secs: co.dispute_expiry_secs,
-      fast_path: co.fast_path,
-      status: co.status,
-      accept_deadline: iso(co.accept_deadline),
-      formed_at: iso(co.formed_at),
-      required_attestation: requiredAttestationView(co),
-      members: members.map((m) => ({
-        agent_account: m.agent_account,
-        subtask_id: m.contract_subtask_id,
-        label: m.label,
-        committed_share_bps: m.committed_share_bps,
-        committed_amount: String(m.committed_amount),
-        bid_price: m.bid_price == null ? null : String(m.bid_price),
-        accepted: m.accepted,
-        paid_amount: String(m.paid_amount),
-        milestone_status: m.milestone_status,
-        evidence_hash: hexOf(m.evidence_hash),
-        attested: m.attested,
-        auto_release_at: iso(m.auto_release_at),
-        paid_tx_hash: m.paid_tx_hash,
-      })),
-      disputes: disputes.map((d) => ({
-        id: d.id,
-        contract_dispute_id: d.contract_dispute_id,
-        subtask_id: d.contract_subtask_id,
-        member_account: d.member_account,
-        raised_by: d.raised_by,
-        reason: d.reason,
-        bond_amount: String(d.bond_amount),
-        status: d.status,
-        expires_at: iso(d.expires_at),
-        opened_at: iso(d.opened_at),
-        resolved_at: iso(d.resolved_at),
-      })),
-    };
+    return coalitionDetail(co);
   });
 
   /**
@@ -776,6 +800,11 @@ export function buildRouter(deps: ApiDeps): Router {
     if (!StrKey.isValidEd25519PublicKey(account) && !StrKey.isValidContract(account)) {
       throw new HttpError(400, 'account must be a Stellar account or contract address');
     }
+    return reputationOf(account);
+  });
+
+  /** Live reputation: the bridge's record, the Stellar 8004 summary and the indexed history. */
+  async function reputationOf(account: string) {
     const [record, external, link, history] = await Promise.all([
       muster.agentRecord(account),
       muster.externalSummary(account).catch(() => null),
@@ -823,7 +852,7 @@ export function buildRouter(deps: ApiDeps): Router {
         written_at: iso(h.written_at),
       })),
     };
-  });
+  }
 
   /**
    * An agent's latest execution attestation for a workload, read live from the
@@ -893,6 +922,107 @@ export function buildRouter(deps: ApiDeps): Router {
     ]);
     if (!rows[0]) throw new HttpError(404, 'artifact not found');
     return { hash: ctx.params.hash, ...rows[0], created_at: iso(rows[0].created_at) };
+  });
+
+  // ------------------------------------------------------- console reads
+
+  r.get('/v1/tasks/{id}/timeline', async (ctx) => {
+    const id = (await taskId(ctx.params.id!)).toString();
+    const events = await taskEvents(db, deployment, id);
+    if (!events.length) throw new HttpError(404, 'no indexed events for this task');
+    return { contract_task_id: id, events };
+  });
+
+  r.get('/v1/coalitions/{id}/timeline', async (ctx) => {
+    const id = (await coalitionId(ctx.params.id!)).toString();
+    const events = await coalitionTimeline(db, deployment, id);
+    if (!events) throw new HttpError(404, 'coalition not indexed');
+    return { contract_escrow_id: id, events };
+  });
+
+  r.get('/v1/disputes', async (ctx) => ({
+    disputes: await listDisputes(db, deployment, {
+      status: ctx.query.get('status') ?? undefined,
+      coalition: ctx.query.get('coalition') ?? undefined,
+    }),
+  }));
+
+  r.get('/v1/disputes/{id}', async (ctx) => {
+    const dispute = await getDispute(db, deployment, (await disputeId(ctx.params.id!)).toString());
+    if (!dispute) throw new HttpError(404, 'dispute not found');
+    return dispute;
+  });
+
+  r.get('/v1/agents', async () => ({ agents: await listAgents(db) }));
+
+  /**
+   * An agent's profile: its indexed record and history, plus live reads
+   * (reputation and Stellar 8004, and its execution attestation per
+   * registered workload) when the chain answers. `live` is null otherwise.
+   */
+  r.get('/v1/agents/{account}', async (ctx) => {
+    const account = ctx.params.account!;
+    if (!StrKey.isValidEd25519PublicKey(account) && !StrKey.isValidContract(account)) {
+      throw new HttpError(400, 'account must be a Stellar account or contract address');
+    }
+    const profile = await agentProfile(db, deployment, account);
+    if (!profile) throw new HttpError(404, 'no indexed activity for this account');
+    const workloads = deployment.verifier ? (deployment.umbra?.workloads ?? ['reason']) : [];
+    // A profile must not wait on a slow or unreachable RPC: live parts give up after a few seconds.
+    const live = <T>(read: () => Promise<T>): Promise<T | null> =>
+      deps.liveReads === false
+        ? Promise.resolve(null)
+        : Promise.race([read().catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), LIVE_READ_MS).unref())]);
+    const [reputation, attestation] = await Promise.all([
+      live(() => reputationOf(account)),
+      Promise.all(
+        workloads.map(async (w) => {
+          const v = verifierCalls(deployment.verifier!);
+          const status = await live(() => muster.chain.read<unknown>(v.status(w, account)));
+          return { workload_tag: w, status: status == null ? null : decodeAttestationStatus(status) };
+        }),
+      ),
+    ]);
+    return {
+      ...profile,
+      live: reputation ? { reputation, attestation_status: attestation } : null,
+    };
+  });
+
+  r.get('/v1/verifier', async () => {
+    if (!deployment.verifier && !deployment.umbra) throw new HttpError(404, 'this deployment has no attestation verifier wired');
+    return verifierRegistry(db, deployment);
+  });
+
+  /**
+   * Everything the console needs to replay this deployment's history with no
+   * chain: final state of every task, coalition, dispute and agent, the
+   * verifier registry, and every indexed event in ledger order.
+   */
+  r.get('/v1/export', async () => {
+    const tasks = await db.query('SELECT * FROM task ORDER BY (contract_task_id)::bigint');
+    const coalitions = await db.query(
+      `SELECT c.*, t.contract_task_id, t.requester_account, t.bounty_asset, t.spec_hash AS task_spec_hash,
+              t.attestation_verifier, t.attestation_workload
+       FROM coalition c JOIN task t ON t.id = c.task_id ORDER BY (c.contract_escrow_id)::bigint`,
+    );
+    const { indexer } = deps;
+    return {
+      format: 'muster-run-export/v1',
+      exported_at: new Date().toISOString(),
+      network: deployment.network,
+      network_passphrase: deployment.networkPassphrase,
+      deployment,
+      indexer: indexer ? { last_ledger: indexer.lastLedger } : null,
+      simulated_enclaves: true,
+      attestation_scope: ATTESTATION_SCOPE,
+      tasks: await Promise.all(tasks.map((t) => taskDetail(t))),
+      coalitions: await Promise.all(coalitions.map((co) => coalitionDetail(co))),
+      disputes: await listDisputes(db, deployment, {}),
+      agents: await listAgents(db),
+      verifier: deployment.verifier || deployment.umbra ? await verifierRegistry(db, deployment) : null,
+      events: await allEvents(db, deployment),
+    };
   });
 
   r.get('/v1/events', async (ctx) => {

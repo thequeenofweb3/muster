@@ -12,6 +12,7 @@ export * from './auth.ts';
 export * from './db.ts';
 export * from './indexer.ts';
 export * from './projections.ts';
+export * from './read-model.ts';
 export * from './webhooks.ts';
 export { buildRouter } from './api.ts';
 

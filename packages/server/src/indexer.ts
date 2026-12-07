@@ -1,5 +1,6 @@
 /**
- * Indexer: tails the five Muster contracts' events from Soroban RPC and
+ * Indexer: tails the Muster contracts' events (and the attestation
+ * verifier's, when wired) from Soroban RPC and
  * feeds them through the projections. Resumable (cursor in `indexer_state`)
  * and idempotent (event ids are primary keys).
  */
@@ -17,8 +18,23 @@ export interface IndexerOptions {
   log?: (msg: string) => void;
 }
 
+/** The contracts whose events are indexed: Muster's five, and the attestation verifier when wired. */
 export function contractIds(d: Deployment): string[] {
-  return [d.taskBoard, d.bidRegistry, d.coalitionEscrow, d.coalitionLifecycle, d.reputationBridge];
+  const ids = [d.taskBoard, d.bidRegistry, d.coalitionEscrow, d.coalitionLifecycle, d.reputationBridge];
+  if (d.verifier) ids.push(d.verifier);
+  return ids;
+}
+
+/** Soroban RPC accepts at most 5 contract ids per filter (and 5 filters per request). */
+const MAX_IDS_PER_FILTER = 5;
+
+export function eventFilters(d: Deployment): rpc.Api.EventFilter[] {
+  const ids = contractIds(d);
+  const filters: rpc.Api.EventFilter[] = [];
+  for (let i = 0; i < ids.length; i += MAX_IDS_PER_FILTER) {
+    filters.push({ type: 'contract', contractIds: ids.slice(i, i + MAX_IDS_PER_FILTER) });
+  }
+  return filters;
 }
 
 export function decodeEvent(ev: rpc.Api.EventResponse): ChainEvent | null {
@@ -66,7 +82,7 @@ export class Indexer {
   async tick(): Promise<number> {
     const { db, deployment } = this.#opts;
     const state = await this.#state();
-    const filters: rpc.Api.EventFilter[] = [{ type: 'contract', contractIds: contractIds(deployment) }];
+    const filters = eventFilters(deployment);
     let res: rpc.Api.GetEventsResponse;
     if (state.cursor) {
       res = await this.#server.getEvents({ filters, cursor: state.cursor, limit: 200 });

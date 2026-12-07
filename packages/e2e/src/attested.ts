@@ -46,6 +46,7 @@ import {
 } from '@muster/sdk';
 import { startService, type Service } from '@muster/server';
 import { fmt, RelayAttestor, Specialist } from '@muster/agents';
+import { saveExport } from './export.ts';
 
 const ROOT = resolve('.');
 const DIR = resolve(ROOT, '.muster', 'attested-run');
@@ -380,6 +381,25 @@ async function main(): Promise<void> {
   eq('nothing is left in the bid registry', after.bid_registry, before.bid_registry);
   eq('balances net to zero', (Object.keys(tracked) as Array<keyof typeof tracked>).reduce((sum, k) => sum + after[k] - before[k], 0n), 0n);
 
+  const exported = await saveExport(service, resolve(DIR, 'export.json'));
+  check(
+    'the run export carries the verifier\'s events next to Muster\'s',
+    ['task_posted', 'coalition_dissolved', 'measurement_registered', 'attestation_verified', 'measurement_revoked'].every((n) => exported.names.has(n)),
+    `${exported.events} events`,
+  );
+
+  // The console's read API, against the live index.
+  const timeline = await agentApi.get<{ events: Array<{ event: string; keys: unknown[] }> }>(`/v1/coalitions/${coalitionId}/timeline`);
+  const names = timeline.events.map((e) => e.event);
+  check(
+    'the coalition timeline runs from the task to dissolution and shows the attestation the delivery relied on',
+    names[0] === 'task_posted' && names.at(-1) === 'coalition_dissolved' && timeline.events.some((e) => e.event === 'attestation_verified' && e.keys[1] === attested.publicKey()),
+    names.join(' > '),
+  );
+  const registry = await agentApi.get<{ measurements: Array<{ measurement: string; status: string }> }>('/v1/verifier');
+  eq('the verifier registry shows the measurement as revoked', registry.measurements.find((m) => m.measurement === registered.result.measurement)?.status, 'revoked');
+  const profile = await agentApi.get<any>(`/v1/agents/${attested.publicKey()}`);
+  eq('the agent profile counts one verified delivery and reads its attestation as revoked', `${profile.outcomes.verified_delivered}/${profile.live?.attestation_status?.[0]?.status}`, '1/revoked');
   await service.close();
   const failed = checks.filter((x) => !x.ok);
   const minutes = ((Date.now() - t0) / 60_000).toFixed(1);

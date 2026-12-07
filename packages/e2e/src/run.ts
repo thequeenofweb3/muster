@@ -61,6 +61,7 @@ import {
 import { startService, verifySignature, type Service } from '@muster/server';
 import { fmt, type Job, type JobResult } from '@muster/agents';
 import { deploy, roleSignerKeys } from './deploy.ts';
+import { saveExport } from './export.ts';
 
 const DIR = resolve('.muster');
 const RUN = resolve(DIR, 'e2e');
@@ -729,6 +730,9 @@ async function main(): Promise<void> {
   report.checks = checks;
   report.webhook_deliveries = hooks.length;
   writeFileSync(resolve(DIR, 'e2e-report.json'), JSON.stringify(report, (_k, v) => (typeof v === 'bigint' ? v.toString() : v), 2));
+
+  const exported = await saveExport(service, resolve(DIR, 'e2e-export.json'));
+  log(`export: ${exported.events} events in .muster/e2e-export.json (replayable with no chain)`);
 
   killAll();
   hookServer.close();
