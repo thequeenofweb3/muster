@@ -2,7 +2,7 @@
 
 This is the runbook for the scenario the design assumes will happen: a
 vulnerability affecting the hardware generation, vendor, or code behind a
-registered measurement becomes known. `pnpm drill` rehearses it against
+registered measurement becomes known. `pnpm umbra:drill` rehearses it against
 testnet (with simulated enclaves).
 
 ## Roles
@@ -11,7 +11,7 @@ testnet (with simulated enclaves).
 |---|---|---|
 | Pauser on call | One pauser signer key (or the relay's pauser token) | Revokes. Does not need anyone's approval to do so: the pauser account is 1-of-2 |
 | Incident lead | — | Owns the incident record and communications |
-| Registry admin | Admin signer keys (2-of-3 multisig account) | Register replacement measurements through signed proposals (`pnpm admin`); subject to the timelock |
+| Registry admin | Admin signer keys (2-of-3 multisig account) | Register replacement measurements through signed proposals (`pnpm umbra:admin`); subject to the timelock |
 
 Revoking is deliberately cheap and unilateral. A wrong revocation costs
 availability until a measurement is re-registered. A late revocation costs
@@ -49,7 +49,7 @@ monitor will notice within one polling interval and open the incident itself.
 
 ```sh
 UMBRA_PAUSER_SIGNER_SECRET=S... UMBRA_FEE_SECRET=S... UMBRA_VERIFIER_ID=$VERIFIER \
-  pnpm revoke --measurement <hex> --reason cve_2025_xxxx
+  pnpm umbra:revoke --measurement <hex> --reason cve_2025_xxxx
 ```
 
 If the issue is the issuer key or the whole vendor rather than one build, use
@@ -106,11 +106,11 @@ Do not close an incident before step 3 is complete.
 
 Within a week: time from trigger to revocation, what the exposure assessment
 found, whether downstream caps held, and what changes. Update
-`docs/threat-model.md` if an assumption turned out wrong.
+`docs/THREAT-MODEL.md` if an assumption turned out wrong.
 
 ## Drill cadence
 
-PRD §10 calls for monthly pauser drills. `pnpm drill` deploys a fresh verifier
+PRD §10 calls for monthly pauser drills. `pnpm umbra:drill` deploys a fresh verifier
 to testnet and walks steps 1, 2, 4 and 5, printing the transaction hashes and
 the resulting `incident_log` rows. It does not rehearse step 3 or real
 customer communication, and it runs against simulated enclaves.

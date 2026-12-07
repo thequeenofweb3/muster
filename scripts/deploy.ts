@@ -31,7 +31,7 @@ writeFileSync(
     `UMBRA_RPC_URL=${d.rpcUrl}`,
     `UMBRA_VERIFIER_ID=${d.contracts.verifier}`,
     `UMBRA_RELAY_SECRET=${kps.relay.secret()}`,
-    "# No admin key: the admin is a 2-of-3 multisig. Use `pnpm admin` to propose, sign and submit.",
+    "# No admin key: the admin is a 2-of-3 multisig. Use `pnpm umbra:admin` to propose, sign and submit.",
     "# One of the two pauser signers, so that revocation is a single API call.",
     `UMBRA_PAUSER_SECRET=${(pauserSigners(d)[0] as Keypair).secret()}`,
     `UMBRA_API_TOKEN=${token()}`,

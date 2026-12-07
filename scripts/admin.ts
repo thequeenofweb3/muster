@@ -1,13 +1,13 @@
 /**
  * Admin calls for a multisig admin account: draft, review, sign, submit.
  *
- *   pnpm admin propose register-workload --tag credit --vendor sim-alpha --window 300 --disclosure disclosed
- *   pnpm admin propose register-measurement --tag credit --vendor sim-alpha
- *   pnpm admin show <id> [--save proposal.json]
- *   pnpm admin sign <id>                      # sign and send the signature to the relay
- *   pnpm admin sign --offline proposal.json   # sign on a machine with no network; prints the signature
- *   pnpm admin add-signature <id> signature.json
- *   pnpm admin submit <id>
+ *   pnpm umbra:admin propose register-workload --tag credit --vendor sim-alpha --window 300 --disclosure disclosed
+ *   pnpm umbra:admin propose register-measurement --tag credit --vendor sim-alpha
+ *   pnpm umbra:admin show <id> [--save proposal.json]
+ *   pnpm umbra:admin sign <id>                      # sign and send the signature to the relay
+ *   pnpm umbra:admin sign --offline proposal.json   # sign on a machine with no network; prints the signature
+ *   pnpm umbra:admin add-signature <id> signature.json
+ *   pnpm umbra:admin submit <id>
  *
  * The relay (UMBRA_RELAY_URL, UMBRA_ADMIN_TOKEN) drafts the call, stores the
  * signatures and pays the fee. It never sees a signer's key: `sign` decodes
@@ -160,5 +160,5 @@ switch (command) {
     break;
   }
   default:
-    throw new Error("usage: pnpm admin <propose|show|sign|add-signature|submit> ... (see scripts/admin.ts)");
+    throw new Error("usage: pnpm umbra:admin <propose|show|sign|add-signature|submit> ... (see scripts/admin.ts)");
 }

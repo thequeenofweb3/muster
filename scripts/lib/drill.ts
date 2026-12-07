@@ -124,7 +124,7 @@ function runRevokeScript(ctx: DrillContext, measurement: string, reason: string)
     child.on("exit", (code) => {
       const m = /tx ([0-9a-f]{64})/.exec(out);
       if (code === 0 && m) resolve(m[1] as string);
-      else reject(new Error(`pnpm revoke failed (exit ${String(code)}): ${out.trim().slice(-400)}`));
+      else reject(new Error(`pnpm umbra:revoke failed (exit ${String(code)}): ${out.trim().slice(-400)}`));
     });
   });
 }
@@ -256,7 +256,7 @@ export async function runIncidentDrill(ctx: DrillContext): Promise<void> {
     const arbBeta = await measurementOf(ctx, "arb", "sim-beta");
     // The runbook's fallback command, run as documented: one pauser signer, no relay.
     const txHash = await runRevokeScript(ctx, arbBeta.measurement, "out_of_band_drill");
-    rec.tx("revoke_measurement arb@sim-beta (`pnpm revoke`, signed by the backup pauser signer alone)", txHash);
+    rec.tx("revoke_measurement arb@sim-beta (`pnpm umbra:revoke`, signed by the backup pauser signer alone)", txHash);
     const event = await hooks.waitFor(
       "incident.opened",
       (e) => e.data.measurement === arbBeta.measurement && e.data.source === "chain_monitor",

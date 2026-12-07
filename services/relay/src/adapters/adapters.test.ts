@@ -6,7 +6,7 @@
  *    and its recorded Intel collateral, verified offline at a pinned time.
  *  - Phala adapter: the Umbra enclave app talking to a dstack guest agent.
  *    By default that is the in-repo MOCK guest agent. With
- *    UMBRA_DSTACK_SIMULATOR_DIR set (`pnpm test:dstack-sim`) it is the
+ *    UMBRA_DSTACK_SIMULATOR_DIR set (`pnpm umbra:test:dstack-sim`) it is the
  *    official dstack simulator binary. Neither is TDX hardware.
  *  - Acurast adapter: the deployment script running under the in-repo MOCK of
  *    the processor runtime. No phone, no Acurast chain.

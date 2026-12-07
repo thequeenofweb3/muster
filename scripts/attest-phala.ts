@@ -4,8 +4,8 @@
  * and TDX evidence, verify it independently of the relay, and print the
  * `(measurement, issuer key)` pair the evidence supports.
  *
- *   pnpm attest:phala --url https://<app>.<gateway domain> --tag credit
- *   pnpm attest:phala --url http://127.0.0.1:4230 --tag credit --simulator
+ *   pnpm umbra:attest:phala --url https://<app>.<gateway domain> --tag credit
+ *   pnpm umbra:attest:phala --url http://127.0.0.1:4230 --tag credit --simulator
  *
  * Without `--simulator` the quote must verify against Intel's root with an
  * accepted TCB status (UMBRA_PHALA_PCCS_URL, UMBRA_PHALA_ACCEPTED_TCB). With
@@ -18,7 +18,7 @@ import { PhalaAdapter } from "@umbra/relay";
 const { values } = parseArgs({
   options: { url: { type: "string" }, tag: { type: "string" }, simulator: { type: "boolean", default: false } },
 });
-if (!values.url || !values.tag) throw new Error("usage: pnpm attest:phala --url <enclave app url> --tag <workload> [--simulator]");
+if (!values.url || !values.tag) throw new Error("usage: pnpm umbra:attest:phala --url <enclave app url> --tag <workload> [--simulator]");
 tuneNetworking();
 
 const adapter = new PhalaAdapter({

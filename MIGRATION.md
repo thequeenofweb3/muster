@@ -26,7 +26,7 @@ Byte-identical to the source (checked with `diff -rq` on 2026-11-28).
 | `umbra/services/enclave-sim` | `services/enclave-sim` | package `@umbra/enclave-sim` unchanged |
 | `umbra/services/enclave-app` | `services/enclave-app` | package `@umbra/enclave-app` unchanged |
 | `umbra/scripts/` | `scripts/` | Muster had no `scripts/`, so the scripts' repository-root lookup (`../..` from `scripts/lib`) and their `.umbra/` state directory still resolve |
-| `umbra/docs/{threat-model,incident-response,protocol,tee-adapters}.md` | `docs/` | Muster had no `docs/`. Merging the two threat models is M11 |
+| `umbra/docs/{threat-model,incident-response,protocol,tee-adapters}.md` | `docs/` | Muster had no `docs/`. Later merged with Muster's material into `docs/THREAT-MODEL.md` and `docs/PROTOCOL.md` (uppercase names); Muster's README sections moved into `docs/SPEC.md`, `docs/ARCHITECTURE.md`, `docs/TESTING.md` and `docs/evidence/README.md` |
 | `umbra/docs/evidence/` | `docs/evidence/` | recorded runs, byte-identical |
 | `umbra/README.md` | `docs/umbra/README.md` | Muster's README stays at the root until it is rewritten in M11 |
 

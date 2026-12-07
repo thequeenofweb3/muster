@@ -2,7 +2,7 @@
  * End-to-end run against Stellar TESTNET.
  *
  *   pnpm umbra:e2e      full run (`pnpm e2e` runs it beside Muster's scenarios)
- *   pnpm drill          deploy + minimal setup + incident drill only
+ *   pnpm umbra:drill          deploy + minimal setup + incident drill only
  *
  * Every run deploys fresh contracts with fresh throwaway accounts, starts two
  * SIMULATED enclave processes and the relay as child processes, and drives
@@ -63,7 +63,7 @@ const { values: flags } = parseArgs({
 const onlyDrill = flags["only-drill"];
 const TIMELOCK_S = Number(process.env.UMBRA_TIMELOCK_S ?? "60");
 const PORTS = { relay: 4200, alpha: 4210, beta: 4211, hooks: 4220, dstackApp: 4230, dstackMock: 4231, acurastMailbox: 4240 };
-/** The official dstack simulator, if `pnpm dstack-sim:fetch` has put it there. */
+/** The official dstack simulator, if `pnpm umbra:dstack-sim:fetch` has put it there. */
 const DSTACK_SIMULATOR_DIR = join(STATE_DIR, "dstack-simulator");
 const SETTLEMENT_ERRORS: Record<number, string> = {
   1: "NoCommitment",
@@ -251,7 +251,7 @@ try {
         const mock = await startMockDstack(PORTS.dstackMock);
         closers.push(() => mock.close());
         endpoint = mock.endpoint;
-        dstackGuestAgent = "the in-repo MOCK dstack guest agent (run `pnpm dstack-sim:fetch` to use the official simulator)";
+        dstackGuestAgent = "the in-repo MOCK dstack guest agent (run `pnpm umbra:dstack-sim:fetch` to use the official simulator)";
       }
       rec.note(`sim-phala: Umbra enclave app on ${dstackGuestAgent}`);
       procs.push(

@@ -1,4 +1,81 @@
-# Umbra threat model
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Threat model
+
+Status: draft for testnet work. Not reviewed by an external party. Nothing here has been
+audited.
+
+Part M covers the coalition contracts: who can take money, block it or bend a selection.
+Part U covers the attestation layer from Umbra, keeps its original section numbers (§0 to
+§7, cited elsewhere), and ends with the bridge between the two (§7).
+
+Two rules govern every claim here and in any Muster material: no claim is stronger than the
+evidence for it; and nothing is described as unbreakable, guaranteed, private or
+hardware-attested. Attestations come from a simulated enclave: they prove which registered
+code signed a result, not hardware isolation (gate G-TEE, [GATES.md](GATES.md)).
+
+# Part M: coalition contracts
+
+## M1. Assets
+
+| Asset | Where | Worth protecting because |
+|---|---|---|
+| The bounty | CoalitionEscrow, per coalition, from `fund` until each milestone is paid or refunded | it is the requester's money until a member has earned it, then the member's |
+| Bid bonds | BidRegistry, from `commit_bid` until reveal, sweep or cancel | they make a bid cost something, which is what deters spam bidding |
+| Dispute bonds | CoalitionEscrow, while a dispute is open | they make a frivolous dispute cost something |
+| The selection | which bid wins each subtask | a requester who can choose freely can favour itself or a friend |
+| Reputation | ReputationBridge native log, mirrored into Stellar 8004 | it feeds the weighted selection rule and other parties' decisions |
+| Sealed bid terms | the bidder's salt store until reveal | a price seen early can be undercut |
+
+## M2. Attackers and what they can do
+
+| Attacker | Wants | Can | Cannot, and why |
+|---|---|---|---|
+| Requester | work without paying, or a cheaper or friendlier winner | cancel before the award (bidders get their bonds back); dispute a submitted milestone to delay it up to the dispute expiry, at the risk of its bond; post `Manual` tasks, whose selection is unverified by design; bid under another identity | take back funded money by direct call (invariant 6); award anyone but the rule's winners on a task committed to `price_only` or `price_reputation_weighted` (`RuleViolation`); change the rule, the split or any parameter of a task in flight (snapshotted) |
+| Bidder | win without being cheapest, or learn others' prices | commit and never reveal (forfeits its bond to the requester); bid under many identities (pays a bond each; bounded only by `min_reputation`) | open someone else's commitment or replay its own on another task, subtask or deployment (the commitment binds the bidder, task, subtask and registry; [PROTOCOL.md §M1](PROTOCOL.md#m1-bid-commitment)); see a price before the reveal window |
+| Member | be paid without delivering, or be paid more | stay silent on a below-bid split and hold the deposit for the acceptance window; dispute its own milestone | be paid twice (invariant 4); be paid for a milestone that was never submitted except through the arbiter; be made to work for less than it bid without signing the amount |
+| Arbiter (2-of-3) | favour one side | rule any outcome on a disputed milestone, or let it expire | move anything but the disputed share and its bond; act with one signer |
+| Admin (2-of-3) | change the rules | queue any parameter change, visible on-chain for the timelock before it applies | change a task or coalition already in flight; act with one signer; skip the timelock |
+| Pauser (1-of-2) | stop the system | block new tasks and fundings | block any payout, refund, acceptance or dispute (invariant 7) |
+| API or indexer operator | lie to clients, or steal | serve a stale or wrong read model; withhold service | sign anything: the API never holds a key, and clients can read the chain directly |
+| RPC node | censor or delay | delay or drop a transaction; serve stale state | forge a transaction or a ledger entry that the network accepted |
+| Observer of the chain | front-run | see that a bid was committed, and by whom | see its price before the reveal |
+
+## M3. Controls
+
+| Control | Where | Evidence |
+|---|---|---|
+| Sealed bids bound to bidder, task, subtask and deployment | `contracts/common/src/commitment.rs`, mirrored in the SDK with a shared test vector | `copied_commitment_cannot_be_opened_by_the_copier`, invariant 2 |
+| Selection rule committed at posting and recomputed at award | `BidRegistry.record_winners` | contract tests and the shared 45-case vector file; refused on testnet in `pnpm e2e:muster` |
+| Explicit consent to any amount below a bid | `CoalitionEscrow.accept_split` / `decline_split` / `abort_unformed` | 8 consent tests including a property test; testnet scenarios 1, 3 and 5 |
+| Funds leave formed coalitions only by confirm, auto-release or ruling | CoalitionEscrow | invariant 6, adversarial suite |
+| Every stuck state has a permissionless exit | `auto_release`, `expire_dispute`, `abort_unformed`, `sweep_unrevealed` | testnet scenarios 2 and 5; [SPEC.md §7](SPEC.md#7-disputes-reputation-and-the-native-score) |
+| Timelocked, snapshotted parameters | `contracts/common/src/admin.rs` | admin/timelock tests; refused early on testnet |
+| Multisig roles with master weight 0 | the role accounts | one signature refused by the network on testnet, two accepted |
+| Reputation writes never block payouts | `try_attest`, `try_validation_response` | `a_broken_external_registry_never_blocks_a_payout` |
+| No keys in the API | `packages/server` returns unsigned XDR | by construction; SEP-10 reads real signer sets |
+
+## M4. Known gaps
+
+- **Sybil bidders.** The rule constrains the requester's choice among the bids, not who is
+  behind them. Without a `min_reputation` floor, Sybils only pay bonds. The native score is
+  simple (`20*delivered + 5*disputed - 25*failed`, clamped) and can be farmed with
+  self-dealing jobs that cost only fees and bonds.
+- **`Manual` selection is unverified**, and it is the default of `post_task` and the fast path.
+- **A requester can always decline to award** by cancelling.
+- **Consent griefing.** A below-bid member can hold the deposit for the acceptance window at no
+  cost to itself.
+- **Delay by dispute.** A requester can delay a submitted milestone up to the dispute expiry, at
+  the risk of its bond.
+- **No output verification.** Muster does not check that work is correct; confirmation,
+  auto-release and disputes settle quality. An attestation does not change that.
+- **One designated arbiter**, not a juror set: no voting, staking or appeal.
+- **Same-ledger creations conflict** for task, coalition and dispute ids; the SDK retries, a
+  third-party client must too.
+- **Token assumptions.** The escrow assumes a well-behaved token (a Stellar Asset Contract).
+- **Demo key custody.** In the reference deployment every role signer key is a file in one
+  directory on one machine: the mechanism is shown, the separation of people is not.
+
+# Part U: attestation layer
 
 Status: draft for Phase 0-2 testnet work. Not reviewed by an external party.
 
@@ -163,7 +240,7 @@ Not TEE attacks, but they matter as much.
 |---|---|---|
 | One admin signer | Nothing on their own: the admin account needs two of its three signers (enforced by the Stellar host; shown on testnet in `pnpm e2e`) | — |
 | Two colluding or compromised admin signers | Register a measurement for a key they control, then forge any attestation; replace the admin account's signers; replace the pauser | 48 h timelock: the registration is public for 48 h before it has effect, and a pauser can revoke it while pending. On the testnet demo the timelock is shortened (see README); a short timelock gives essentially no protection |
-| An admin signer who signs without verifying evidence | The same outcome, by negligence: a second signer who also does not check turns the 2-of-3 into a rubber stamp | Process only: each signer runs `pnpm attest:phala` themselves. Nothing technical forces it |
+| An admin signer who signs without verifying evidence | The same outcome, by negligence: a second signer who also does not check turns the 2-of-3 into a rubber stamp | Process only: each signer runs `pnpm umbra:attest:phala` themselves. Nothing technical forces it |
 | One pauser signer | Revoke healthy measurements (denial of service) | Cannot grant trust. Admin can replace the pauser |
 | Relay operator | Drop or delay submissions; decline to submit a signed admin proposal (any signer can submit it instead); misuse the one pauser signer key it holds (revocation only); see everything in §5 | Cannot forge, alter, or redirect a quote; cannot extend its validity (`expires_at` is anchored to the enclave's timestamp); cannot replace a newer attestation with an older one (`Superseded`) |
 | Workload author | Ship code that leaks inputs through its output | The measurement pins the code so it can be reviewed; Umbra does not review it for you |
@@ -203,7 +280,7 @@ bounds what a break is worth.
 | C5 | Downstream contracts keep their own limits | Funds at risk per bad attestation | `credit-pool`: per-loan cap, one loan per borrower, one loan per attestation | Unit tests; exercised on testnet |
 | C6 | Replay protection per (measurement, nonce); signature bound to network, verifier, workload, subject | Reuse of a legitimately produced quote | `verify`, `quote_message` | Tests; on-chain failed transaction in `pnpm e2e` |
 | C7 | Revocation re-checked at read time | Acting on an attestation whose measurement was broken after verification | `status`, `latest_valid` | Tests; drill shows the pool refusing a borrower after revocation |
-| C8 | Written, drilled incident response | Time to contain after public disclosure | `docs/incident-response.md`, `pnpm drill` | Drill run on testnet with simulated enclaves |
+| C8 | Written, drilled incident response | Time to contain after public disclosure | `docs/incident-response.md`, `pnpm umbra:drill` | Drill run on testnet with simulated enclaves |
 | C9 | Monitoring of disclosures (CVE feeds, vendor bulletins) | Time to detect | Operational process | **Not implemented.** The relay monitors the on-chain registry only |
 
 ### An honest limit on C1 and C3
@@ -246,7 +323,7 @@ that link does not exist.
 
 The relay holds no admin key. Admin calls are drafted by the relay, signed by
 two of the three admin signers on their own machines, and submitted by the
-relay, which only pays the fee (`docs/protocol.md` §6). The relay does hold
+relay, which only pays the fee (`docs/PROTOCOL.md` §6). The relay does hold
 one pauser signer key so that revocation is a single API call; that key can
 only remove trust. In the testnet demo all signer keys are generated by the
 deploy script and sit together in `.umbra/testnet.json`, which defeats the
@@ -287,10 +364,10 @@ Attested tasks make Muster depend on the verifier. Plain tasks do not touch it. 
 
 | Threat | Effect on an attested task | Control |
 |---|---|---|
-| Verifier admin multisig registers a malicious measurement | A bidder running unregistered code could pass the bid and delivery gates | 48 h timelock in production (`PRODUCTION_TIMELOCK_S`) gives the pauser time to revoke; the requirement names a workload, not a measurement, so requesters inherit the registry's policy, and the README says so |
+| Verifier admin multisig registers a malicious measurement | A bidder running unregistered code could pass the bid and delivery gates | 48 h timelock in production (`PRODUCTION_TIMELOCK_S`) gives the pauser time to revoke; the requirement names a workload, not a measurement, so requesters inherit the registry's policy, and [SPEC.md §8](SPEC.md#8-attested-tasks) says so |
 | Verifier pauser revokes a measurement mid-job | The member cannot submit | Never traps money: the non-delivery dispute refunds the requester. Revocation after a valid submission does not block payment, so the pauser cannot freeze honest payouts |
 | Relay withholds `verify` (liveness) | The agent cannot get a fresh attestation, so it cannot bid or deliver | Any relay address can submit a quote (the relay only pays the fee); agents can run their own. Missed deadlines go to the existing dispute path |
-| An old attestation is replayed for a new job | A delivery is credited to code that did not produce it | `submit_attested` requires `verified_ts >= formed_at` and `output_commitment == evidence`; nonces are single-use in the verifier |
+| An old attestation is replayed for a new job | A delivery is credited to code that did not produce it | `submit_attested` requires `verified_ts >= formed_at` and evidence bound to the attestation (equal to its output commitment or to its 32-byte disclosed output, [PROTOCOL.md §M5](PROTOCOL.md#m5-milestone-evidence-and-the-attestation-binding)); nonces are single-use in the verifier |
 | Someone else's attestation is attached to an agent | A bidder borrows another agent's standing | The quote's `subject` is covered by the issuer signature, and the contracts look it up by the bidder's own address |
 | One agent in two attested coalitions with the same workload | The second attestation replaces the first before the first delivery is submitted | The verifier keeps one slot per `(workload, subject)`. The SDK submits a delivery before requesting the next attestation, and a mismatch is refused (`AttestationMismatch`), never mis-credited |
 | Simulated enclave (all enclaves today) | The issuer key lives in an ordinary process; whoever runs it can sign anything for the registered measurement | G-TEE: no hardware or confidentiality claims. The attestation proves only which registered key signed. Real hardware is roadmap P2 |

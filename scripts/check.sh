@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # Runs every offline check in the repo: the checks Muster and Umbra each ran
-# before the merge. Testnet runs (`pnpm e2e`, `pnpm umbra:e2e`) are separate:
-# they need the network and friendbot.
+# before the merge, plus the documentation check. The testnet runs (`pnpm e2e`)
+# are separate: they need the network and friendbot.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+echo "== Docs: links, anchors and commands"
+pnpm -s check:docs
 
 echo "== TypeScript: typecheck"
 pnpm typecheck

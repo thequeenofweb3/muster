@@ -65,9 +65,9 @@ cannot tell a key that lives in an enclave from a key someone made up. Whoever
 can get a `(measurement, issuer_key)` pair registered decides what counts as
 "attested". Umbra narrows that in three ways, none of which removes it:
 
-- Registration needs two of three admin signers (`docs/protocol.md` §6). Each
+- Registration needs two of three admin signers (`docs/PROTOCOL.md` §6). Each
   signer is expected to verify the evidence independently before signing
-  (`pnpm attest:phala`), not to trust the relay's check.
+  (`pnpm umbra:attest:phala`), not to trust the relay's check.
 - Registration is timelocked (48 h in production) and public. The evidence is
   attached to the admin proposal and returned by
   `GET /v1/workloads/{tag}/enclaves`, and the enclave app serves it to anyone
@@ -154,7 +154,7 @@ app id. A quote does not reveal which mode an app really uses; the app
 declares it in `report_data`, so it is as trustworthy as the measured code.
 Prefer `ephemeral` unless restarts without re-registration matter more.
 
-### Verification (`PhalaAdapter.attest`, `pnpm attest:phala`)
+### Verification (`PhalaAdapter.attest`, `pnpm umbra:attest:phala`)
 
 1. The app's vendor label matches the adapter's mode.
 2. The key-binding signature verifies under the issuer key.
@@ -183,20 +183,20 @@ availability and freshness of collateral (its contents are Intel-signed).
 ### Running it
 
 ```sh
-pnpm dstack-sim:fetch          # official simulator v0.5.3 into .umbra/dstack-simulator (SHA-256 pinned)
-pnpm test:adapters             # adapter tests against the in-repo mock guest agent
-pnpm test:dstack-sim           # the same tests against the official simulator binary
+pnpm umbra:dstack-sim:fetch          # official simulator v0.5.3 into .umbra/dstack-simulator (SHA-256 pinned)
+pnpm umbra:test:adapters             # adapter tests against the in-repo mock guest agent
+pnpm umbra:test:dstack-sim           # the same tests against the official simulator binary
 
 # by hand
 (cd .umbra/dstack-simulator && ./dstack-simulator) &
-DSTACK_SIMULATOR_ENDPOINT=$PWD/.umbra/dstack-simulator/dstack.sock pnpm enclave:dstack   # :4230
-pnpm attest:phala --url http://127.0.0.1:4230 --tag credit --simulator
+DSTACK_SIMULATOR_ENDPOINT=$PWD/.umbra/dstack-simulator/dstack.sock pnpm umbra:enclave:dstack   # :4230
+pnpm umbra:attest:phala --url http://127.0.0.1:4230 --tag credit --simulator
 # relay: UMBRA_ENCLAVES=...,sim-phala=http://127.0.0.1:4230
 ```
 
 On real hardware (never done): deploy the app as a dstack CVM without
 `DSTACK_SIMULATOR_ENDPOINT`, set `UMBRA_ENCLAVES=phala=https://<app url>`, and
-have each admin signer run `pnpm attest:phala --url https://<app url> --tag <tag>`
+have each admin signer run `pnpm umbra:attest:phala --url https://<app url> --tag <tag>`
 before signing the registration. No Phala API key is used by the adapter: it
 talks to the app and to a PCCS. An account is needed to deploy.
 
@@ -253,15 +253,15 @@ of the hardware attestation is the Acurast chain's runtime and validators, not
 Intel-signed collateral that anyone can re-check offline. The link from
 attested processor to deployment key is, as far as was confirmed, the
 processor's own on-chain statement. And the device is in someone's hands
-(`docs/threat-model.md` §3.3). Registering an Acurast measurement means
+(`docs/THREAT-MODEL.md` §3.3). Registering an Acurast measurement means
 trusting Acurast's chain and its attestation policy.
 
 ### Running it
 
 ```sh
-pnpm test:adapters                                   # includes the mailbox round trip
+pnpm umbra:test:adapters                                   # includes the mailbox round trip
 # by hand: relay with UMBRA_ENCLAVES=...,sim-acurast=127.0.0.1:4240, then
-pnpm enclave:acurast-mock --mailbox http://127.0.0.1:4240
+pnpm umbra:enclave:acurast-mock --mailbox http://127.0.0.1:4240
 ```
 
 `mock-acurast.ts` provides a `_STD_` with the documented shapes and a software

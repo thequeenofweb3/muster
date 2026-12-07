@@ -80,4 +80,4 @@ Muster's milestone evidence is the content hash of the delivered artifact, and t
 
 ## Consequences
 
-The contract interface grows (one TaskBoard parameter, three entry points, four errors, new fields), and every existing call keeps working. TaskBoard, BidRegistry, CoalitionEscrow and ReputationBridge change, and they are already the planned audit targets. Testnet deployments are fresh, so no storage migration is needed. Muster now depends on the verifier's honesty and liveness for attested tasks only. `docs/threat-model.md` section 7 lists what that adds.
+The contract interface grows (one TaskBoard parameter, three entry points, four errors, new fields), and every existing call keeps working. TaskBoard, BidRegistry, CoalitionEscrow and ReputationBridge change, and they are already the planned audit targets. Testnet deployments are fresh, so no storage migration is needed. Muster now depends on the verifier's honesty and liveness for attested tasks only. `docs/THREAT-MODEL.md` section 7 lists what that adds.

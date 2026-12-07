@@ -3,7 +3,7 @@
  * relay. For when the relay is down or its pauser key is unavailable.
  *
  *   UMBRA_PAUSER_SIGNER_SECRET=S... UMBRA_FEE_SECRET=S... \
- *     pnpm revoke --measurement <hex> --reason cve_2025_xxxx
+ *     pnpm umbra:revoke --measurement <hex> --reason cve_2025_xxxx
  *
  * UMBRA_PAUSER_SIGNER_SECRET is any one signer of the pauser account (or the
  * pauser account's own key, if it is a plain account). UMBRA_FEE_SECRET is any
@@ -20,7 +20,7 @@ const { values } = parseArgs({ options: { measurement: { type: "string" }, reaso
 const signerSecret = process.env.UMBRA_PAUSER_SIGNER_SECRET;
 const verifierId = process.env.UMBRA_VERIFIER_ID;
 if (!values.measurement || !signerSecret || !verifierId) {
-  throw new Error("usage: UMBRA_PAUSER_SIGNER_SECRET=S... UMBRA_VERIFIER_ID=C... pnpm revoke --measurement <hex> [--reason <text>]");
+  throw new Error("usage: UMBRA_PAUSER_SIGNER_SECRET=S... UMBRA_VERIFIER_ID=C... pnpm umbra:revoke --measurement <hex> [--reason <text>]");
 }
 tuneNetworking();
 const signer = Keypair.fromSecret(signerSecret);

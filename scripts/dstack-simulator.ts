@@ -1,10 +1,10 @@
 /**
  * Fetch the official dstack simulator (Dstack-TEE/dstack release v0.5.3,
  * x86_64 Linux, static musl build) into `.umbra/dstack-simulator/`, for
- * `pnpm test:dstack-sim`.
+ * `pnpm umbra:test:dstack-sim`.
  *
- *   pnpm dstack-sim:fetch
- *   UMBRA_DSTACK_SIMULATOR_TGZ=/path/to/tarball pnpm dstack-sim:fetch   # use a copy already on disk
+ *   pnpm umbra:dstack-sim:fetch
+ *   UMBRA_DSTACK_SIMULATOR_TGZ=/path/to/tarball pnpm umbra:dstack-sim:fetch   # use a copy already on disk
  *
  * The simulator is a guest agent that serves a canned TDX quote. It is not a
  * TEE. The tarball is checked against the SHA-256 recorded when this script
