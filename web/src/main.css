@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+@import 'tailwindcss';
+@import './styles/kit/tailwind-theme.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+ * Muster's accent. Muster is not one of the 22 projects in the kit's accent
+ * registry, so this block is derived the same way (design/scripts/oklch.mjs
+ * fitChroma at the registry's L and chroma targets) at hue 345, a free slot
+ * in the contracts-and-payments family between WCT (339) and EXG (350).
+ * Measured: light accent 6.32:1 and dark accent 8.15:1 on the surface; 5.58:1
+ * and 6.97:1 on their washes; ink-inverse on the fills 6.32:1 and 8.64:1.
+ */
+[data-project='muster'] { --sik-a-l: #954074; --sik-a-d: #e394c1; --sik-aw-l: #ffe9f4; --sik-aw-d: #331b29; }
+
+html { scroll-padding-top: calc(var(--sik-header-h) + 1rem); }
+
+/* Screen-reader-only text is absolutely positioned: without a positioned
+   ancestor it escapes a horizontal scroll container and widens the page. */
+.overflow-x-auto { position: relative; }

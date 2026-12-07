@@ -38,6 +38,8 @@ services/
                          proposals, webhooks, revocation monitor
   enclave-sim/           SIMULATED enclave process
   enclave-app/           the app meant to run in a partner TEE (dstack, Acurast), with mocks
+web/                     the console: a static page over muster-run-export/v1 (recorded,
+                         live from GET /v1/export, or a file)
 scripts/                 Umbra's own deploy, e2e, drill, admin and revoke tools; check.sh
 docs/                    this documentation; evidence/ holds recorded runs
 ```
@@ -233,6 +235,13 @@ t=<timestamp>,v1=HMAC(secret, "<timestamp>.<body>")`, the same format the Umbra 
 `sha256=` form for one release.
 
 SEP-10 details: [PROTOCOL.md §M6](PROTOCOL.md#m6-sep-10-authentication).
+
+**Console** (`web/`). A static Vite and React page on the kit design system. It reads only
+`muster-run-export/v1` documents: the recorded runs bundled from `docs/evidence/`, a live API's
+`GET /v1/export` polled every 5 s (the API sends `Access-Control-Allow-Origin: *` on every
+response), or a file. Timelines are derived in the browser with the same topic-based event
+selection as the server's read model, so a recorded run and a live one render through the same
+code. Details: [web/README.md](../web/README.md).
 
 **Selection rule engine** (`packages/engine/src/selection.ts`). `price_only`,
 `price_reputation_weighted` (effective price = `price / (1 + weight * reputation / 100)`,

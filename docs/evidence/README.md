@@ -7,6 +7,7 @@ Recorded runs. Logs are redacted to relative paths and contain no secret keys. E
 | Directory | What |
 |---|---|
 | [e2e/](e2e/) | 2026-12-07: `pnpm e2e`, all three scenarios side by side (`summary-2026-12-07.json`, one log and report per scenario, the console log) |
+| [console/](console/) | 2026-12-07: screenshots of the console replaying the two read-API exports (light and dark, 1440 px and 375 px) |
 | [read-api/](read-api/) | 2026-12-07: `pnpm e2e` with the console read API checked live; the two run exports (`*-export-2026-12-07.json`) the console replays. That run took 30.3 min, over the 30-minute limit, because of a testnet network outage mid-run |
 | [attested/](attested/) | 2026-12-07: the single deployment on testnet and its on-chain read-back; check suite logs for the attested agent |
 | [merge/](merge/) | 2026-11-28 to 2026-12-05: the two original test runs and check suites, before and after the repositories were merged |

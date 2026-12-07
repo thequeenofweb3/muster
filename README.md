@@ -56,6 +56,7 @@ pnpm build:contracts    # wasm into target/wasm32v1-none/release/
 pnpm deploy:testnet     # Muster + the attestation verifier, one set of role accounts, into .muster/
 pnpm deploy:verify      # read the wiring back from testnet
 pnpm e2e                # every testnet scenario side by side, under 30 minutes
+pnpm web:dev            # the console on :4373, replaying the latest recorded run
 ```
 
 `pnpm e2e` runs three scenarios in parallel, each with its own fresh deployment, and fails if
@@ -108,5 +109,6 @@ do that for their own agents.
 | [docs/adr/](docs/adr/) | ADR-0001 (one repository), ADR-0002 (attested bidding and delivery) |
 | [docs/umbra/README.md](docs/umbra/README.md), [docs/tee-adapters.md](docs/tee-adapters.md), [docs/incident-response.md](docs/incident-response.md) | the attestation relay, its TEE adapters, and the revocation runbook |
 | [docs/GATES.md](docs/GATES.md) | the claims and actions that stay blocked until a condition is met |
+| [web/README.md](web/README.md) | the console: job board, timelines, agents, verifier; recorded, live or from a file |
 | [docs/evidence/](docs/evidence/README.md) | recorded runs, with every transaction hash |
 | [MILESTONES.md](MILESTONES.md), [MIGRATION.md](MIGRATION.md) | the roadmap, and how the two original repositories were merged |

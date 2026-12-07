@@ -23,6 +23,9 @@ else
   echo "== TypeScript: Postgres tests skipped (set TEST_DATABASE_URL to an empty database)"
 fi
 
+echo "== Web console: typecheck and static build"
+pnpm -s web:build > /dev/null
+
 echo "== Rust: format"
 cargo fmt --all -- --check
 

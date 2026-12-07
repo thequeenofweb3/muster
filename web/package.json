@@ -1,0 +1,33 @@
+{
+  "name": "@muster/web",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Muster console: the task board, coalition timelines, agent profiles and the attestation verifier registry, from a live Muster API or a recorded testnet run.",
+  "scripts": {
+    "runs": "node scripts/copy-runs.ts",
+    "dev": "node scripts/copy-runs.ts && vite",
+    "build": "node scripts/copy-runs.ts && tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview --port 4373",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@phosphor-icons/react": "2.1.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  },
+  "engines": { "node": ">=22.18" }
+}

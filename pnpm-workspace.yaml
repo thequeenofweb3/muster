@@ -1,3 +1,10 @@
 packages:
   - "packages/*"
   - "services/*"
+  - "web"
+
+# The console's Tailwind toolchain, pinned to the versions the kit's other
+# consoles resolve (@tailwindcss/node 4.3.5 with these two).
+overrides:
+  enhanced-resolve: 5.26.1
+  tapable: 2.3.3
