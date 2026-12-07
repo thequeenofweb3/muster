@@ -26,7 +26,7 @@ A gate blocks a claim or an action until its condition is met. Agents must not w
 
 ## Project status (2026-11-28)
 
-- G-TEE: **closed**. All enclaves are simulated (`sim-alpha`, `sim-beta`) or mocked (the Phala dstack simulator, the Acurast mock); no hardware quote has been verified (MILESTONES.md Part 2, P2).
-- G-VALUE: **closed**. Testnet only; no mainnet deployment is planned before an audit (P5) and the user's written approval (P6).
-- G-NOVELTY: a dated prior-art search exists in `research_notes/Muster market analysis/` (2026-11-27); `docs/PRIOR-ART.md` follows in M11. Until then, no "first" claims.
+- G-TEE: **closed**. All enclaves are simulated (`sim-alpha`, `sim-beta`) or mocked (the Phala dstack simulator, the Acurast mock); no hardware quote has been verified ([ROADMAP.md](ROADMAP.md), P2).
+- G-VALUE: **closed**. Testnet only; no mainnet deployment is planned before an audit (P5) and the user's written approval (P6), both in [ROADMAP.md](ROADMAP.md).
+- G-NOVELTY: a dated prior-art search is in [PRIOR-ART.md](PRIOR-ART.md) (2026-12-07). No "first" claims.
 - G-OUTREACH: drafts only; the user sends.

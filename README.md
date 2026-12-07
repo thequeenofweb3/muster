@@ -17,6 +17,10 @@ registered code signed the result, not hardware isolation.
 
 **Testnet only. Unaudited. Do not deploy to mainnet.** Licensed Apache-2.0.
 
+**See it:** the [console](https://thequeenofweb3.github.io/muster/) replays a recorded testnet run,
+with every figure linked to its transaction; [docs/DEMO.md](docs/DEMO.md) is a five-minute
+walkthrough. [![check](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml/badge.svg)](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml)
+
 ## What is real and what is simulated
 
 The one table for the whole project. Other documents link here.
@@ -112,4 +116,6 @@ do that for their own agents.
 | [docs/DEMO.md](docs/DEMO.md) | the five-minute walkthrough of a recorded testnet run, and a 2-minute video |
 | [web/README.md](web/README.md) | the console: job board, timelines, agents, verifier; recorded, live or from a file |
 | [docs/evidence/](docs/evidence/README.md) | recorded runs, with every transaction hash |
-| [MILESTONES.md](MILESTONES.md), [MIGRATION.md](MIGRATION.md) | the roadmap, and how the two original repositories were merged |
+| [docs/ROADMAP.md](docs/ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) | what comes next, and what each release contains |
+| [PITCH.md](PITCH.md) | the project in one page, for people deciding whether to back or use it |
+| [MIGRATION.md](MIGRATION.md) | how the two original repositories were merged |

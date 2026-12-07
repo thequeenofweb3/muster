@@ -15,7 +15,7 @@ G-VALUE opens ([GATES.md](GATES.md)): an audit, a value cap and written approval
 | Risk | Today | What would reduce it |
 |---|---|---|
 | A contract bug loses or locks escrowed funds | 8 named invariants, adversarial and property suites, three testnet runs that assert every balance; no external audit | audit of CoalitionEscrow, BidRegistry and the attestation gates (the named audit targets); a value cap at launch |
-| The attestation layer is trusted for more than it proves | every attestation comes from a simulated enclave; docs, API (`simulated: true`) and artifacts say so | a real TEE behind the existing adapter interface (roadmap P2), with hardware evidence checked before each measurement is registered |
+| The attestation layer is trusted for more than it proves | every attestation comes from a simulated enclave; docs, API (`simulated: true`) and artifacts say so | a real TEE behind the existing adapter interface ([roadmap](ROADMAP.md) P2), with hardware evidence checked before each measurement is registered |
 | Verifier liveness: no relay submits quotes | agents of an attested task cannot bid or deliver; money returns through the non-delivery dispute | anyone may run a relay; agents can submit their own quotes |
 | Soroban resource limits and fees rise | measured costs in [TESTING.md](TESTING.md); the gates add about 25-30% CPU to two calls | re-measure on each protocol upgrade; per-subtask limits already exist (`max_bids`) |
 | Testnet behaviour differs from mainnet (RPC lag, contention) | SDK retries and re-reads; same-ledger contention designed out for bids | a mainnet pilot with a value cap |

@@ -12,3 +12,15 @@ test_snapshots/
 *.log
 target-wasm/
 !docs/evidence/**/*.log
+
+# Market and engineering research: private until the user decides to publish
+research_notes/
+
+# Local planning and agent rules, kept out of git
+CLAUDE.md
+AGENTS.md
+ENGINEERING.md
+MILESTONES.md
+.claude/
+.cursor/
+.codex/
