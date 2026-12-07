@@ -42,7 +42,7 @@ NOTE: demo registration timelock of 60s; production uses 172800s (48h).
    sim-phala: Umbra enclave app on the official dstack simulator binary (v0.5.3)
     | [DSTACK SIMULATOR sim-phala | no confidentiality] workload credit: using the public demo parameters from the repository
     | [DSTACK SIMULATOR sim-phala | no confidentiality] workload arb: using the public demo parameters from the repository
-    | Using simulator endpoint: ../umbra/.umbra/dstack-simulator/dstack.sock
+    | Using simulator endpoint: ~/Desktop/blockchain/stellar/unexplored/umbra/.umbra/dstack-simulator/dstack.sock
     | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload credit: using the public demo parameters from the repository
     | [SIMULATED ENCLAVE sim-beta | no confidentiality] workload arb: using the public demo parameters from the repository
     | [DSTACK SIMULATOR sim-phala | no confidentiality] listening on http://127.0.0.1:4230 (issuer key source: ephemeral)

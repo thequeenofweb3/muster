@@ -1,0 +1,22 @@
+[deploy] funding deployment accounts with friendbot
+[deploy] admin GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF is a 2-of-3 account, master key weight 0 (already configured)
+[deploy] arbiter GDP2GF6ZAT6FQIFE3GHTQFEXHCKLQVLQR26D5GROFDIUKGPOBZGHBA57 is a 2-of-3 account, master key weight 0 (already configured)
+[deploy] pauser GAINJ46SEILNTVVSFLER3WFP5KDRS7XCTEU3L3KQUS4GOJ7MNY3R4JIT is a 1-of-2 account, master key weight 0 (tx 4e9397f7819be1b0eeeae3cf7d99fba2ff65d88b733e1f8e6175212e7b00a158)
+[deploy] SAC for MUSDC already deployed at CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK
+[deploy] Stellar 8004 validation registry is live (version 0.1.0); wiring the ReputationBridge to it
+[deploy] task_board: CBHWFPDDHYUL6235PJ3JMR4SD6OYDTBQYOWAATK3WY7FRYI7L5Q5FOFA (36612 bytes, tx d0ea168b5667a52f228c099e72bfc8dde313305276e00fd7e8387f2362f6c4d0)
+[deploy] reputation_bridge: CBQF22WRQ25UTRZO2IKPHWMDZ2KWUQ6TUAOZLY5KFQDTUP54T76E45GS (21480 bytes, tx 151521e43b3cac3e5047c01122a482ac92cd9e784d19285900e01d6435dd5508)
+[deploy] bid_registry: CCBBQNG643JA7PSPGMIJDMOCWH57JRCFUCO2YW4Z6LKXMP6QQDIQL4GU (34847 bytes, tx bf46493bc8763ceae2d8bff06dbc56336b5a6b1084b7674732aa5988510392ce)
+[deploy] coalition_escrow: CCH5CY5723TFUQPQ2NZI2LNTWQMH4PYUG3I6KQEKQE5MPVQ7HW5Q3MNE (57698 bytes, tx 3a060b0f5012d87b127df44445e0c1b2bb9b35e53c9f9f4563025bab9d10b46b)
+[deploy] coalition_lifecycle: CBKBGQNW4MRMZXPDXTJ5UG7UWGLTBV4TNGJDYNQPPBQPJUQESDWDAHTT (20916 bytes, tx 920560cb4727ff4d222781e0a5c3907b920ffdd1824be1c9efe69b3d5cd6d065)
+[deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
+[deploy] attestation_verifier: CD7VDMYBXMG3SRDCX5PQDZXHSRJWV7TVR5YSBFLPTUWQR5JDFSX4QKEI (22613 bytes, tx eeb5a8a8efacd6dd84a4e8e6d64851206759f9124d9d5ff70edf47bfa8f0fb57)
+[deploy] verifier: registered workload "reason" (freshness 600s, disclosed; tx db837409cbfce248f01d757e206fdd2af9ea55cd436dcb9a1566d8dd4e7e4b27)
+[deploy] TaskBoard: proposed verifier = CD7VDMYBXMG3SRDCX5PQDZXHSRJWV7TVR5YSBFLPTUWQR5JDFSX4QKEI; applying after the 60s timelock (tx 1d0adabf56b14d3e2703d42441582fe32e9892e9607fe4d9878914f686d7bc2f)
+[deploy] TaskBoard: verifier applied (tx 8d3ae2bb1e742322f4366354208b6e2625a31b5dd4898ffd67346f55a49345bf)
+[deploy] credit_pool: CD6VBETQVI3KFI7IUNF3BXM5CR6OXXG5NWISYYRSZZHNL7PEZCQDNOBE (12658 bytes, tx 368bc49d563019ed7ba48881b6a14bf05c4afadedc6cdde0a144bbc8de3a5cd4)
+[deploy] signal_settlement: CACVWQWUGJKLVSHEELTRD2NNUXVI4IJB5EYZRTLLSWA6OKKVW7EIGFOM (6597 bytes, tx d5f5d57f76ed3902f09f905e9d5441abdd82c3522d3ba6cb9b626b094884b6aa)
+[deploy] Umbra examples deployed; their workloads (credit, arb) are not registered: register them with `pnpm umbra:admin` to use them
+[deploy] wrote .muster/deployment.json
+[deploy] wrote .muster/relay.env (mode 0600): start the relay with `node --env-file=.muster/relay.env services/relay/src/main.ts`
+deploy exit 0

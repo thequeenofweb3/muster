@@ -64,8 +64,8 @@ services/
 scripts/
   deploy.ts               deploy to testnet with throwaway accounts and multisig admin / pauser accounts
   e2e.ts                  end-to-end run; `--only-drill` for the incident drill
-  admin.ts                `pnpm admin`: draft, sign and submit admin calls for the multisig admin
-  revoke.ts               `pnpm revoke`: revoke as one pauser signer, without the relay
+  admin.ts                `pnpm umbra:admin`: draft, sign and submit admin calls for the multisig admin
+  revoke.ts               `pnpm umbra:revoke`: revoke as one pauser signer, without the relay
   attest-phala.ts         `pnpm attest:phala`: verify a dstack app's TDX evidence before signing a registration
   dstack-simulator.ts     `pnpm dstack-sim:fetch`: fetch the official dstack simulator
   lib/drill.ts            the incident drill
@@ -123,13 +123,13 @@ pnpm test:adapters      # partner adapter tests only (mock dstack guest agent, m
 pnpm dstack-sim:fetch   # optional: official dstack simulator v0.5.3 into .umbra/ (8 MB, x86_64 Linux)
 pnpm test:dstack-sim    # the adapter tests against that simulator binary
 
-pnpm e2e                # full run against testnet, about 15-25 minutes
+pnpm umbra:e2e          # full run against testnet, about 15-25 minutes
 pnpm drill              # deploy + the incident drill only
 ```
 
 TypeScript runs directly on Node 24 (type stripping); there is no build step.
 
-### What `pnpm e2e` does
+### What `pnpm umbra:e2e` does
 
 Each run creates ten throwaway accounts funded by friendbot, turns two of them
 into the multisig admin (2-of-3) and pauser (1-of-2) accounts, builds the
@@ -169,7 +169,7 @@ the in-repo mock on 4231), the relay (4200, with its Acurast mailbox on
    (which signs as one of the two pauser signers), shows its new quotes
    rejected and its old attestations no longer usable downstream, shows the
    other issuer unaffected, closes the incident, then revokes another
-   measurement with `pnpm revoke` as the other pauser signer and waits for the
+   measurement with `pnpm umbra:revoke` as the other pauser signer and waits for the
    relay's monitor to notice;
 9. checks that all five webhook types arrived with valid HMAC signatures.
 
@@ -179,26 +179,27 @@ code is non-zero if any step fails.
 ### Running the pieces by hand
 
 ```sh
-pnpm deploy:testnet            # deploys, writes .umbra/testnet.json and .env
-pnpm enclave:alpha             # SIMULATED enclave on :4210
-pnpm enclave:beta              # SIMULATED enclave on :4211
-node --env-file=.env services/relay/src/main.ts
+pnpm umbra:deploy:testnet      # Umbra alone: writes .umbra/testnet.json and .umbra/relay.env
+                               # (or `pnpm deploy:testnet` for Muster + the verifier: .muster/relay.env)
+pnpm umbra:enclave:alpha       # SIMULATED enclave on :4210
+pnpm umbra:enclave:beta        # SIMULATED enclave on :4211
+node --env-file=.umbra/relay.env services/relay/src/main.ts
 ```
 
-Then use the API below with the tokens from `.env`. Admin calls need two of
+Then use the API below with the tokens from `.umbra/relay.env`. Admin calls need two of
 the three admin signers (`docs/protocol.md` §6):
 
 ```sh
-pnpm admin propose register-workload --tag credit --vendor sim-alpha --window 300 --disclosure disclosed
-pnpm admin sign <id> --demo-signer 0      # on testnet; otherwise UMBRA_SIGNER_SECRET=S... pnpm admin sign <id>
-pnpm admin sign <id> --demo-signer 1
-pnpm admin submit <id>
-pnpm admin propose register-measurement --tag credit --vendor sim-alpha   # then sign twice and submit
+pnpm umbra:admin propose register-workload --tag credit --vendor sim-alpha --window 300 --disclosure disclosed
+pnpm umbra:admin sign <id> --demo-signer 0      # on testnet; otherwise UMBRA_SIGNER_SECRET=S... pnpm umbra:admin sign <id>
+pnpm umbra:admin sign <id> --demo-signer 1
+pnpm umbra:admin submit <id>
+pnpm umbra:admin propose register-measurement --tag credit --vendor sim-alpha   # then sign twice and submit
 ```
 
-`pnpm admin` and `pnpm revoke` were exercised through the same library calls
-and HTTP endpoints by `pnpm e2e` (`pnpm revoke` itself is run by the drill);
-the `pnpm admin` command line was not run as part of any automated test.
+`pnpm umbra:admin` and `pnpm umbra:revoke` were exercised through the same library calls
+and HTTP endpoints by `pnpm umbra:e2e` (`pnpm umbra:revoke` itself is run by the drill);
+the `pnpm umbra:admin` command line was not run as part of any automated test.
 
 ## The demo timelock
 
@@ -206,8 +207,8 @@ The PRD requires a 48 h timelock on `register_measurement`. In the contract it
 is a constructor argument, `timelock_s`, stored once with no setter, and the
 contract cannot be upgraded. `PRODUCTION_TIMELOCK_S = 172800`.
 
-**The testnet demo does not use 48 h.** `pnpm e2e` deploys with 60 s and
-`pnpm deploy:testnet` with 30 s (override either with `UMBRA_TIMELOCK_S`).
+**The testnet demo does not use 48 h.** `pnpm umbra:e2e` deploys with 60 s and
+`pnpm umbra:deploy:testnet` with 30 s (override either with `UMBRA_TIMELOCK_S`).
 A timelock that short protects nothing; it exists so the demo can show the
 mechanism. Anyone can read a deployment's value with `config()`. The contract
 tests run against the 48 h value.
@@ -234,7 +235,7 @@ Multisig proof from that run (admin account `GA3UUUK556XNWBMX36Y7BSRFVPG72XG4JD7
 | `register_measurement` with **1 of 3** signatures, **failed on-chain** | `b770143315052ddf863b48a143410835382ed544a901a21e58f62b01c28d6102` |
 | The same proposal with **2 of 3** signatures, succeeded | `dc3ecf51b022f9b802660df1985e966ea0bf8691e8ff3ebebc2f08275197790c` |
 | Revocation by the relay as one pauser signer | `098d9a785f605a48edac073afa782283826f08be74167c4795fed6436571af04` |
-| Revocation by `pnpm revoke` as the other pauser signer | `b6344871f8dec21fa9a93359551a5ec8a307f538c9294461a3bec3a4eb5f440d` |
+| Revocation by `pnpm umbra:revoke` as the other pauser signer | `b6344871f8dec21fa9a93359551a5ec8a307f538c9294461a3bec3a4eb5f440d` |
 | `verify` of a quote from the enclave app on the dstack simulator (`sim-phala`) | `0478e835183a0707913e49f69f3ba3e560d8b7dbcc03746eefd151cc331fa76e` |
 | `verify` of a quote from the deployment script under the mock Acurast runtime (`sim-acurast`) | `35d1a7b2cf6f3fed3854dcbd9b9c7c4107535169813bdc3b20ce73e94bd77475` |
 

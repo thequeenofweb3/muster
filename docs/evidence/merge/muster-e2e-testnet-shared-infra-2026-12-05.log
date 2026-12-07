@@ -14,7 +14,7 @@ started 2026-12-05T22:51:14Z
 [deploy] coalition_escrow: CCTKJTV6KE2PQDQSFIQM2OMN2XF3FXTJ5O6B3CJV4DOHCLKWJZ2SIMF4 (53290 bytes, tx 72e0fd03ef64d717cd4c5d0cd25f96c3c47a3d7851f3a50f6102c557f3ae2afc)
 [deploy] coalition_lifecycle: CAJXUNKH3FFSIYYLO7ZY7WVWRJGX5KF7EGOBODON6GX5DYUSS4ZIRZQD (19986 bytes, tx 9a5ef3d64bdd2be9f870d75b95b82befc875b542b7405005ad7c82e845de8578)
 [deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
-[deploy] wrote ./.muster/deployment.json
+[deploy] wrote .muster/deployment.json
 22:53:00 [e2e] creating and funding the participants (friendbot + trustlines + test asset)
 22:54:32 [e2e] starting balances: requester=5000 scraper-a=20 scraper-b=20 reasoner=20 formatter=20 ghost=20 escrow=0 bid_registry=0
 [muster-api] listening on http://127.0.0.1:4310 (pglite, network testnet)
@@ -373,4 +373,4 @@ balance changes (MUSDC):
   escrow               0
   bid_registry         0
 
-124/124 checks passed. Report: ./.muster/e2e-report.json
+124/124 checks passed. Report: .muster/e2e-report.json

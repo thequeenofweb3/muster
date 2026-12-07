@@ -8,7 +8,8 @@
  * UMBRA_PAUSER_SIGNER_SECRET is any one signer of the pauser account (or the
  * pauser account's own key, if it is a plain account). UMBRA_FEE_SECRET is any
  * funded account that pays the fee; it defaults to the signer itself.
- * UMBRA_VERIFIER_ID and UMBRA_RPC_URL are read from the environment (.env).
+ * UMBRA_VERIFIER_ID and UMBRA_RPC_URL are read from the environment (`pnpm umbra:revoke` loads
+ * `.muster/relay.env`, or `.umbra/relay.env` for an Umbra-only deployment).
  */
 import { parseArgs } from "node:util";
 import { Keypair, Networks } from "@stellar/stellar-sdk";

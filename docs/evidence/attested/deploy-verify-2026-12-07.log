@@ -1,0 +1,45 @@
+{
+  "taskBoardVerifierParam": {
+    "kind": "addr",
+    "value": "CD7VDMYBXMG3SRDCX5PQDZXHSRJWV7TVR5YSBFLPTUWQR5JDFSX4QKEI"
+  },
+  "verifierMatches": true,
+  "verifierAdminIsMusterAdmin": true,
+  "verifierPauserIsMusterPauser": true,
+  "verifierConfig": {
+    "admin": "GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF",
+    "pauser": "GAINJ46SEILNTVVSFLER3WFP5KDRS7XCTEU3L3KQUS4GOJ7MNY3R4JIT",
+    "timelock_s": "60"
+  },
+  "workloads": {
+    "reason": {
+      "disclosure": 0,
+      "freshness_window_s": "600"
+    }
+  },
+  "roles": {
+    "admin": {
+      "threshold": 2,
+      "signers": [
+        "GDP2EJTB6O22NCXDJB5VNOJ6JOFO5KSMPT3SU7ZLHSAWGRA2FFU5GJ2Z",
+        "GCNANR3NBLD65RNYCZVZE4AKKA2DG6NQX6JZZA3G5UELLN5MTHIOFNBR",
+        "GCZNWCXXSTPMOICAA2INK7OBFSBRYPRSQLEYX6IG6JZ2IS36KSPLROJV"
+      ]
+    },
+    "arbiter": {
+      "threshold": 2,
+      "signers": [
+        "GA7MHW2JC4CCYNK5ARNIVYWXZT3VTRB2R4RY6JK4V7EGS5JVJESILN3I",
+        "GA35SI6N52A2C2S2LIARSRD2DN3PN55EP6IY2L3BERHVRZWJHCG4AURV",
+        "GD5EHVHO4LNBC3DGS22BBXE6KEKKGV24N3ZA2XAUNWPCTGKX2CJI62SG"
+      ]
+    },
+    "pauser": {
+      "threshold": 1,
+      "signers": [
+        "GDCJ5IRQXYKP55RDJM3LKFO5PYJFNZZ4U42XIVMKMHZWLQZTMQ4LSWOC",
+        "GBMGTUGRWKTXF5PG2EHGK4TU3U7R5Q4M2Z742WEJ7MAC5YFFN7F2ZCP6"
+      ]
+    }
+  }
+}

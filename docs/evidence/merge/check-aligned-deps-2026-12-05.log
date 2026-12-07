@@ -381,8 +381,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 == Rust: Wasm build
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/task-board/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling muster-common v0.1.0 (./contracts/common)
-   Compiling muster-task-board v0.1.0 (./contracts/task-board)
+   Compiling muster-common v0.1.0 (contracts/common)
+   Compiling muster-task-board v0.1.0 (contracts/task-board)
     Finished `release` profile [optimized] target(s) in 6.61s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/muster_task_board.wasm (32900 bytes)
@@ -413,7 +413,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/bid-registry/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling muster-bid-registry v0.1.0 (./contracts/bid-registry)
+   Compiling muster-bid-registry v0.1.0 (contracts/bid-registry)
     Finished `release` profile [optimized] target(s) in 2.69s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/muster_bid_registry.wasm (33039 bytes)
@@ -438,7 +438,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/coalition-escrow/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling muster-coalition-escrow v0.1.0 (./contracts/coalition-escrow)
+   Compiling muster-coalition-escrow v0.1.0 (contracts/coalition-escrow)
     Finished `release` profile [optimized] target(s) in 3.87s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/muster_coalition_escrow.wasm (53290 bytes)
@@ -472,7 +472,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/coalition-lifecycle/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling muster-coalition-lifecycle v0.1.0 (./contracts/coalition-lifecycle)
+   Compiling muster-coalition-lifecycle v0.1.0 (contracts/coalition-lifecycle)
     Finished `release` profile [optimized] target(s) in 2.10s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/muster_coalition_lifecycle.wasm (19986 bytes)
@@ -490,7 +490,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/reputation-bridge/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling muster-reputation-bridge v0.1.0 (./contracts/reputation-bridge)
+   Compiling muster-reputation-bridge v0.1.0 (contracts/reputation-bridge)
     Finished `release` profile [optimized] target(s) in 2.22s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/muster_reputation_bridge.wasm (19698 bytes)
@@ -517,8 +517,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/attestation-verifier/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling verifier-interface v0.1.0 (./contracts/verifier-interface)
-   Compiling attestation-verifier v0.1.0 (./contracts/attestation-verifier)
+   Compiling verifier-interface v0.1.0 (contracts/verifier-interface)
+   Compiling attestation-verifier v0.1.0 (contracts/attestation-verifier)
     Finished `release` profile [optimized] target(s) in 3.33s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/attestation_verifier.wasm (22613 bytes)
@@ -545,7 +545,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/credit-pool/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling credit-pool v0.1.0 (./contracts/credit-pool)
+   Compiling credit-pool v0.1.0 (contracts/credit-pool)
     Finished `release` profile [optimized] target(s) in 1.90s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/credit_pool.wasm (12658 bytes)
@@ -563,7 +563,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✅ Build Complete
 
 ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=~/.cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 cargo rustc --manifest-path=contracts/signal-settlement/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
-   Compiling signal-settlement v0.1.0 (./contracts/signal-settlement)
+   Compiling signal-settlement v0.1.0 (contracts/signal-settlement)
     Finished `release` profile [optimized] target(s) in 1.53s
 ℹ️  Build Summary:
     Wasm File: target/wasm32v1-none/release/signal_settlement.wasm (6597 bytes)

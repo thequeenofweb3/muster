@@ -188,9 +188,26 @@ export interface Deployment {
   /** Account that uploaded and instantiated the contracts; holds no role. */
   deployer?: string;
   /** Signer sets of the roles that are classic multisig accounts. */
-  multisig?: { admin?: RoleSigners; arbiter?: RoleSigners };
+  multisig?: { admin?: RoleSigners; arbiter?: RoleSigners; pauser?: RoleSigners };
   /** Umbra AttestationVerifier the TaskBoard's `verifier` parameter points at, if wired. */
   verifier?: string;
+  /**
+   * The Umbra side of the deployment: the verifier (governed by the same
+   * admin and pauser accounts), its registration timelock, the account that
+   * submits quotes, the workloads registered at deployment and, if deployed,
+   * Umbra's example contracts. Enclaves are simulated.
+   */
+  umbra?: {
+    verifier: string;
+    timelockS: number;
+    demoTimelock: boolean;
+    relay: string;
+    workloads: string[];
+    simulatedEnclaves: true;
+    creditPool?: string;
+    signalSettlement?: string;
+    nativeToken?: string;
+  };
   /** Stellar 8004 registries the bridge is wired to, if any. */
   stellar8004?: { identityRegistry: string; validationRegistry: string; reputationRegistry?: string };
   /** Ledger the contracts were deployed at: where an indexer starts. */
