@@ -109,6 +109,7 @@ do that for their own agents.
 | [docs/adr/](docs/adr/) | ADR-0001 (one repository), ADR-0002 (attested bidding and delivery) |
 | [docs/umbra/README.md](docs/umbra/README.md), [docs/tee-adapters.md](docs/tee-adapters.md), [docs/incident-response.md](docs/incident-response.md) | the attestation relay, its TEE adapters, and the revocation runbook |
 | [docs/GATES.md](docs/GATES.md) | the claims and actions that stay blocked until a condition is met |
+| [docs/DEMO.md](docs/DEMO.md) | the five-minute walkthrough of a recorded testnet run, and a 2-minute video |
 | [web/README.md](web/README.md) | the console: job board, timelines, agents, verifier; recorded, live or from a file |
 | [docs/evidence/](docs/evidence/README.md) | recorded runs, with every transaction hash |
 | [MILESTONES.md](MILESTONES.md), [MIGRATION.md](MIGRATION.md) | the roadmap, and how the two original repositories were merged |

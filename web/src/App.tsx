@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useMemo, useState } from 'react';
-import { Kanban, Scales, ShieldCheck, SquaresFour, UsersThree, WarningCircle } from '@phosphor-icons/react';
+import { Kanban, PlayCircle, Scales, ShieldCheck, SquaresFour, UsersThree, WarningCircle } from '@phosphor-icons/react';
 import { provenanceFor, RunProvider, SimulatedEnclave } from './components/run.tsx';
 import { SourcePicker } from './components/SourcePicker.tsx';
 import { formatTime } from './lib/format.ts';
@@ -11,6 +11,7 @@ import { Board } from './views/Board.tsx';
 import { Disputes } from './views/Disputes.tsx';
 import { Job } from './views/Job.tsx';
 import { Overview } from './views/Overview.tsx';
+import { Replay } from './views/Replay.tsx';
 import { Verifier } from './views/Verifier.tsx';
 import { AppShell, Button, EmptyState, GateBadge, GateNotice, Skeleton, type NavItem } from './ui/kit';
 
@@ -34,6 +35,7 @@ const NAV: Array<Omit<NavItem, 'active'> & { section: string }> = [
   { label: 'Agents', href: '#/agents', section: 'agents', icon: <UsersThree /> },
   { label: 'Verifier', href: '#/verifier', section: 'verifier', icon: <ShieldCheck /> },
   { label: 'Disputes', href: '#/disputes', section: 'disputes', icon: <Scales /> },
+  { label: 'Replay', href: '#/replay', section: 'replay', icon: <PlayCircle /> },
 ];
 
 function LoadingView() {
@@ -88,6 +90,7 @@ export function App() {
     else if (head === 'agents') view = <Agents />;
     else if (head === 'verifier') view = <Verifier />;
     else if (head === 'disputes') view = <Disputes />;
+    else if (head === 'replay') view = <Replay key={src.choice.kind === 'recorded' ? (src.choice.id ?? 'recorded') : src.choice.kind} initialStep={id} />;
     else
       view = (
         <EmptyState title="Nothing at this address">

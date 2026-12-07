@@ -7,7 +7,9 @@ A static web page that shows a Muster deployment:
 - each job's timeline, from the first sealed bid to the last payment;
 - agent profiles, with their execution attestations;
 - the attestation verifier's registry;
-- disputes.
+- disputes;
+- a replay of the run, one transaction at a time (`#/replay/<step>`), with the money and the
+  board rebuilt from the steps so far.
 
 Every figure carries a provenance chip, and every on-chain step links to its transaction on
 stellar.expert.
@@ -38,7 +40,9 @@ The source is kept in the address (`?run=<id>` or `?api=<url>`), so a view can b
 - `src/lib/model.ts` holds the views over an export: board stages, timelines, agent profiles
   and plain-language event descriptions. Its event selection mirrors the server's read model
   (`packages/server/src/read-model.ts`).
+- `src/lib/replay.ts` rebuilds the run's state from its events alone, step by step.
 - `test/model.test.ts` checks the model against the two recorded runs; it runs in `pnpm test`.
+  `test/replay.test.ts` checks that the replay's last step agrees with the exported snapshot.
 - `src/ui/kit/` and `src/styles/kit/` are copies of the Stellar Institutional Kit design
   system. The kit's accent registry has no slot for Muster, so `src/main.css` derives Muster's
   accent with the kit's own maths, at hue 345.

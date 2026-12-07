@@ -53,6 +53,12 @@ export function Overview() {
                 Follow a job
               </a>
             )}
+            <a
+              href="#/replay"
+              className="inline-flex h-8 items-center rounded-sm px-3 text-sm font-medium text-ink-2 transition-colors duration-[120ms] ease-settle hover:bg-sunken hover:text-ink active:translate-y-px"
+            >
+              Replay the run
+            </a>
           </>
         }
         figure={{

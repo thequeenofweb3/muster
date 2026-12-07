@@ -26,7 +26,7 @@ import { describe, PHASES } from '../lib/model.ts';
 import { cn } from '../ui/kit';
 import { Address, SimulatedEnclave, TxLink, useRun } from './run.tsx';
 
-const PHASE_ICON: Record<string, ReactNode> = {
+export const PHASE_ICON: Record<string, ReactNode> = {
   post: <Megaphone />,
   bidding: <LockKey />,
   reveal: <Eye />,
@@ -41,7 +41,7 @@ const PHASE_ICON: Record<string, ReactNode> = {
   registry: <ListChecks />,
   admin: <ArrowsClockwise />,
 };
-const phaseTitle = (id: string) => PHASES.find((p) => p.id === id)?.title ?? id;
+export const phaseTitle = (id: string) => PHASES.find((p) => p.id === id)?.title ?? id;
 
 /** Consecutive events of the same phase, so the reader sees the job's stages. */
 function groups(events: ChainEvent[]): Array<{ phase: string; events: ChainEvent[] }> {
