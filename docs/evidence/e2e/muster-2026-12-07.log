@@ -1,0 +1,377 @@
+[deploy] funding deployment accounts with friendbot
+[deploy] admin GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF is a 2-of-3 account, master key weight 0 (already configured)
+[deploy] arbiter GDP2GF6ZAT6FQIFE3GHTQFEXHCKLQVLQR26D5GROFDIUKGPOBZGHBA57 is a 2-of-3 account, master key weight 0 (already configured)
+[deploy] pauser GAINJ46SEILNTVVSFLER3WFP5KDRS7XCTEU3L3KQUS4GOJ7MNY3R4JIT is a 1-of-2 account, master key weight 0 (already configured)
+[deploy] SAC for MUSDC already deployed at CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK
+[deploy] Stellar 8004 validation registry is live (version 0.1.0); wiring the ReputationBridge to it
+[deploy] task_board: CBYTKUSQIXMC4TJS3PTW4L4CYWYVL7LTORNFZ3JJHI63B7ABXB4TC3DM (36612 bytes, tx b3c397c201d2c850a1856ca12d47f90430b24be13e07093854c578ec29fc5214)
+[deploy] reputation_bridge: CBPHU47ISY3PMCR3XCCCXHS5L55YYCEWXTUMQIN6J5XQDBYXFR6BUXVE (21480 bytes, tx 048cfa2b5e45b5fa5f294772d01affc8f5178e202358045fad2b25a3043a544d)
+[deploy] bid_registry: CDYHBRUEBALSAITJGCJVCI72KRRLZIBMKRAOJLZHZSCQX7PQYZNSUKUZ (34847 bytes, tx 24a6bc334049e9e8479d3c6110f804d051f0ab05491538075dfcc8a5bc677284)
+[deploy] coalition_escrow: CD4PXNTPKFESOYWH2ZFA4WT45HVNYXMYWQOUY67M3JZFYIV6JOLHG664 (57698 bytes, tx 737d117bb81a04ef6463b60cb8d76c2f8560afdc9b33a635defd2c9fee7d053c)
+[deploy] coalition_lifecycle: CANLQEYJWEDIVAQXJTV6QUBC6XVSKFLJHEPNZ5PTD7SUQQFQ5KEOZLOQ (20916 bytes, tx 8f590f17fdcf446278cf98cf7dc5f36e56df04312535a0656d138523371eeea5)
+[deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
+[deploy] attestation_verifier: CDZ57S6TRJZKLQPZGB44FCDGWCGBTSMLTJ3EULKQ7RVTRFYPWBRZQ2RV (22613 bytes, tx 351ee7fccca0eb7d5657ff2ecdeb0f5785b8ce9f263fefb5623330f2c2818278)
+[deploy] verifier: registered workload "reason" (freshness 600s, disclosed; tx b2d42296298a23c58f7ad12ea4030f0705f54d863267a34cc4da8a254c41e386)
+[deploy] TaskBoard: proposed verifier = CDZ57S6TRJZKLQPZGB44FCDGWCGBTSMLTJ3EULKQ7RVTRFYPWBRZQ2RV; applying after the 60s timelock (tx 9bfd28cf8e73ba4e09b985990dd31380b49a33bd2cdf63ab22822eaaec8ceb27)
+[deploy] TaskBoard: verifier applied (tx ac533464acb74fb3e5986cf767da39d3c68386167bcaf1cef9ff7730d980a6c6)
+[deploy] wrote .muster/deployment.json
+[deploy] wrote .muster/relay.env (mode 0600): start the relay with `node --env-file=.muster/relay.env services/relay/src/main.ts`
+16:28:40 [e2e] creating and funding the participants (friendbot + trustlines + test asset)
+16:30:23 [e2e] starting balances: requester=5000 scraper-a=20 scraper-b=20 reasoner=20 formatter=20 ghost=20 escrow=0 bid_registry=0
+[muster-api] listening on http://127.0.0.1:4310 (pglite, network testnet)
+16:30:36 [e2e] webhook registered for 6 event types
+16:30:36 [e2e] PASS  API rejects unauthenticated state-changing calls  (expected 401, got 401)
+16:30:36 [e2e] PASS  SEP-10 stellar.toml advertises WEB_AUTH_ENDPOINT and SIGNING_KEY
+16:30:37 [e2e] PASS  SEP-10 one of three arbiter signers cannot authenticate the arbiter account  (400 Muster API 400: invalid challenge: signers with weight 1 do not meet threshold 2")
+16:30:38 [e2e] PASS  SEP-10 the arbiter account's own key (weight 0) cannot authenticate it  (400 Muster API 400: invalid challenge: None of the given signers match the transaction signatures)
+16:30:38 [e2e] PASS  SEP-10 two arbiter signers authenticate the arbiter account  (expected token issued, got token issued)
+16:30:39 [e2e] PASS  SEP-10 an account that does not exist yet authenticates with its master key  (expected token issued, got token issued)
+16:30:39 [e2e] --- scenario M: admin parameter change by a 2-of-3 multisig admin
+16:30:44 [e2e] admin multisig: propose_param refused with 1 of 3 signatures (propose_param failed: rejected by the network: txBadAuth); accepted with 2 (tx e4d6579e0d36b01db6f398d81835273dfa92cc59e034826b61e4af8b7d24cefa)
+16:30:44 [e2e] PASS  M the admin account is 2-of-3 with a dead master key  (expected [{"low":2,"med":2,"high":2},[0,1,1,1]], got [{"low":2,"med":2,"high":2},[0,1,1,1]])
+16:30:44 [e2e] PASS  M propose_param with one admin signature is refused by the network  (propose_param failed: rejected by the network: txBadAuth)
+16:30:44 [e2e] PASS  M nothing was queued by the refused proposal  (expected null, got null)
+16:30:44 [e2e] PASS  M propose_param with two admin signatures is accepted  (tx e4d6579e0d36b01db6f398d81835273dfa92cc59e034826b61e4af8b7d24cefa)
+16:30:45 [e2e] PASS  M the change is queued behind the timelock, not applied  (expected 60/50, got 60/50)
+16:30:46 [e2e] PASS  M applying before the timelock is rejected  (apply_param failed: TimelockNotElapsed (contract error #7))
+16:30:46 [e2e] --- scenario 0: five sealed bids simulated against the same state and submitted at once; then cancel
+16:31:05 [e2e] PASS  S0 all five concurrently submitted commitments succeeded without a retry  (expected 5, got 5)
+16:31:05 [e2e] PASS  S0 at least two of them landed in the same ledger  (5 in one ledger; ledgers 6127483)
+16:31:05 [e2e] PASS  S0 the registry lists five bids  (expected 5, got 5)
+16:31:06 [e2e] PASS  S0 bid ids are the deterministic per-bidder ids  (expected 12067264961327490531,12227840642892856853,140638654301003787,1940159283280758061,1943102610184646948, got 12067264961327490531,12227840642892856853,140638654301003787,1940159283280758061,1943102610184646948)
+16:31:15 [e2e] PASS  S0 cancelling returned all five bonds  (expected 5, got 5)
+16:31:15 [e2e] PASS  S0 bid registry holds nothing after the cancelled task  (expected 0, got 0)
+16:31:15 [e2e] --- scenario 1: full sealed-bid flow, price-only selection, Shapley precommitted split
+16:31:25 [scraper-b] online as GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, skill "scrape", asking 110
+16:31:25 [formatter] online as GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B, skill "format", asking 60
+16:31:25 [scraper-a] online as GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B, skill "scrape", asking 100
+16:31:25 [reasoner] online as GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ, skill "reason", asking 220
+16:31:25 [reasoner] reasoning engine: deterministic template (ANTHROPIC_API_KEY is not set; no LLM is involved)
+16:31:26 [ghost] online as GBZ7Z342CDECAGIRVYRRWPCMVM6DROOUXQQQCYQXJCJHK7TJPAFYIQYQ, skill "format", asking 40
+16:31:29 [lead] posted task 2 "scenario-1" with bounty 1000, selection rule price_only (enforced on-chain at award) (tx 063784601d19f9bdff1840f1deb20cbee3bf0845b4f030ace14ed48aa05e4758)
+16:31:31 [lead] waiting 120s for the bid window to close
+16:31:35 [ghost] task 2: committed sealed bid #13822698450797270147 on "format" (tx 5a87f7a0527fa2f8296c6252cbb2f80c441dc70ad1b8d7761f695be711108c92)
+16:31:35 [reasoner] Stellar 8004: registered as agent #297 (tx 739380d278ef5a94d8b2a0d00142feb8cdd4b8eb3d4a70c28d0ece9445509671) and linked it on the bridge (tx 69185785c15b5df7aaa46b8c92b5fb6d71eedd382368d83a05b63906e337feba)
+16:31:35 [formatter] task 2: committed sealed bid #7033197266472739487 on "format" (tx 6ac33ef16f85222be36a3f0f7abe8e20848287519491bcd6cc16375497083281)
+16:31:35 [scraper-b] task 2: committed sealed bid #8336650858417790796 on "scrape" (tx eb6a6c27f48bae3f6b4317b19e735d08ab8f09667db1df6ce047144d56244c7e)
+16:31:39 [scraper-a] Stellar 8004: registered as agent #298 (tx 86e0437e65240689b220d9a85d278566c6fa46d0c62f707b8b8f1e21b36aa468) and linked it on the bridge (tx c5d3b36aabd729f1b7b4ed0e61ecd60fff10cd4b5e60df615e8e5d6843afc09e)
+16:31:40 [reasoner] task 2: committed sealed bid #4775610561842713388 on "reason" (tx 3c948a2ffc1d6dcb8ca8e5bdbe15e9ddcffaef7c141b6fd72253dca752e84d80)
+16:31:44 [scraper-a] task 2: committed sealed bid #12554308719045500021 on "scrape" (tx a68cb2b9279607a63086884e86a0ef2182826ef038b962b4a78439a25938db1b)
+16:31:47 [lead] waiting 105s for the bid window to close
+16:32:03 [lead] waiting 90s for the bid window to close
+16:32:20 [lead] waiting 75s for the bid window to close
+16:32:37 [lead] waiting 55s for the bid window to close
+16:32:53 [lead] waiting 40s for the bid window to close
+16:33:09 [lead] waiting 25s for the bid window to close
+16:33:25 [lead] waiting 5s for the bid window to close
+16:33:34 [reasoner] task 2: revealed bid #4775610561842713388 at 220 (tx a276ceefa875b069252390ae6b1a69fae4f38b9092e2ce4256d3de3b25eb2228)
+16:33:35 [scraper-a] task 2: revealed bid #12554308719045500021 at 100 (tx 04dc79a9b5df46fe20fb0e98b943e9f88681595349da8afa9654ffa79c7cc6ef)
+16:33:35 [scraper-b] task 2: revealed bid #8336650858417790796 at 110 (tx 043e8ebf0adb8650217b08849547683b4fb57f9fe68a2e6189fe4318f4908fcf)
+16:33:40 [lead] closed bidding (tx 450b93c2926c405c23d288718d93a1afe3d329c3d2d05bb6e8d9f85a2597e5e8)
+16:33:40 [formatter] task 2: revealed bid #7033197266472739487 at 60 (tx 4a10446d0c90cf1fc0b386e8e03ab05d6d6c323086b709349aa5332767b8418b)
+16:33:40 [lead] waiting 80s for the reveal window to close
+16:33:56 [lead] waiting 65s for the reveal window to close
+16:34:12 [lead] waiting 50s for the reveal window to close
+16:34:28 [lead] waiting 35s for the reveal window to close
+16:34:51 [lead] waiting 10s for the reveal window to close
+16:35:02 [ghost] task 2: bid #13822698450797270147 was not revealed; its bond is forfeit
+16:35:10 [lead] swept 1 unrevealed bid(s); their bonds are forfeit to the requester (tx 4cf316b550a22fa3bc4411c6f821617341a1e893eb8c28629f2f9f1f488af56b)
+16:35:12 [lead] tried to award "scrape" to bid 8336650858417790796 against the committed rule: Muster API 422: award failed: RuleViolation (contract error #34)
+16:35:20 [lead] rule price_only: "scrape" -> GAA5KAXN... at 100 (reputation 0)
+16:35:20 [lead] rule price_only: "reason" -> GDIX7RNC... at 220 (reputation 0)
+16:35:20 [lead] rule price_only: "format" -> GAWK34YR... at 60 (reputation 0)
+16:35:20 [lead] awarded task 2 for 380 (tx 777deb232f349e680b7e3d28f4ec02d9c3ddbb188d72f5dfa241fa02d765744d)
+16:35:21 [scraper-b] task 2: lost at 110; lowering asking price to 88
+16:35:22 [formatter] task 2: won "format" at 60
+16:35:23 [reasoner] task 2: won "reason" at 220
+16:35:23 [scraper-a] task 2: won "scrape" at 100
+16:35:25 [lead] funded coalition 1 with 380, split shapley_precommit: 5167bps=196.346, 3667bps=139.346, 1166bps=44.308 (tx 1bb3da8df0509828ef7046fa260f41c531df9077135f57d55c2237f2c722bb20)
+16:35:25 [lead] coalition 1 is forming: member(s) of subtask 1, 2 were committed less than they bid and must accept
+16:35:30 [reasoner] coalition 1: accepted 139.346 for "reason" although I bid 220 (tx 6f03d7818138590afee9cdadc96c5c26a4ece876cfe9c8bb0bfdcf6b6f9341d6)
+16:35:34 [formatter] coalition 1: accepted 44.308 for "format" although I bid 60 (tx 3eed730c8f50e04610cd6fffa7df259810ec6fa5e181de9929be90ecafaa20ab)
+16:35:40 [reasoner] coalition 1: filed Stellar 8004 validation request naming the bridge as validator (tx dc4add760916c3b08487ef23a4fc7a7735cb827f1411b62aca582110876822be)
+16:35:55 [scraper-a] coalition 1: filed Stellar 8004 validation request naming the bridge as validator (tx f3808eb0e4c05ccfeb9b5b9b32e04457493af0dae91ee5689dee00f11ea0e303)
+16:36:00 [scraper-a] coalition 1: delivered "scrape" (artifact e21e1e0b0886..., tx ba29e946eb5118e0a17614a520ef01abde873b31bd4e82716da301a94f9c40e3)
+16:36:05 [reasoner] coalition 1: delivered "reason" (artifact 769a928ee563..., tx 2862a8ed117bc8a4b3c87d97cc584425f41f939466ae603fd39d23d327183c34)
+16:36:10 [formatter] coalition 1: delivered "format" (artifact cacdd8da05c7..., tx bbb6a61ada7facb2c3d9fba50514c95cf709488dcce2ec1356b3bda3fe911b49)
+16:36:15 [lead] confirmed milestone 0: 196.346 paid to GAA5KAXN... (tx 5326cabd76f354597dde7dcab5b7af44a21bf3bf4f749d78e4c71c3fed3de2de)
+16:36:25 [lead] confirmed milestone 1: 139.346 paid to GDIX7RNC... (tx a3d120bca6caed15ec2deaa2e4ad0a99fc3cd1be76a2c0ccca9e8d246417e50b)
+16:36:30 [lead] confirmed milestone 2: 44.308 paid to GAWK34YR... (tx 55d258dd17aafdec32c3823d9bcfc86b84c3eee81b4f2bcfec5a1ef19b3c3738)
+16:36:35 [lead] dissolved coalition 1 (tx 5a818986d2f92d8474edea5f2fc27ca865836a6384750e2e9d42574c1231beed)
+16:36:36 [e2e] PASS  S1 the task committed on-chain to price_only  (expected price_only, got price_only)
+16:36:36 [e2e] PASS  S1 awarding a non-winner under the committed rule is rejected by the contract (RuleViolation)  (bids 8336650858417790796,4775610561842713388,7033197266472739487: Muster API 422: award failed: RuleViolation (contract error #34))
+16:36:36 [e2e] PASS  S1 the losing bid the requester tried to award was scraper-b's  (expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24)
+16:36:36 [e2e] PASS  S1 awarded bids = the contract's own rule_winners = the engine's selection  (expected 12554308719045500021,4775610561842713388,7033197266472739487, got 12554308719045500021,4775610561842713388,7033197266472739487)
+16:36:36 [e2e] PASS  S1 engine and contract agree  (expected 12554308719045500021,4775610561842713388,7033197266472739487, got 12554308719045500021,4775610561842713388,7033197266472739487)
+16:36:36 [e2e] PASS  S1 the Shapley split committed "reason" and "format" to less than their bids  (expected shapley_precommit:1+2:accepted, got shapley_precommit:1+2:accepted)
+16:36:36 [e2e] PASS  S1 both members accepted on-chain before the coalition formed  (funded 1796661324, formed 1796661334)
+16:36:36 [e2e] PASS  S1 accepted amounts are below the bids, and are exactly what was paid  (196.346/100 139.346/220 44.308/60)
+16:36:36 [e2e] PASS  S1 two split_accepted events, the second forming the coalition  (expected false,true, got false,true)
+16:36:36 [e2e] PASS  S1 the reasoner's artifact declares its engine (deterministic: ANTHROPIC_API_KEY not set)  (expected deterministic, got deterministic)
+16:36:36 [e2e] PASS  S1 five sealed bids were committed  (expected 5, got 5)
+16:36:36 [e2e] PASS  S1 cheapest scraper (scraper-a) won "scrape"  (expected GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B, got GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B)
+16:36:36 [e2e] PASS  S1 losing bidder (scraper-b) was rejected  (expected rejected, got rejected)
+16:36:36 [e2e] PASS  S1 non-revealing bidder is void  (expected void, got void)
+16:36:36 [e2e] PASS  S1 non-revealing bidder bond no longer held  (expected 0, got 0)
+16:36:36 [e2e] PASS  S1 one unrevealed bid swept  (expected 1, got 1)
+16:36:36 [e2e] PASS  S1 escrow funded with the sum of accepted bids  (expected 3800000000, got 3800000000)
+16:36:36 [e2e] PASS  S1 split method is shapley_precommit  (expected shapley_precommit, got shapley_precommit)
+16:36:36 [e2e] PASS  S1 on-chain split commitment = hash of the declared characteristic function  (expected 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d, got 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d)
+16:36:36 [e2e] PASS  S1 committed shares = Shapley shares  (expected 5167/3667/1166, got 5167/3667/1166)
+16:36:36 [e2e] PASS  S1 shares sum to 10000 bps  (expected 10000, got 10000)
+16:36:36 [e2e] PASS  S1 all members paid  (expected paid,paid,paid, got paid,paid,paid)
+16:36:36 [e2e] PASS  S1 paid amounts sum to funded amount  (expected 3800000000, got 3800000000)
+16:36:36 [e2e] PASS  S1 coalition dissolved  (expected dissolved, got dissolved)
+16:36:37 [e2e] PASS  S1 task complete  (expected complete, got complete)
+16:36:37 [e2e] PASS  S1 scraper-a reputation after one delivery  (expected 20, got 20)
+16:36:37 [e2e] --- scenario 2: reputation-weighted selection, requester silent on "reason" -> auto-release
+16:36:45 [lead] posted task 3 "scenario-2" with bounty 1000, selection rule price_reputation_weighted (enforced on-chain at award) (tx 4c35304a53769b074307b4d0c8d7772a811c7dca6f6119b182cef6f2930570f1)
+16:36:46 [lead] waiting 120s for the bid window to close
+16:36:50 [scraper-a] task 3: committed sealed bid #14668997869422717357 on "scrape" (tx 047a0e2caeb348336cf71e1d014df62c8e56d0848d6a7012ebb61979ce4b6998)
+16:36:50 [scraper-b] task 3: committed sealed bid #11350722617026287339 on "scrape" (tx a30de979858943968aece0a3c2f452299c02704c90b18a370bbdf4ae217dbf96)
+16:36:50 [reasoner] task 3: committed sealed bid #3813230840799107004 on "reason" (tx f9d08bc51e80c311caf354587adb3ffb9bcbdf5db603926f3eba60b65e5f4fd6)
+16:36:50 [formatter] task 3: committed sealed bid #2409582211977528874 on "format" (tx 516bc0024450d7ea831e2b868edc5dd398ca92c46080d514b433432d028a9223)
+16:37:02 [lead] waiting 105s for the bid window to close
+16:37:19 [lead] waiting 90s for the bid window to close
+16:37:35 [lead] waiting 70s for the bid window to close
+16:37:51 [lead] waiting 55s for the bid window to close
+16:38:07 [lead] waiting 40s for the bid window to close
+16:38:24 [lead] waiting 25s for the bid window to close
+16:38:40 [lead] waiting 5s for the bid window to close
+16:38:50 [formatter] task 3: revealed bid #2409582211977528874 at 60 (tx 8a058d21b135d2e33feee9923be4c744d749ecdfe4971d775ac400e5186d9c7d)
+16:38:51 [scraper-b] task 3: revealed bid #11350722617026287339 at 88 (tx 984ed6cf68c81dc8f34d4a0793e2626ae88441715f7c4981b598ea2483235e9b)
+16:38:51 [scraper-a] task 3: revealed bid #14668997869422717357 at 100 (tx f994cd3b2e86ead9a3b08b150f45a54bd3d438cad223d34b7f3599eb892ad476)
+16:38:54 [lead] closed bidding (tx 866c0f9b06cfdaf35f10a3deb00c107cc980d5b98bc1b14a9fda3289a5f53659)
+16:38:55 [lead] waiting 80s for the reveal window to close
+16:38:55 [reasoner] task 3: revealed bid #3813230840799107004 at 220 (tx e6c75fada926a050710abbc0ade9258f8e809bd8f7c830c472cb1fe3f00ee684)
+16:39:11 [lead] waiting 65s for the reveal window to close
+16:39:27 [lead] waiting 50s for the reveal window to close
+16:39:44 [lead] waiting 35s for the reveal window to close
+16:40:05 [lead] waiting 10s for the reveal window to close
+16:40:25 [formatter] task 3: won "format" at 60
+16:40:25 [lead] rule price_reputation_weighted: "scrape" -> GAA5KAXN... at 100 (reputation 20)
+16:40:25 [lead] rule price_reputation_weighted: "reason" -> GDIX7RNC... at 220 (reputation 20)
+16:40:25 [lead] rule price_reputation_weighted: "format" -> GAWK34YR... at 60 (reputation 20)
+16:40:25 [lead] awarded task 3 for 380 (tx f2464ba3589103d8a9af4072725537f8d84074a138f36a9f48b853bf8e0d213b)
+16:40:26 [scraper-b] task 3: lost at 88; lowering asking price to 70.4
+16:40:26 [reasoner] task 3: won "reason" at 220
+16:40:26 [scraper-a] task 3: won "scrape" at 100
+16:40:30 [lead] funded coalition 2 with 380, split proportional_to_bid: 2631bps=100, 5789bps=220, 1580bps=60 (tx 5e47cbae56e56f2b6d9851ed17fb324e48f941e752f5c30d57f5d50a96207e09)
+16:40:35 [reasoner] coalition 2: filed Stellar 8004 validation request naming the bridge as validator (tx 833926a19b862d27753d004c2f45903d36c2e66c31397b6d3bb8397566b35687)
+16:40:45 [scraper-a] coalition 2: filed Stellar 8004 validation request naming the bridge as validator (tx ae8b4dc260e3a6c1eb0aee3aab0dc282be7e7344445e1e096e0c9fb40fe109b1)
+16:40:55 [scraper-a] coalition 2: delivered "scrape" (artifact 99c6009e09fc..., tx fdb3c1ae654151388023a8cd88ec88d5a00364066a4a61f8f8248d27066a5c4a)
+16:40:59 [reasoner] coalition 2: delivered "reason" (artifact f9d4466e8737..., tx 557cfda3988158bb594d3bdb85fa58d7f539162980f1b9f84ae1ae31eceb0da0)
+16:41:05 [formatter] coalition 2: delivered "format" (artifact f74311467df2..., tx 29ce35d7acda1a02cb57268854485cb3d5b8d7397d6c40fd310fddad0174a3ed)
+16:41:19 [lead] confirmed milestone 0: 100 paid to GAA5KAXN... (tx db20d8c3dd597db9f6c77672d673aab8bebf5c6f4314ca3e299b5beff3b333dc)
+16:41:30 [lead] confirmed milestone 2: 60 paid to GAWK34YR... (tx 95379c50e3c4a11f4a87be8ea6ef2009d4f994c411783b4bbe52dc86c8628887)
+16:41:34 [reasoner] coalition 2: requester silent, auto-released 220 to myself (tx b229b7a28284b8387729c05723a28004abd477354495cc336159733d5847342c)
+16:41:40 [lead] dissolved coalition 2 (tx c2a4db404af32f30f6652fd8cce90be50305fb7af7766a6b2ce9d3a38a44b3ca)
+16:41:40 [e2e] PASS  S2 the task committed on-chain to price_reputation_weighted, weight 1.00  (expected {"kind":"price_reputation_weighted","weightHundredths":100}, got {"kind":"price_reputation_weighted","weightHundredths":100})
+16:41:41 [e2e] PASS  S2 awarded bids = the contract's own rule_winners  (expected 14668997869422717357,3813230840799107004,2409582211977528874, got 14668997869422717357,3813230840799107004,2409582211977528874)
+16:41:41 [e2e] PASS  S2 a proportional split needs nobody's further consent  (expected not_needed, got not_needed)
+16:41:41 [e2e] PASS  S2 price-only would have picked the cheaper newcomer (scraper-b)  (expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24)
+16:41:41 [e2e] PASS  S2 reputation-weighted rule picked the veteran (scraper-a)  (expected GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B, got GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B)
+16:41:41 [e2e] PASS  S2 reputation changed the outcome versus price-only
+16:41:41 [e2e] PASS  S2 split method is proportional_to_bid  (expected proportional_to_bid, got proportional_to_bid)
+16:41:41 [e2e] PASS  S2 every member is paid exactly its bid  (expected 1000000000,2200000000,600000000, got 1000000000,2200000000,600000000)
+16:41:41 [e2e] PASS  S2 requester never confirmed "reason"
+16:41:41 [e2e] PASS  S2 "reason" was paid by auto_release  (expected true, got true)
+16:41:41 [e2e] PASS  S2 coalition dissolved  (expected dissolved, got dissolved)
+16:41:41 [e2e] --- scenario 3: manual selection, flat split declined then proportional, dispute on "format", 2-of-3 arbiter
+16:41:50 [lead] posted task 4 "scenario-3" with bounty 1000, selection rule manual (NOT verified on-chain) (tx 90b51e5fb94769c06484f044c414d0c371d86871177fd3ca3bafeb63d97ce0fc)
+16:41:51 [lead] waiting 120s for the bid window to close
+16:41:55 [scraper-a] task 4: committed sealed bid #1939664933150991166 on "scrape" (tx 810355dd64c1e4455dfce60bb2fc26dfaec1543222ca90ed65fdf4509bbecff6)
+16:41:59 [reasoner] task 4: committed sealed bid #9871324539524997002 on "reason" (tx 0b2ab6d57c8348c79f91e0c1600dc0996da59f82256e9d6b1cb91c56767798f8)
+16:42:00 [formatter] task 4: committed sealed bid #15619141729013923526 on "format" (tx 49ff9d88e6289d0b6f5d14c952ccf9d74418efc0bf461b0a27f62bac5c2d7bfe)
+16:42:00 [scraper-b] task 4: committed sealed bid #9966475894674870081 on "scrape" (tx ef50df55e5ef74d1968a3dce563245aafd788cc85733a287b7906e72e1692831)
+16:42:07 [lead] waiting 105s for the bid window to close
+16:42:23 [lead] waiting 90s for the bid window to close
+16:42:39 [lead] waiting 75s for the bid window to close
+16:42:55 [lead] waiting 55s for the bid window to close
+16:43:12 [lead] waiting 40s for the bid window to close
+16:43:28 [lead] waiting 25s for the bid window to close
+16:43:44 [lead] waiting 10s for the bid window to close
+16:43:55 [formatter] task 4: revealed bid #15619141729013923526 at 60 (tx 281711e0be970802d1af81d26118a2edf10afe72fff1097bdb538f5c90463ecc)
+16:43:55 [scraper-b] task 4: revealed bid #9966475894674870081 at 70.4 (tx cbe024f65a8ed14403808be2354c38879985c58eca3c3a1999d96088fb006f44)
+16:43:55 [scraper-a] task 4: revealed bid #1939664933150991166 at 100 (tx 9d3343993073330b4384ceccc77a5dedbcf2a8a724d91acfca69c219cdbdd233)
+16:43:56 [reasoner] task 4: revealed bid #9871324539524997002 at 220 (tx cec5efb0d38162291815176ac97e94003dee7eafdf8a1c58c63f252c4bb426fd)
+16:43:59 [lead] closed bidding (tx 7bd22b51d86b67ba394b9c21888736d8e7da980812f867d8dfe0deb28ab96bf7)
+16:44:00 [lead] waiting 80s for the reveal window to close
+16:44:16 [lead] waiting 65s for the reveal window to close
+16:44:32 [lead] waiting 50s for the reveal window to close
+16:44:49 [lead] waiting 35s for the reveal window to close
+16:45:10 [lead] waiting 10s for the reveal window to close
+16:45:30 [reasoner] task 4: won "reason" at 220
+16:45:30 [lead] rule manual: "scrape" -> GCNIA4YJ... at 70.4 (reputation 0)
+16:45:30 [lead] rule manual: "reason" -> GDIX7RNC... at 220 (reputation 40)
+16:45:30 [lead] rule manual: "format" -> GAWK34YR... at 60 (reputation 40)
+16:45:30 [lead] awarded task 4 for 350.4 (tx 5ebd767be22f42f20d3384661a0fb15b9fe40e889ca1995fe378260ea172fa77)
+16:45:31 [scraper-a] task 4: lost at 100
+16:45:33 [formatter] task 4: won "format" at 60
+16:45:33 [scraper-b] task 4: won "scrape" at 70.4
+16:45:35 [lead] funded coalition 3 with 350.4, split flat: 3334bps=116.82336, 3333bps=116.78832, 3333bps=116.78832 (tx 1c1326acbdb57f8bcce64cf04bf709ba4d483fbdffe86d11e719194d206a6c42)
+16:45:35 [lead] coalition 3 is forming: member(s) of subtask 1 were committed less than they bid and must accept
+16:45:39 [reasoner] coalition 3: declined 116.78832 for "reason", too far below my bid of 220; the requester is refunded (tx 7a4d54197d548dde7d6b1c648c34de6568a9e528af1be506a1da93508bbe8672)
+16:45:43 [lead] coalition 3 did not form (declined); the deposit was returned. Funding again, paying every member its bid
+16:45:50 [lead] funded coalition 4 with 350.4, split proportional_to_bid: 2009bps=70.4, 6278bps=220, 1713bps=60 (tx 3411cb4296ef028d6c9ce4d48e7a4b6fe3e1ff1c36a5ae4dadf46434ce3a2650)
+16:46:00 [reasoner] coalition 4: filed Stellar 8004 validation request naming the bridge as validator (tx 046185da6c158b0583bf954abf0a34d15929a0faacd01f079146d43f3731c23b)
+16:46:05 [scraper-b] coalition 4: delivered "scrape" (artifact e499d1da95c1..., tx 603a4f88b8d6639bea0d44da6d7befd28caa662900e44a1fcdfe9213aa595758)
+16:46:10 [reasoner] coalition 4: delivered "reason" (artifact ec82cfe5babf..., tx 71145de855a9d924accf0c0146e62ccfcf327c1f3297a10297c68821f3e39ddc)
+16:46:10 [lead] confirmed milestone 0: 70.4 paid to GCNIA4YJ... (tx d3087b2984074e9b29f6d5f6070b1e57018e2e1125c1af44139386b877780f6e)
+16:46:19 [lead] confirmed milestone 1: 220 paid to GDIX7RNC... (tx 77853e65729b0041a76003dd3117feab6a7b5669e007a694702099751c1f45a2)
+16:46:20 [formatter] coalition 4: delivered "format" (artifact 059254ff4d0c..., tx ce34cac1ddc3f3de6f311b21f8858909cc0a1cd9af5ee13345317468ed666016)
+16:46:30 [lead] disputed milestone 2 with bond 6: dispute 1 (tx f32acb4ca25d9eefb26ca8ec77a4327ca8ff131856dfa98a5d7755fb76499c3e)
+16:46:32 [e2e] arbiter saw dispute 1 on coalition 4 (via webhook)
+16:46:32 [e2e] PASS  S3 other members were paid while the dispute was open  (expected paid,paid,disputed, got paid,paid,disputed)
+16:46:32 [e2e] PASS  S3 exactly one dispute open  (expected 1, got 1)
+16:46:32 [e2e] PASS  S3 coalition status is disputed  (expected disputed, got disputed)
+16:46:33 [e2e] PASS  S3 escrow holds exactly the frozen share plus the bond  (expected 660000000, got 660000000)
+16:46:40 [e2e] arbiter multisig: resolve_dispute refused with 1 of 3 signatures (resolve_dispute failed: rejected by the network: txBadAuth); accepted with 2 (tx 8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285)
+16:46:40 [e2e] PASS  S3 the arbiter account is 2-of-3 with a dead master key  (expected [{"low":2,"med":2,"high":2},[0,1,1,1]], got [{"low":2,"med":2,"high":2},[0,1,1,1]])
+16:46:40 [e2e] PASS  S3 resolve_dispute with one of three arbiter signatures is refused by the network  (resolve_dispute failed: rejected by the network: txBadAuth)
+16:46:40 [e2e] PASS  S3 the dispute is still open after the refused ruling  (expected open, got open)
+16:46:40 [e2e] PASS  S3 resolve_dispute with two arbiter signatures is accepted  (tx 8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285)
+16:46:40 [e2e] arbiter resolved dispute 1: 60% to the member, 40% back to the requester (tx 8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285)
+16:46:45 [lead] dissolved coalition 4 (tx 5f293037a3f66c0f80aa169e74ca97f1bf56952122f55bf45961a9f41900c6b1)
+16:46:46 [e2e] PASS  S3 the task is labelled manual: its selection is not verified on-chain  (expected manual, got manual)
+16:46:46 [e2e] PASS  S3 the API says so too  (expected {"rule":"manual","weight_hundredths":null,"verified_on_chain":false}, got {"rule":"manual","weight_hundredths":null,"verified_on_chain":false})
+16:46:46 [e2e] PASS  S3 manual rule awarded "scrape" to scraper-b  (expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24)
+16:46:46 [e2e] PASS  S3 funding attempts: flat declined, then proportional  (expected flat:1:declined proportional_to_bid::not_needed, got flat:1:declined proportional_to_bid::not_needed)
+16:46:46 [e2e] PASS  S3 it was the reasoner that declined  (expected GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ, got GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ)
+16:46:46 [e2e] PASS  S3 the declined coalition is aborted with the whole deposit refunded  (expected aborted/true/0, got aborted/true/0)
+16:46:46 [e2e] PASS  S3 the declined split was flat  (expected flat 3334/3333/3333, got flat 3334/3333/3333)
+16:46:46 [e2e] PASS  S3 the flat split offered the reasoner less than 60% of its bid  (116.78832 of 220)
+16:46:46 [e2e] PASS  S3 the task was funded again and its live coalition is the second one  (expected 4, got 4)
+16:46:46 [e2e] PASS  S3 split method is proportional_to_bid after the decline  (expected proportional_to_bid, got proportional_to_bid)
+16:46:46 [e2e] PASS  S3 proportional shares  (expected 2009/6278/1713, got 2009/6278/1713)
+16:46:46 [e2e] PASS  S3 disputed member received 60% of its share  (expected 360000000, got 360000000)
+16:46:46 [e2e] PASS  S3 requester refunded the remaining 40%  (expected 240000000, got 240000000)
+16:46:46 [e2e] PASS  S3 released + refunded = funded  (expected 3504000000, got 3504000000)
+16:46:47 [e2e] PASS  S3 dispute status  (expected resolved_split, got resolved_split)
+16:46:47 [e2e] PASS  S3 coalition dissolved  (expected dissolved, got dissolved)
+16:46:47 [e2e] PASS  S3 formatter carries a "disputed" attestation  (expected 1, got 1)
+16:46:47 [e2e] --- scenario 4: CoalitionLifecycle fast path
+16:46:49 [e2e] fast_form_and_execute: coalition 5 posted, awarded and funded in ledger 6127672 (tx c7e1092a105aa9f3673acfb8fda22d545aedb8116c1c97649604cc384a7cbb02)
+16:46:55 [scraper-a] coalition 5: filed Stellar 8004 validation request naming the bridge as validator (tx 767148f0da287e43db199bfe53190daf78de3b165b62e550c6b37b700e22dd2e)
+16:46:59 [scraper-a] coalition 5: delivered "fast" (artifact fa098611e646..., tx d13305b030334869787dbe78b28b0525e4cd947517a16821ebfae27bf1078fcf)
+16:47:00 [reasoner] coalition 5: filed Stellar 8004 validation request naming the bridge as validator (tx 0a138a08ad53e45b6dd550cc8d169d4d47823e047e617b03e8fe7719152b2718)
+16:47:09 [reasoner] coalition 5: delivered "fast" (artifact 810d6c8b8453..., tx 7dd0ce86f10a7be33646e13073172ac2bf755d19a37cd108a65e1bb1fa41ec19)
+16:47:15 [formatter] coalition 5: delivered "fast" (artifact 8fb121b9b562..., tx 5de7193f621832ce16662c792829c6fed8e6066a87f5112857d0d1a2cbeb074a)
+16:47:16 [e2e] PASS  S4 all fast-path members submitted  (expected submitted,submitted,submitted, got submitted,submitted,submitted)
+16:47:20 [e2e] fast_settle confirmed 3 milestones and dissolved in ledger 6127678 (tx 11e80ac4ec00171317962104bc47f8995aa4956789635b24a65a81f1ae82daa0)
+16:47:20 [e2e] fast path spanned 7 ledgers end to end (form 6127672, submits 6127674/6127676/6127677, settle 6127678)
+16:47:20 [e2e] PASS  S4 fast_settle confirmed three milestones  (expected 3, got 3)
+16:47:20 [e2e] PASS  S4 fast coalition dissolved  (expected dissolved, got dissolved)
+16:47:20 [e2e] PASS  S4 fast members paid their pre-agreed prices  (expected 300000000,500000000,200000000, got 300000000,500000000,200000000)
+16:47:20 [e2e] PASS  S4 fast task flagged fast_path and complete
+16:47:20 [e2e] PASS  S4 fast path is far shorter than the auction path  (7 ledgers vs 62 for scenario 1)
+16:47:20 [e2e] --- scenario 5: below-bid member stays silent -> deposit returned after the acceptance deadline
+16:47:31 [e2e] PASS  S5 the coalition is forming, not formed  (expected forming, got forming)
+16:47:31 [e2e] PASS  S5 only the member committed below its price has to accept  (expected 6/30/false 54/30/true, got 6/30/false 54/30/true)
+16:47:31 [e2e] PASS  S5 the escrow holds the deposit meanwhile  (expected 600000000, got 600000000)
+16:47:31 [e2e] PASS  S5 the task has not started  (expected awarded, got awarded)
+16:47:32 [e2e] PASS  S5 nobody can unwind it before the acceptance deadline  (Muster API 422: abort_unformed failed: AcceptWindowOpen (contract error #72))
+16:47:33 [e2e] PASS  S5 the requester has no call that returns the deposit early  (Muster API 422: dissolve failed: CoalitionNotFormed (contract error #70))
+16:47:33 [e2e] waiting for the acceptance deadline (175s)
+16:50:30 [e2e] PASS  S5 after the deadline a third party aborted it  (expected aborted, got aborted)
+16:50:30 [e2e] PASS  S5 the whole deposit went back to the requester  (expected 600000000/0, got 600000000/0)
+16:50:30 [e2e] PASS  S5 the escrow is empty again  (expected 0, got 0)
+16:50:36 [e2e] PASS  M after the timelock anyone applies the change the admin signers proposed  (expected 60, got 60)
+16:50:36 [e2e] --- scenario 6: balances, reputation, indexer, webhooks
+16:50:48 [e2e] PASS  balance: scraper-a changed by exactly what the contracts paid it  (expected 3263460000, got 3263460000)
+16:50:48 [e2e] PASS  balance: scraper-b changed by exactly what the contracts paid it  (expected 704000000, got 704000000)
+16:50:48 [e2e] PASS  balance: reasoner changed by exactly what the contracts paid it  (expected 6293460000, got 6293460000)
+16:50:48 [e2e] PASS  balance: formatter changed by exactly what the contracts paid it  (expected 1603080000, got 1603080000)
+16:50:48 [e2e] PASS  balance: ghost changed by exactly what the contracts paid it  (expected -10000000, got -10000000)
+16:50:48 [e2e] PASS  balance: requester = -(funded) + refunds + forfeited bid bond  (expected -11854000000, got -11854000000)
+16:50:48 [e2e] PASS  balance: funded = released + refunded across all coalitions  (expected 16208000000, got 16208000000)
+16:50:48 [e2e] PASS  balance: escrow holds nothing  (expected 0, got 0)
+16:50:48 [e2e] PASS  balance: bid registry holds no bonds  (expected 0, got 0)
+16:50:48 [e2e] PASS  balance: no token created or destroyed  (expected 0, got 0)
+16:50:49 [e2e] PASS  reputation: API score matches the contract  (expected 60, got 60)
+16:50:49 [e2e] PASS  reputation: scraper-a delivered three coalitions (S1, S2, fast)  (expected 3, got 3)
+16:50:49 [e2e] PASS  reputation: API returns the attestation history  (3 rows)
+16:50:49 [e2e] PASS  reputation: one attestation per settled member  (expected 12, got 12)
+16:50:49 [e2e] PASS  reputation: outcomes mirrored into the live Stellar 8004 Validation Registry  (3 validation responses, average 100)
+16:50:49 [e2e] PASS  reputation: API reports the 8004 score  (expected 100, got 100)
+16:50:49 [e2e] PASS  reputation: an agent that did not opt in has no 8004 record but keeps its native score  (expected null/3, got null/3)
+16:50:49 [e2e] PASS  API: task 1 indexed with status complete  (complete)
+16:50:49 [e2e] PASS  API: task 1 lists five bids  (expected 5, got 5)
+16:50:49 [e2e] PASS  API: task 1 bid statuses  (expected rejected,selected,selected,selected,void, got rejected,selected,selected,selected,void)
+16:50:49 [e2e] PASS  API: coalition 3 status  (expected dissolved, got dissolved)
+16:50:49 [e2e] PASS  API: coalition 3 dispute indexed with its reason  (expected report formatting does not match the brief, got report formatting does not match the brief)
+16:50:49 [e2e] PASS  API: coalition 3 milestone statuses  (expected paid,paid,paid, got paid,paid,paid)
+16:50:50 [e2e] PASS  API: the declined coalition is indexed as aborted, with who had not accepted  (expected aborted/true,false,true, got aborted/true,false,true)
+16:50:50 [e2e] PASS  API: task 1 reports its committed rule as verified on-chain  (expected {"rule":"price_only","weight_hundredths":null,"verified_on_chain":true}, got {"rule":"price_only","weight_hundredths":null,"verified_on_chain":true})
+16:50:50 [e2e] PASS  indexer: chain events ingested  (131 events)
+16:50:53 [e2e] PASS  webhooks: all six event types delivered  (expected coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed, got coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed)
+16:50:53 [e2e] PASS  webhooks: every delivery carried a valid HMAC signature  (30 deliveries)
+
+================ Muster e2e summary ================
+network: testnet   asset: MUSDC (CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK)
+  TaskBoard           CBYTKUSQIXMC4TJS3PTW4L4CYWYVL7LTORNFZ3JJHI63B7ABXB4TC3DM
+  BidRegistry         CDYHBRUEBALSAITJGCJVCI72KRRLZIBMKRAOJLZHZSCQX7PQYZNSUKUZ
+  CoalitionEscrow     CD4PXNTPKFESOYWH2ZFA4WT45HVNYXMYWQOUY67M3JZFYIV6JOLHG664
+  CoalitionLifecycle  CANLQEYJWEDIVAQXJTV6QUBC6XVSKFLJHEPNZ5PTD7SUQQFQ5KEOZLOQ
+  ReputationBridge    CBPHU47ISY3PMCR3XCCCXHS5L55YYCEWXTUMQIN6J5XQDBYXFR6BUXVE
+
+scenario-1: task 2, coalition 1
+  post_task          063784601d19f9bdff1840f1deb20cbee3bf0845b4f030ace14ed48aa05e4758
+  close_bidding      450b93c2926c405c23d288718d93a1afe3d329c3d2d05bb6e8d9f85a2597e5e8
+  sweep_unrevealed   4cf316b550a22fa3bc4411c6f821617341a1e893eb8c28629f2f9f1f488af56b
+  award              777deb232f349e680b7e3d28f4ec02d9c3ddbb188d72f5dfa241fa02d765744d
+  fund               1bb3da8df0509828ef7046fa260f41c531df9077135f57d55c2237f2c722bb20
+  confirm_0          5326cabd76f354597dde7dcab5b7af44a21bf3bf4f749d78e4c71c3fed3de2de
+  confirm_1          a3d120bca6caed15ec2deaa2e4ad0a99fc3cd1be76a2c0ccca9e8d246417e50b
+  confirm_2          55d258dd17aafdec32c3823d9bcfc86b84c3eee81b4f2bcfec5a1ef19b3c3738
+  dissolve           5a818986d2f92d8474edea5f2fc27ca865836a6384750e2e9d42574c1231beed
+  accept_split_1     6f03d7818138590afee9cdadc96c5c26a4ece876cfe9c8bb0bfdcf6b6f9341d6
+  accept_split_2     3eed730c8f50e04610cd6fffa7df259810ec6fa5e181de9929be90ecafaa20ab
+
+scenario-2: task 3, coalition 2
+  post_task          4c35304a53769b074307b4d0c8d7772a811c7dca6f6119b182cef6f2930570f1
+  close_bidding      866c0f9b06cfdaf35f10a3deb00c107cc980d5b98bc1b14a9fda3289a5f53659
+  award              f2464ba3589103d8a9af4072725537f8d84074a138f36a9f48b853bf8e0d213b
+  fund               5e47cbae56e56f2b6d9851ed17fb324e48f941e752f5c30d57f5d50a96207e09
+  confirm_0          db20d8c3dd597db9f6c77672d673aab8bebf5c6f4314ca3e299b5beff3b333dc
+  confirm_2          95379c50e3c4a11f4a87be8ea6ef2009d4f994c411783b4bbe52dc86c8628887
+  dissolve           c2a4db404af32f30f6652fd8cce90be50305fb7af7766a6b2ce9d3a38a44b3ca
+  auto_release_1     b229b7a28284b8387729c05723a28004abd477354495cc336159733d5847342c
+
+scenario-3: task 4, coalition 4
+  post_task          90b51e5fb94769c06484f044c414d0c371d86871177fd3ca3bafeb63d97ce0fc
+  close_bidding      7bd22b51d86b67ba394b9c21888736d8e7da980812f867d8dfe0deb28ab96bf7
+  award              5ebd767be22f42f20d3384661a0fb15b9fe40e889ca1995fe378260ea172fa77
+  fund               1c1326acbdb57f8bcce64cf04bf709ba4d483fbdffe86d11e719194d206a6c42
+  fund_declined      7a4d54197d548dde7d6b1c648c34de6568a9e528af1be506a1da93508bbe8672
+  fund_retry         3411cb4296ef028d6c9ce4d48e7a4b6fe3e1ff1c36a5ae4dadf46434ce3a2650
+  confirm_0          d3087b2984074e9b29f6d5f6070b1e57018e2e1125c1af44139386b877780f6e
+  confirm_1          77853e65729b0041a76003dd3117feab6a7b5669e007a694702099751c1f45a2
+  dispute_2          f32acb4ca25d9eefb26ca8ec77a4327ca8ff131856dfa98a5d7755fb76499c3e
+  dissolve           5f293037a3f66c0f80aa169e74ca97f1bf56952122f55bf45961a9f41900c6b1
+  resolve_dispute    8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285
+
+multisig (2-of-3):
+  admin propose_param   e4d6579e0d36b01db6f398d81835273dfa92cc59e034826b61e4af8b7d24cefa   (1 signature: propose_param failed: rejected by the network: txBadAuth)
+  admin apply_param     2444ea1949f63062ab763a027888b64cbde3863decea3e8cbd83b907221d3f97
+  arbiter resolve       8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285   (1 signature: resolve_dispute failed: rejected by the network: txBadAuth)
+
+consent timeout: coalition 6
+  fund (forming)     7021b1ed2ef9e3abfddd035d6702aed0c584b86f88a29f0d920b7c8e9cc07efa
+  abort_unformed     dd8df3b6550a4c6d80a54fd54ac068cc125f76f1fac241aa0a18c47e92bed2f3
+
+fast path: coalition 5, 7 ledgers
+  fast_form          c7e1092a105aa9f3673acfb8fda22d545aedb8116c1c97649604cc384a7cbb02
+  fast_settle        11e80ac4ec00171317962104bc47f8995aa4956789635b24a65a81f1ae82daa0
+
+balance changes (MUSDC):
+  requester      -1185.4
+  scraper-a      326.346
+  scraper-b         70.4
+  reasoner       629.346
+  formatter      160.308
+  ghost               -1
+  escrow               0
+  bid_registry         0
+
+124/124 checks passed. Report: .muster/e2e-report.json

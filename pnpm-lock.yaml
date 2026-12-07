@@ -82,6 +82,12 @@ importers:
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
         version: 17.4.0
+      '@umbra/relay':
+        specifier: workspace:*
+        version: link:../../services/relay
+      '@umbra/workloads':
+        specifier: workspace:*
+        version: link:../workloads
 
   packages/engine: {}
 

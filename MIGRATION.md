@@ -49,7 +49,7 @@ Byte-identical to the source (checked with `diff -rq` on 2026-11-28).
 | Before (in `umbra/`) | Now (in `muster/`) |
 |---|---|
 | `pnpm deploy:testnet` | `pnpm umbra:deploy:testnet` (`pnpm deploy:testnet` is Muster's until the deploys merge in M9) |
-| `pnpm e2e`, `pnpm drill` | `pnpm umbra:e2e`, `pnpm umbra:drill` (`pnpm e2e` is Muster's until the runs merge in M10) |
+| `pnpm e2e`, `pnpm drill` | `pnpm umbra:e2e`, `pnpm umbra:drill` (`pnpm e2e` now runs Muster's scenarios, Umbra's and the attested coalition side by side; Muster's alone is `pnpm e2e:muster`) |
 | `pnpm relay`, `pnpm admin`, `pnpm revoke` | `pnpm umbra:relay`, `pnpm umbra:admin`, `pnpm umbra:revoke` |
 | `pnpm enclave:{alpha,beta,dstack,acurast-mock}` | `pnpm umbra:enclave:{alpha,beta,dstack,acurast-mock}` |
 | `pnpm test:adapters`, `pnpm dstack-sim:fetch`, `pnpm test:dstack-sim` | `pnpm umbra:test:adapters`, `pnpm umbra:dstack-sim:fetch`, `pnpm umbra:test:dstack-sim` |

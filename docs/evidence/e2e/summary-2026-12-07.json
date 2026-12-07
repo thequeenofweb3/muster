@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-07T16:26:00.388Z",
+  "minutes": 24.9,
+  "limitMinutes": 30,
+  "ok": true,
+  "scenarios": [
+    {
+      "name": "muster",
+      "command": "node packages/e2e/src/run.ts",
+      "exitCode": 0,
+      "minutes": 24.9,
+      "log": ".muster/e2e-all/muster.log"
+    },
+    {
+      "name": "umbra",
+      "command": "node scripts/e2e.ts",
+      "exitCode": 0,
+      "minutes": 7.3,
+      "log": ".muster/e2e-all/umbra.log"
+    },
+    {
+      "name": "attested",
+      "command": "node packages/e2e/src/attested.ts",
+      "exitCode": 0,
+      "minutes": 11.1,
+      "log": ".muster/e2e-all/attested.log"
+    }
+  ]
+}

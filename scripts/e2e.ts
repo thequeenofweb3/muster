@@ -1,7 +1,7 @@
 /**
  * End-to-end run against Stellar TESTNET.
  *
- *   pnpm e2e            full run
+ *   pnpm umbra:e2e      full run (`pnpm e2e` runs it beside Muster's scenarios)
  *   pnpm drill          deploy + minimal setup + incident drill only
  *
  * Every run deploys fresh contracts with fresh throwaway accounts, starts two

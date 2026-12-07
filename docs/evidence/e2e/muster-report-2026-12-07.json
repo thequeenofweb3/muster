@@ -1,0 +1,1128 @@
+{
+  "deployment": {
+    "network": "testnet",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "friendbotUrl": "https://friendbot.stellar.org",
+    "taskBoard": "CBYTKUSQIXMC4TJS3PTW4L4CYWYVL7LTORNFZ3JJHI63B7ABXB4TC3DM",
+    "bidRegistry": "CDYHBRUEBALSAITJGCJVCI72KRRLZIBMKRAOJLZHZSCQX7PQYZNSUKUZ",
+    "coalitionEscrow": "CD4PXNTPKFESOYWH2ZFA4WT45HVNYXMYWQOUY67M3JZFYIV6JOLHG664",
+    "coalitionLifecycle": "CANLQEYJWEDIVAQXJTV6QUBC6XVSKFLJHEPNZ5PTD7SUQQFQ5KEOZLOQ",
+    "reputationBridge": "CBPHU47ISY3PMCR3XCCCXHS5L55YYCEWXTUMQIN6J5XQDBYXFR6BUXVE",
+    "asset": {
+      "contractId": "CAYMQ6BY6CG6GIUVMKBGHV3V7OJJT7LXOAY7XYFZ3VMKFS2PX626HWVK",
+      "code": "MUSDC",
+      "issuer": "GAEWKMI27FMFPDQX45V7YU2GWQF3EOKDFSMHADLKMWLCPTXM2C47JTQD",
+      "decimals": 7
+    },
+    "admin": "GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF",
+    "pauser": "GAINJ46SEILNTVVSFLER3WFP5KDRS7XCTEU3L3KQUS4GOJ7MNY3R4JIT",
+    "arbiter": "GDP2GF6ZAT6FQIFE3GHTQFEXHCKLQVLQR26D5GROFDIUKGPOBZGHBA57",
+    "deployer": "GDN55VHJKQ3SWMPHKTCFE4AAQUXEWYZ25K2XOAEE47Z23PLIGQYBPURI",
+    "multisig": {
+      "admin": {
+        "threshold": 2,
+        "signers": [
+          "GDP2EJTB6O22NCXDJB5VNOJ6JOFO5KSMPT3SU7ZLHSAWGRA2FFU5GJ2Z",
+          "GCNANR3NBLD65RNYCZVZE4AKKA2DG6NQX6JZZA3G5UELLN5MTHIOFNBR",
+          "GCZNWCXXSTPMOICAA2INK7OBFSBRYPRSQLEYX6IG6JZ2IS36KSPLROJV"
+        ]
+      },
+      "arbiter": {
+        "threshold": 2,
+        "signers": [
+          "GA7MHW2JC4CCYNK5ARNIVYWXZT3VTRB2R4RY6JK4V7EGS5JVJESILN3I",
+          "GA35SI6N52A2C2S2LIARSRD2DN3PN55EP6IY2L3BERHVRZWJHCG4AURV",
+          "GD5EHVHO4LNBC3DGS22BBXE6KEKKGV24N3ZA2XAUNWPCTGKX2CJI62SG"
+        ]
+      },
+      "pauser": {
+        "threshold": 1,
+        "signers": [
+          "GDCJ5IRQXYKP55RDJM3LKFO5PYJFNZZ4U42XIVMKMHZWLQZTMQ4LSWOC",
+          "GBMGTUGRWKTXF5PG2EHGK4TU3U7R5Q4M2Z742WEJ7MAC5YFFN7F2ZCP6"
+        ]
+      }
+    },
+    "stellar8004": {
+      "identityRegistry": "CDE3K4COIAGWNNJQQLL26SYI3KBJF5FUDHXG5FA6GYDJCG7T5V7FIWZH",
+      "reputationRegistry": "CBZEAGIEI3HXMDRLF44KLQJQQOH6LCYWWSGJVSYQYQO2HQ6DDGZ7HT55",
+      "validationRegistry": "CC5USZRO26MOIAVNYTTJDS63C2OBBLREOAOET4CPF2EZWO3YFKLMO3SL"
+    },
+    "verifier": "CDZ57S6TRJZKLQPZGB44FCDGWCGBTSMLTJ3EULKQ7RVTRFYPWBRZQ2RV",
+    "umbra": {
+      "verifier": "CDZ57S6TRJZKLQPZGB44FCDGWCGBTSMLTJ3EULKQ7RVTRFYPWBRZQ2RV",
+      "timelockS": 60,
+      "demoTimelock": true,
+      "relay": "GCKBWAYSCEODFOBA4SUPDEYWU4P7Z5PQ4VGFSO3T2DVQI7EYMFHZI5EE",
+      "workloads": [
+        "reason"
+      ],
+      "simulatedEnclaves": true
+    },
+    "startLedger": 6127423,
+    "params": {
+      "timelock_delay_secs": 60,
+      "reveal_secs": 90,
+      "bid_bond": "10000000",
+      "min_bid_window_secs": 20,
+      "max_bids_per_task": 50,
+      "auto_release_secs": 30,
+      "dispute_expiry_secs": 600,
+      "dispute_bond_bps": 1000,
+      "delivery_grace_secs": 30,
+      "accept_secs": 180,
+      "fast_eta_secs": 120,
+      "fast_max_members": 8
+    },
+    "deployedAt": "2026-12-07T16:28:40.248Z",
+    "deployTxs": {
+      "upload_task_board": "0fbd5f45b6c4ab7e27b7d00d4d82e3c5f0f49f0b1b60de85b8103be10b84ae76",
+      "create_task_board": "b3c397c201d2c850a1856ca12d47f90430b24be13e07093854c578ec29fc5214",
+      "upload_reputation_bridge": "81083983dc74664d796069d14ff4597a12c79a9eb99052b0c6d11b8ef903dc14",
+      "create_reputation_bridge": "048cfa2b5e45b5fa5f294772d01affc8f5178e202358045fad2b25a3043a544d",
+      "upload_bid_registry": "a12f1e42babe1bf705fdc708fa80205135bd826ca8429fe308fc306508cf981a",
+      "create_bid_registry": "24a6bc334049e9e8479d3c6110f804d051f0ab05491538075dfcc8a5bc677284",
+      "upload_coalition_escrow": "eb3296f65198d8c0d93746ce1c454bb6aeb1ae80ce6efb5fc7cd3b427e98d2b0",
+      "create_coalition_escrow": "737d117bb81a04ef6463b60cb8d76c2f8560afdc9b33a635defd2c9fee7d053c",
+      "upload_coalition_lifecycle": "27d1bc86588c271ecc7f77d3f1d48a172e9e904ec2e6dbfb6dd1eb91f5fdb6a1",
+      "create_coalition_lifecycle": "8f590f17fdcf446278cf98cf7dc5f36e56df04312535a0656d138523371eeea5",
+      "wire_task_board": "b7f075d736cfe3aab74f70f53a25a6c2826bf2c3a2e083b3bb28081848096830",
+      "wire_reputation_bridge": "78b0825fa9a040a83bdc23f018505209ed46a5f75694d34dd6dc5b4172299e7d",
+      "upload_attestation_verifier": "81704dd2d398fd56866517df806a0d85dc1e6def80976efb8abdc35583a90f19",
+      "create_attestation_verifier": "351ee7fccca0eb7d5657ff2ecdeb0f5785b8ce9f263fefb5623330f2c2818278",
+      "register_workload_reason": "b2d42296298a23c58f7ad12ea4030f0705f54d863267a34cc4da8a254c41e386",
+      "propose_verifier": "9bfd28cf8e73ba4e09b985990dd31380b49a33bd2cdf63ab22822eaaec8ceb27",
+      "apply_verifier": "ac533464acb74fb3e5986cf767da39d3c68386167bcaf1cef9ff7730d980a6c6"
+    }
+  },
+  "multisig_admin": {
+    "account": "GAQRQ37ZHZWBKTR7OCLTZ6Y33KACAZC3HYL3I5EBZU4B4YREKZYBNAOF",
+    "signers": {
+      "threshold": 2,
+      "signers": [
+        "GDP2EJTB6O22NCXDJB5VNOJ6JOFO5KSMPT3SU7ZLHSAWGRA2FFU5GJ2Z",
+        "GCNANR3NBLD65RNYCZVZE4AKKA2DG6NQX6JZZA3G5UELLN5MTHIOFNBR",
+        "GCZNWCXXSTPMOICAA2INK7OBFSBRYPRSQLEYX6IG6JZ2IS36KSPLROJV"
+      ]
+    },
+    "propose_param_tx": "e4d6579e0d36b01db6f398d81835273dfa92cc59e034826b61e4af8b7d24cefa",
+    "one_signature_rejection": "propose_param failed: rejected by the network: txBadAuth",
+    "applicable_at": 1796661104,
+    "apply_param_tx": "2444ea1949f63062ab763a027888b64cbde3863decea3e8cbd83b907221d3f97"
+  },
+  "concurrency": {
+    "task_id": "1",
+    "commit_txs": [
+      "78192fc247e0a4cecd20b466bf3d8a2c5732de3b6fa475f2f97a5af050327833",
+      "c72b1a98efaf97bee5ead9997cb2bf7bfed51f93ee32dcb8df2f1ca4beffc694",
+      "2c2b33507acb27f57c8c0d666b086092cafdd470a7e9c5edd8e9dae5362c2fc9",
+      "7192ac80c8194b13ccb075e8e1731b5a883fddd635050f625cdc77b2693d39f9",
+      "66877c78545ea2aeddf31aca3ce0d2d2ea9d4bf36687e46107bf3e1c62a9cbba"
+    ],
+    "commits_per_ledger": {
+      "6127483": 5
+    },
+    "cancel_tx": "7c7e4247d7a725c33ccce54bbe982652a39c4fd60a8dd087c21063f24e6c2cf4",
+    "sweep_tx": "be23f99ff3e553ba86058a8ab658859c8164a24d6ed53aa8ef29047a5aa83abd"
+  },
+  "reasoner": {
+    "engine": "deterministic",
+    "model": null,
+    "artifact": "769a928ee5631d962458e2b5bd11b52782f101bff34fde25c4cebd038f8f2157"
+  },
+  "multisig_arbiter": {
+    "account": "GDP2GF6ZAT6FQIFE3GHTQFEXHCKLQVLQR26D5GROFDIUKGPOBZGHBA57",
+    "signers": {
+      "threshold": 2,
+      "signers": [
+        "GA7MHW2JC4CCYNK5ARNIVYWXZT3VTRB2R4RY6JK4V7EGS5JVJESILN3I",
+        "GA35SI6N52A2C2S2LIARSRD2DN3PN55EP6IY2L3BERHVRZWJHCG4AURV",
+        "GD5EHVHO4LNBC3DGS22BBXE6KEKKGV24N3ZA2XAUNWPCTGKX2CJI62SG"
+      ]
+    },
+    "resolve_dispute_tx": "8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285",
+    "one_signature_rejection": "resolve_dispute failed: rejected by the network: txBadAuth"
+  },
+  "fast_path": {
+    "coalition_id": "5",
+    "form_tx": "c7e1092a105aa9f3673acfb8fda22d545aedb8116c1c97649604cc384a7cbb02",
+    "form_ledger": 6127672,
+    "submit_ledgers": [
+      6127674,
+      6127676,
+      6127677
+    ],
+    "settle_tx": "11e80ac4ec00171317962104bc47f8995aa4956789635b24a65a81f1ae82daa0",
+    "settle_ledger": 6127678,
+    "ledgers_spanned": 7,
+    "scenario_1_ledgers_spanned": 62
+  },
+  "consent_timeout": {
+    "coalition_id": "6",
+    "fund_tx": "7021b1ed2ef9e3abfddd035d6702aed0c584b86f88a29f0d920b7c8e9cc07efa",
+    "abort_unformed_tx": "dd8df3b6550a4c6d80a54fd54ac068cc125f76f1fac241aa0a18c47e92bed2f3",
+    "accept_deadline": 1796662224
+  },
+  "stellar_8004": {
+    "identityRegistry": "CDE3K4COIAGWNNJQQLL26SYI3KBJF5FUDHXG5FA6GYDJCG7T5V7FIWZH",
+    "reputationRegistry": "CBZEAGIEI3HXMDRLF44KLQJQQOH6LCYWWSGJVSYQYQO2HQ6DDGZ7HT55",
+    "validationRegistry": "CC5USZRO26MOIAVNYTTJDS63C2OBBLREOAOET4CPF2EZWO3YFKLMO3SL",
+    "scraper_a_agent_id": 298,
+    "validations": 3
+  },
+  "scenarios": [
+    {
+      "name": "scenario-1",
+      "task_id": "2",
+      "coalition_id": "1",
+      "rule": "price_only",
+      "winners": [
+        {
+          "label": "scrape",
+          "bidder": "GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B",
+          "price": "1000000000"
+        },
+        {
+          "label": "reason",
+          "bidder": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "price": "2200000000"
+        },
+        {
+          "label": "format",
+          "bidder": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "price": "600000000"
+        }
+      ],
+      "members": [
+        {
+          "agent": "GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B",
+          "subtaskId": 0,
+          "shareBps": 5167,
+          "amount": "1963460000"
+        },
+        {
+          "agent": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "subtaskId": 1,
+          "shareBps": 3667,
+          "amount": "1393460000"
+        },
+        {
+          "agent": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "subtaskId": 2,
+          "shareBps": 1166,
+          "amount": "443080000"
+        }
+      ],
+      "final": {
+        "status": "dissolved",
+        "released": "3800000000",
+        "refunded": "0",
+        "members": [
+          {
+            "subtaskId": 0,
+            "status": "paid",
+            "paid": "1963460000"
+          },
+          {
+            "subtaskId": 1,
+            "status": "paid",
+            "paid": "1393460000"
+          },
+          {
+            "subtaskId": 2,
+            "status": "paid",
+            "paid": "443080000"
+          }
+        ]
+      },
+      "consent": [
+        {
+          "coalitionId": "1",
+          "split": "shapley_precommit",
+          "belowBid": [
+            1,
+            2
+          ],
+          "outcome": "accepted"
+        }
+      ],
+      "rule_violation_attempt": {
+        "attemptedBidIds": [
+          "8336650858417790796",
+          "4775610561842713388",
+          "7033197266472739487"
+        ],
+        "rejected": true,
+        "contractError": "RuleViolation",
+        "message": "Muster API 422: award failed: RuleViolation (contract error #34)"
+      },
+      "txs": {
+        "post_task": "063784601d19f9bdff1840f1deb20cbee3bf0845b4f030ace14ed48aa05e4758",
+        "close_bidding": "450b93c2926c405c23d288718d93a1afe3d329c3d2d05bb6e8d9f85a2597e5e8",
+        "sweep_unrevealed": "4cf316b550a22fa3bc4411c6f821617341a1e893eb8c28629f2f9f1f488af56b",
+        "award": "777deb232f349e680b7e3d28f4ec02d9c3ddbb188d72f5dfa241fa02d765744d",
+        "fund": "1bb3da8df0509828ef7046fa260f41c531df9077135f57d55c2237f2c722bb20",
+        "confirm_0": "5326cabd76f354597dde7dcab5b7af44a21bf3bf4f749d78e4c71c3fed3de2de",
+        "confirm_1": "a3d120bca6caed15ec2deaa2e4ad0a99fc3cd1be76a2c0ccca9e8d246417e50b",
+        "confirm_2": "55d258dd17aafdec32c3823d9bcfc86b84c3eee81b4f2bcfec5a1ef19b3c3738",
+        "dissolve": "5a818986d2f92d8474edea5f2fc27ca865836a6384750e2e9d42574c1231beed",
+        "accept_split_1": "6f03d7818138590afee9cdadc96c5c26a4ece876cfe9c8bb0bfdcf6b6f9341d6",
+        "accept_split_2": "3eed730c8f50e04610cd6fffa7df259810ec6fa5e181de9929be90ecafaa20ab"
+      }
+    },
+    {
+      "name": "scenario-2",
+      "task_id": "3",
+      "coalition_id": "2",
+      "rule": "price_reputation_weighted",
+      "winners": [
+        {
+          "label": "scrape",
+          "bidder": "GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B",
+          "price": "1000000000"
+        },
+        {
+          "label": "reason",
+          "bidder": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "price": "2200000000"
+        },
+        {
+          "label": "format",
+          "bidder": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "price": "600000000"
+        }
+      ],
+      "members": [
+        {
+          "agent": "GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B",
+          "subtaskId": 0,
+          "shareBps": 2631,
+          "amount": "1000000000"
+        },
+        {
+          "agent": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "subtaskId": 1,
+          "shareBps": 5789,
+          "amount": "2200000000"
+        },
+        {
+          "agent": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "subtaskId": 2,
+          "shareBps": 1580,
+          "amount": "600000000"
+        }
+      ],
+      "final": {
+        "status": "dissolved",
+        "released": "3800000000",
+        "refunded": "0",
+        "members": [
+          {
+            "subtaskId": 0,
+            "status": "paid",
+            "paid": "1000000000"
+          },
+          {
+            "subtaskId": 1,
+            "status": "paid",
+            "paid": "2200000000"
+          },
+          {
+            "subtaskId": 2,
+            "status": "paid",
+            "paid": "600000000"
+          }
+        ]
+      },
+      "consent": [
+        {
+          "coalitionId": "2",
+          "split": "proportional_to_bid",
+          "belowBid": [],
+          "outcome": "not_needed"
+        }
+      ],
+      "rule_violation_attempt": null,
+      "txs": {
+        "post_task": "4c35304a53769b074307b4d0c8d7772a811c7dca6f6119b182cef6f2930570f1",
+        "close_bidding": "866c0f9b06cfdaf35f10a3deb00c107cc980d5b98bc1b14a9fda3289a5f53659",
+        "award": "f2464ba3589103d8a9af4072725537f8d84074a138f36a9f48b853bf8e0d213b",
+        "fund": "5e47cbae56e56f2b6d9851ed17fb324e48f941e752f5c30d57f5d50a96207e09",
+        "confirm_0": "db20d8c3dd597db9f6c77672d673aab8bebf5c6f4314ca3e299b5beff3b333dc",
+        "confirm_2": "95379c50e3c4a11f4a87be8ea6ef2009d4f994c411783b4bbe52dc86c8628887",
+        "dissolve": "c2a4db404af32f30f6652fd8cce90be50305fb7af7766a6b2ce9d3a38a44b3ca",
+        "auto_release_1": "b229b7a28284b8387729c05723a28004abd477354495cc336159733d5847342c"
+      }
+    },
+    {
+      "name": "scenario-3",
+      "task_id": "4",
+      "coalition_id": "4",
+      "rule": "manual",
+      "winners": [
+        {
+          "label": "scrape",
+          "bidder": "GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24",
+          "price": "704000000"
+        },
+        {
+          "label": "reason",
+          "bidder": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "price": "2200000000"
+        },
+        {
+          "label": "format",
+          "bidder": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "price": "600000000"
+        }
+      ],
+      "members": [
+        {
+          "agent": "GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24",
+          "subtaskId": 0,
+          "shareBps": 2009,
+          "amount": "704000000"
+        },
+        {
+          "agent": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+          "subtaskId": 1,
+          "shareBps": 6278,
+          "amount": "2200000000"
+        },
+        {
+          "agent": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+          "subtaskId": 2,
+          "shareBps": 1713,
+          "amount": "600000000"
+        }
+      ],
+      "final": {
+        "status": "dissolved",
+        "released": "3264000000",
+        "refunded": "240000000",
+        "members": [
+          {
+            "subtaskId": 0,
+            "status": "paid",
+            "paid": "704000000"
+          },
+          {
+            "subtaskId": 1,
+            "status": "paid",
+            "paid": "2200000000"
+          },
+          {
+            "subtaskId": 2,
+            "status": "paid",
+            "paid": "360000000"
+          }
+        ]
+      },
+      "consent": [
+        {
+          "coalitionId": "3",
+          "split": "flat",
+          "belowBid": [
+            1
+          ],
+          "outcome": "declined",
+          "declinedBy": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ"
+        },
+        {
+          "coalitionId": "4",
+          "split": "proportional_to_bid",
+          "belowBid": [],
+          "outcome": "not_needed"
+        }
+      ],
+      "rule_violation_attempt": null,
+      "txs": {
+        "post_task": "90b51e5fb94769c06484f044c414d0c371d86871177fd3ca3bafeb63d97ce0fc",
+        "close_bidding": "7bd22b51d86b67ba394b9c21888736d8e7da980812f867d8dfe0deb28ab96bf7",
+        "award": "5ebd767be22f42f20d3384661a0fb15b9fe40e889ca1995fe378260ea172fa77",
+        "fund": "1c1326acbdb57f8bcce64cf04bf709ba4d483fbdffe86d11e719194d206a6c42",
+        "fund_declined": "7a4d54197d548dde7d6b1c648c34de6568a9e528af1be506a1da93508bbe8672",
+        "fund_retry": "3411cb4296ef028d6c9ce4d48e7a4b6fe3e1ff1c36a5ae4dadf46434ce3a2650",
+        "confirm_0": "d3087b2984074e9b29f6d5f6070b1e57018e2e1125c1af44139386b877780f6e",
+        "confirm_1": "77853e65729b0041a76003dd3117feab6a7b5669e007a694702099751c1f45a2",
+        "dispute_2": "f32acb4ca25d9eefb26ca8ec77a4327ca8ff131856dfa98a5d7755fb76499c3e",
+        "dissolve": "5f293037a3f66c0f80aa169e74ca97f1bf56952122f55bf45961a9f41900c6b1",
+        "resolve_dispute": "8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285"
+      }
+    }
+  ],
+  "balances": {
+    "requester": {
+      "address": "GC73NICJC5BPV3MU5UGJIGM2MUO4PWHZRC47MHWM7BDTOPLKAFL5Y7QF",
+      "before": "50000000000",
+      "after": "38146000000",
+      "delta": "-11854000000"
+    },
+    "scraper-a": {
+      "address": "GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B",
+      "before": "200000000",
+      "after": "3463460000",
+      "delta": "3263460000"
+    },
+    "scraper-b": {
+      "address": "GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24",
+      "before": "200000000",
+      "after": "904000000",
+      "delta": "704000000"
+    },
+    "reasoner": {
+      "address": "GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ",
+      "before": "200000000",
+      "after": "6493460000",
+      "delta": "6293460000"
+    },
+    "formatter": {
+      "address": "GAWK34YRGOAFSYERR5TNQ4MNXXBJ7HJUGBZ66RFFRB77VTORIV23O57B",
+      "before": "200000000",
+      "after": "1803080000",
+      "delta": "1603080000"
+    },
+    "ghost": {
+      "address": "GBZ7Z342CDECAGIRVYRRWPCMVM6DROOUXQQQCYQXJCJHK7TJPAFYIQYQ",
+      "before": "200000000",
+      "after": "190000000",
+      "delta": "-10000000"
+    },
+    "escrow": {
+      "address": "CD4PXNTPKFESOYWH2ZFA4WT45HVNYXMYWQOUY67M3JZFYIV6JOLHG664",
+      "before": "0",
+      "after": "0",
+      "delta": "0"
+    },
+    "bid_registry": {
+      "address": "CDYHBRUEBALSAITJGCJVCI72KRRLZIBMKRAOJLZHZSCQX7PQYZNSUKUZ",
+      "before": "0",
+      "after": "0",
+      "delta": "0"
+    }
+  },
+  "checks": [
+    {
+      "name": "API rejects unauthenticated state-changing calls",
+      "ok": true,
+      "detail": "expected 401, got 401"
+    },
+    {
+      "name": "SEP-10 stellar.toml advertises WEB_AUTH_ENDPOINT and SIGNING_KEY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SEP-10 one of three arbiter signers cannot authenticate the arbiter account",
+      "ok": true,
+      "detail": "400 Muster API 400: invalid challenge: signers with weight 1 do not meet threshold 2\""
+    },
+    {
+      "name": "SEP-10 the arbiter account's own key (weight 0) cannot authenticate it",
+      "ok": true,
+      "detail": "400 Muster API 400: invalid challenge: None of the given signers match the transaction signatures"
+    },
+    {
+      "name": "SEP-10 two arbiter signers authenticate the arbiter account",
+      "ok": true,
+      "detail": "expected token issued, got token issued"
+    },
+    {
+      "name": "SEP-10 an account that does not exist yet authenticates with its master key",
+      "ok": true,
+      "detail": "expected token issued, got token issued"
+    },
+    {
+      "name": "M the admin account is 2-of-3 with a dead master key",
+      "ok": true,
+      "detail": "expected [{\"low\":2,\"med\":2,\"high\":2},[0,1,1,1]], got [{\"low\":2,\"med\":2,\"high\":2},[0,1,1,1]]"
+    },
+    {
+      "name": "M propose_param with one admin signature is refused by the network",
+      "ok": true,
+      "detail": "propose_param failed: rejected by the network: txBadAuth"
+    },
+    {
+      "name": "M nothing was queued by the refused proposal",
+      "ok": true,
+      "detail": "expected null, got null"
+    },
+    {
+      "name": "M propose_param with two admin signatures is accepted",
+      "ok": true,
+      "detail": "tx e4d6579e0d36b01db6f398d81835273dfa92cc59e034826b61e4af8b7d24cefa"
+    },
+    {
+      "name": "M the change is queued behind the timelock, not applied",
+      "ok": true,
+      "detail": "expected 60/50, got 60/50"
+    },
+    {
+      "name": "M applying before the timelock is rejected",
+      "ok": true,
+      "detail": "apply_param failed: TimelockNotElapsed (contract error #7)"
+    },
+    {
+      "name": "S0 all five concurrently submitted commitments succeeded without a retry",
+      "ok": true,
+      "detail": "expected 5, got 5"
+    },
+    {
+      "name": "S0 at least two of them landed in the same ledger",
+      "ok": true,
+      "detail": "5 in one ledger; ledgers 6127483"
+    },
+    {
+      "name": "S0 the registry lists five bids",
+      "ok": true,
+      "detail": "expected 5, got 5"
+    },
+    {
+      "name": "S0 bid ids are the deterministic per-bidder ids",
+      "ok": true,
+      "detail": "expected 12067264961327490531,12227840642892856853,140638654301003787,1940159283280758061,1943102610184646948, got 12067264961327490531,12227840642892856853,140638654301003787,1940159283280758061,1943102610184646948"
+    },
+    {
+      "name": "S0 cancelling returned all five bonds",
+      "ok": true,
+      "detail": "expected 5, got 5"
+    },
+    {
+      "name": "S0 bid registry holds nothing after the cancelled task",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "S1 the task committed on-chain to price_only",
+      "ok": true,
+      "detail": "expected price_only, got price_only"
+    },
+    {
+      "name": "S1 awarding a non-winner under the committed rule is rejected by the contract (RuleViolation)",
+      "ok": true,
+      "detail": "bids 8336650858417790796,4775610561842713388,7033197266472739487: Muster API 422: award failed: RuleViolation (contract error #34)"
+    },
+    {
+      "name": "S1 the losing bid the requester tried to award was scraper-b's",
+      "ok": true,
+      "detail": "expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24"
+    },
+    {
+      "name": "S1 awarded bids = the contract's own rule_winners = the engine's selection",
+      "ok": true,
+      "detail": "expected 12554308719045500021,4775610561842713388,7033197266472739487, got 12554308719045500021,4775610561842713388,7033197266472739487"
+    },
+    {
+      "name": "S1 engine and contract agree",
+      "ok": true,
+      "detail": "expected 12554308719045500021,4775610561842713388,7033197266472739487, got 12554308719045500021,4775610561842713388,7033197266472739487"
+    },
+    {
+      "name": "S1 the Shapley split committed \"reason\" and \"format\" to less than their bids",
+      "ok": true,
+      "detail": "expected shapley_precommit:1+2:accepted, got shapley_precommit:1+2:accepted"
+    },
+    {
+      "name": "S1 both members accepted on-chain before the coalition formed",
+      "ok": true,
+      "detail": "funded 1796661324, formed 1796661334"
+    },
+    {
+      "name": "S1 accepted amounts are below the bids, and are exactly what was paid",
+      "ok": true,
+      "detail": "196.346/100 139.346/220 44.308/60"
+    },
+    {
+      "name": "S1 two split_accepted events, the second forming the coalition",
+      "ok": true,
+      "detail": "expected false,true, got false,true"
+    },
+    {
+      "name": "S1 the reasoner's artifact declares its engine (deterministic: ANTHROPIC_API_KEY not set)",
+      "ok": true,
+      "detail": "expected deterministic, got deterministic"
+    },
+    {
+      "name": "S1 five sealed bids were committed",
+      "ok": true,
+      "detail": "expected 5, got 5"
+    },
+    {
+      "name": "S1 cheapest scraper (scraper-a) won \"scrape\"",
+      "ok": true,
+      "detail": "expected GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B, got GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B"
+    },
+    {
+      "name": "S1 losing bidder (scraper-b) was rejected",
+      "ok": true,
+      "detail": "expected rejected, got rejected"
+    },
+    {
+      "name": "S1 non-revealing bidder is void",
+      "ok": true,
+      "detail": "expected void, got void"
+    },
+    {
+      "name": "S1 non-revealing bidder bond no longer held",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "S1 one unrevealed bid swept",
+      "ok": true,
+      "detail": "expected 1, got 1"
+    },
+    {
+      "name": "S1 escrow funded with the sum of accepted bids",
+      "ok": true,
+      "detail": "expected 3800000000, got 3800000000"
+    },
+    {
+      "name": "S1 split method is shapley_precommit",
+      "ok": true,
+      "detail": "expected shapley_precommit, got shapley_precommit"
+    },
+    {
+      "name": "S1 on-chain split commitment = hash of the declared characteristic function",
+      "ok": true,
+      "detail": "expected 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d, got 1fd4cd6b2ef5adb2326c50356502b7c35581fdbadfb37deeb6bf109b13b3101d"
+    },
+    {
+      "name": "S1 committed shares = Shapley shares",
+      "ok": true,
+      "detail": "expected 5167/3667/1166, got 5167/3667/1166"
+    },
+    {
+      "name": "S1 shares sum to 10000 bps",
+      "ok": true,
+      "detail": "expected 10000, got 10000"
+    },
+    {
+      "name": "S1 all members paid",
+      "ok": true,
+      "detail": "expected paid,paid,paid, got paid,paid,paid"
+    },
+    {
+      "name": "S1 paid amounts sum to funded amount",
+      "ok": true,
+      "detail": "expected 3800000000, got 3800000000"
+    },
+    {
+      "name": "S1 coalition dissolved",
+      "ok": true,
+      "detail": "expected dissolved, got dissolved"
+    },
+    {
+      "name": "S1 task complete",
+      "ok": true,
+      "detail": "expected complete, got complete"
+    },
+    {
+      "name": "S1 scraper-a reputation after one delivery",
+      "ok": true,
+      "detail": "expected 20, got 20"
+    },
+    {
+      "name": "S2 the task committed on-chain to price_reputation_weighted, weight 1.00",
+      "ok": true,
+      "detail": "expected {\"kind\":\"price_reputation_weighted\",\"weightHundredths\":100}, got {\"kind\":\"price_reputation_weighted\",\"weightHundredths\":100}"
+    },
+    {
+      "name": "S2 awarded bids = the contract's own rule_winners",
+      "ok": true,
+      "detail": "expected 14668997869422717357,3813230840799107004,2409582211977528874, got 14668997869422717357,3813230840799107004,2409582211977528874"
+    },
+    {
+      "name": "S2 a proportional split needs nobody's further consent",
+      "ok": true,
+      "detail": "expected not_needed, got not_needed"
+    },
+    {
+      "name": "S2 price-only would have picked the cheaper newcomer (scraper-b)",
+      "ok": true,
+      "detail": "expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24"
+    },
+    {
+      "name": "S2 reputation-weighted rule picked the veteran (scraper-a)",
+      "ok": true,
+      "detail": "expected GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B, got GAA5KAXNKY3XB46KLPZIKTM37DUSK4N2IV7D2DGQKRV3MCSDBK4RKL5B"
+    },
+    {
+      "name": "S2 reputation changed the outcome versus price-only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S2 split method is proportional_to_bid",
+      "ok": true,
+      "detail": "expected proportional_to_bid, got proportional_to_bid"
+    },
+    {
+      "name": "S2 every member is paid exactly its bid",
+      "ok": true,
+      "detail": "expected 1000000000,2200000000,600000000, got 1000000000,2200000000,600000000"
+    },
+    {
+      "name": "S2 requester never confirmed \"reason\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S2 \"reason\" was paid by auto_release",
+      "ok": true,
+      "detail": "expected true, got true"
+    },
+    {
+      "name": "S2 coalition dissolved",
+      "ok": true,
+      "detail": "expected dissolved, got dissolved"
+    },
+    {
+      "name": "S3 other members were paid while the dispute was open",
+      "ok": true,
+      "detail": "expected paid,paid,disputed, got paid,paid,disputed"
+    },
+    {
+      "name": "S3 exactly one dispute open",
+      "ok": true,
+      "detail": "expected 1, got 1"
+    },
+    {
+      "name": "S3 coalition status is disputed",
+      "ok": true,
+      "detail": "expected disputed, got disputed"
+    },
+    {
+      "name": "S3 escrow holds exactly the frozen share plus the bond",
+      "ok": true,
+      "detail": "expected 660000000, got 660000000"
+    },
+    {
+      "name": "S3 the arbiter account is 2-of-3 with a dead master key",
+      "ok": true,
+      "detail": "expected [{\"low\":2,\"med\":2,\"high\":2},[0,1,1,1]], got [{\"low\":2,\"med\":2,\"high\":2},[0,1,1,1]]"
+    },
+    {
+      "name": "S3 resolve_dispute with one of three arbiter signatures is refused by the network",
+      "ok": true,
+      "detail": "resolve_dispute failed: rejected by the network: txBadAuth"
+    },
+    {
+      "name": "S3 the dispute is still open after the refused ruling",
+      "ok": true,
+      "detail": "expected open, got open"
+    },
+    {
+      "name": "S3 resolve_dispute with two arbiter signatures is accepted",
+      "ok": true,
+      "detail": "tx 8dedd86e7f5aa285e588e1d9d7fc784eb919a187be5a297ebe279dc1c3f12285"
+    },
+    {
+      "name": "S3 the task is labelled manual: its selection is not verified on-chain",
+      "ok": true,
+      "detail": "expected manual, got manual"
+    },
+    {
+      "name": "S3 the API says so too",
+      "ok": true,
+      "detail": "expected {\"rule\":\"manual\",\"weight_hundredths\":null,\"verified_on_chain\":false}, got {\"rule\":\"manual\",\"weight_hundredths\":null,\"verified_on_chain\":false}"
+    },
+    {
+      "name": "S3 manual rule awarded \"scrape\" to scraper-b",
+      "ok": true,
+      "detail": "expected GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24, got GCNIA4YJ6NU5EMBVEMHKSMGYI7ATSVNU6GXNIQFOWNOCXV4JGFWWJO24"
+    },
+    {
+      "name": "S3 funding attempts: flat declined, then proportional",
+      "ok": true,
+      "detail": "expected flat:1:declined proportional_to_bid::not_needed, got flat:1:declined proportional_to_bid::not_needed"
+    },
+    {
+      "name": "S3 it was the reasoner that declined",
+      "ok": true,
+      "detail": "expected GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ, got GDIX7RNCXVEH3FCB25WJQLNHIPSYG57RTFVSPDVFA5NQYUJK32MT6LCJ"
+    },
+    {
+      "name": "S3 the declined coalition is aborted with the whole deposit refunded",
+      "ok": true,
+      "detail": "expected aborted/true/0, got aborted/true/0"
+    },
+    {
+      "name": "S3 the declined split was flat",
+      "ok": true,
+      "detail": "expected flat 3334/3333/3333, got flat 3334/3333/3333"
+    },
+    {
+      "name": "S3 the flat split offered the reasoner less than 60% of its bid",
+      "ok": true,
+      "detail": "116.78832 of 220"
+    },
+    {
+      "name": "S3 the task was funded again and its live coalition is the second one",
+      "ok": true,
+      "detail": "expected 4, got 4"
+    },
+    {
+      "name": "S3 split method is proportional_to_bid after the decline",
+      "ok": true,
+      "detail": "expected proportional_to_bid, got proportional_to_bid"
+    },
+    {
+      "name": "S3 proportional shares",
+      "ok": true,
+      "detail": "expected 2009/6278/1713, got 2009/6278/1713"
+    },
+    {
+      "name": "S3 disputed member received 60% of its share",
+      "ok": true,
+      "detail": "expected 360000000, got 360000000"
+    },
+    {
+      "name": "S3 requester refunded the remaining 40%",
+      "ok": true,
+      "detail": "expected 240000000, got 240000000"
+    },
+    {
+      "name": "S3 released + refunded = funded",
+      "ok": true,
+      "detail": "expected 3504000000, got 3504000000"
+    },
+    {
+      "name": "S3 dispute status",
+      "ok": true,
+      "detail": "expected resolved_split, got resolved_split"
+    },
+    {
+      "name": "S3 coalition dissolved",
+      "ok": true,
+      "detail": "expected dissolved, got dissolved"
+    },
+    {
+      "name": "S3 formatter carries a \"disputed\" attestation",
+      "ok": true,
+      "detail": "expected 1, got 1"
+    },
+    {
+      "name": "S4 all fast-path members submitted",
+      "ok": true,
+      "detail": "expected submitted,submitted,submitted, got submitted,submitted,submitted"
+    },
+    {
+      "name": "S4 fast_settle confirmed three milestones",
+      "ok": true,
+      "detail": "expected 3, got 3"
+    },
+    {
+      "name": "S4 fast coalition dissolved",
+      "ok": true,
+      "detail": "expected dissolved, got dissolved"
+    },
+    {
+      "name": "S4 fast members paid their pre-agreed prices",
+      "ok": true,
+      "detail": "expected 300000000,500000000,200000000, got 300000000,500000000,200000000"
+    },
+    {
+      "name": "S4 fast task flagged fast_path and complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S4 fast path is far shorter than the auction path",
+      "ok": true,
+      "detail": "7 ledgers vs 62 for scenario 1"
+    },
+    {
+      "name": "S5 the coalition is forming, not formed",
+      "ok": true,
+      "detail": "expected forming, got forming"
+    },
+    {
+      "name": "S5 only the member committed below its price has to accept",
+      "ok": true,
+      "detail": "expected 6/30/false 54/30/true, got 6/30/false 54/30/true"
+    },
+    {
+      "name": "S5 the escrow holds the deposit meanwhile",
+      "ok": true,
+      "detail": "expected 600000000, got 600000000"
+    },
+    {
+      "name": "S5 the task has not started",
+      "ok": true,
+      "detail": "expected awarded, got awarded"
+    },
+    {
+      "name": "S5 nobody can unwind it before the acceptance deadline",
+      "ok": true,
+      "detail": "Muster API 422: abort_unformed failed: AcceptWindowOpen (contract error #72)"
+    },
+    {
+      "name": "S5 the requester has no call that returns the deposit early",
+      "ok": true,
+      "detail": "Muster API 422: dissolve failed: CoalitionNotFormed (contract error #70)"
+    },
+    {
+      "name": "S5 after the deadline a third party aborted it",
+      "ok": true,
+      "detail": "expected aborted, got aborted"
+    },
+    {
+      "name": "S5 the whole deposit went back to the requester",
+      "ok": true,
+      "detail": "expected 600000000/0, got 600000000/0"
+    },
+    {
+      "name": "S5 the escrow is empty again",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "M after the timelock anyone applies the change the admin signers proposed",
+      "ok": true,
+      "detail": "expected 60, got 60"
+    },
+    {
+      "name": "balance: scraper-a changed by exactly what the contracts paid it",
+      "ok": true,
+      "detail": "expected 3263460000, got 3263460000"
+    },
+    {
+      "name": "balance: scraper-b changed by exactly what the contracts paid it",
+      "ok": true,
+      "detail": "expected 704000000, got 704000000"
+    },
+    {
+      "name": "balance: reasoner changed by exactly what the contracts paid it",
+      "ok": true,
+      "detail": "expected 6293460000, got 6293460000"
+    },
+    {
+      "name": "balance: formatter changed by exactly what the contracts paid it",
+      "ok": true,
+      "detail": "expected 1603080000, got 1603080000"
+    },
+    {
+      "name": "balance: ghost changed by exactly what the contracts paid it",
+      "ok": true,
+      "detail": "expected -10000000, got -10000000"
+    },
+    {
+      "name": "balance: requester = -(funded) + refunds + forfeited bid bond",
+      "ok": true,
+      "detail": "expected -11854000000, got -11854000000"
+    },
+    {
+      "name": "balance: funded = released + refunded across all coalitions",
+      "ok": true,
+      "detail": "expected 16208000000, got 16208000000"
+    },
+    {
+      "name": "balance: escrow holds nothing",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "balance: bid registry holds no bonds",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "balance: no token created or destroyed",
+      "ok": true,
+      "detail": "expected 0, got 0"
+    },
+    {
+      "name": "reputation: API score matches the contract",
+      "ok": true,
+      "detail": "expected 60, got 60"
+    },
+    {
+      "name": "reputation: scraper-a delivered three coalitions (S1, S2, fast)",
+      "ok": true,
+      "detail": "expected 3, got 3"
+    },
+    {
+      "name": "reputation: API returns the attestation history",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "name": "reputation: one attestation per settled member",
+      "ok": true,
+      "detail": "expected 12, got 12"
+    },
+    {
+      "name": "reputation: outcomes mirrored into the live Stellar 8004 Validation Registry",
+      "ok": true,
+      "detail": "3 validation responses, average 100"
+    },
+    {
+      "name": "reputation: API reports the 8004 score",
+      "ok": true,
+      "detail": "expected 100, got 100"
+    },
+    {
+      "name": "reputation: an agent that did not opt in has no 8004 record but keeps its native score",
+      "ok": true,
+      "detail": "expected null/3, got null/3"
+    },
+    {
+      "name": "API: task 1 indexed with status complete",
+      "ok": true,
+      "detail": "complete"
+    },
+    {
+      "name": "API: task 1 lists five bids",
+      "ok": true,
+      "detail": "expected 5, got 5"
+    },
+    {
+      "name": "API: task 1 bid statuses",
+      "ok": true,
+      "detail": "expected rejected,selected,selected,selected,void, got rejected,selected,selected,selected,void"
+    },
+    {
+      "name": "API: coalition 3 status",
+      "ok": true,
+      "detail": "expected dissolved, got dissolved"
+    },
+    {
+      "name": "API: coalition 3 dispute indexed with its reason",
+      "ok": true,
+      "detail": "expected report formatting does not match the brief, got report formatting does not match the brief"
+    },
+    {
+      "name": "API: coalition 3 milestone statuses",
+      "ok": true,
+      "detail": "expected paid,paid,paid, got paid,paid,paid"
+    },
+    {
+      "name": "API: the declined coalition is indexed as aborted, with who had not accepted",
+      "ok": true,
+      "detail": "expected aborted/true,false,true, got aborted/true,false,true"
+    },
+    {
+      "name": "API: task 1 reports its committed rule as verified on-chain",
+      "ok": true,
+      "detail": "expected {\"rule\":\"price_only\",\"weight_hundredths\":null,\"verified_on_chain\":true}, got {\"rule\":\"price_only\",\"weight_hundredths\":null,\"verified_on_chain\":true}"
+    },
+    {
+      "name": "indexer: chain events ingested",
+      "ok": true,
+      "detail": "131 events"
+    },
+    {
+      "name": "webhooks: all six event types delivered",
+      "ok": true,
+      "detail": "expected coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed, got coalition.dissolved,coalition.funded,coalition.milestone_confirmed,coalition.milestone_disputed,task.awarded,task.bid_window_closed"
+    },
+    {
+      "name": "webhooks: every delivery carried a valid HMAC signature",
+      "ok": true,
+      "detail": "30 deliveries"
+    }
+  ],
+  "webhook_deliveries": 30
+}

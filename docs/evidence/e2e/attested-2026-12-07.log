@@ -1,0 +1,73 @@
+Muster attested coalition on Stellar testnet
+NOTE: the enclave in this run is a SIMULATED process: it proves which registered code signed a result, not hardware isolation.
+[deploy] funding deployment accounts with friendbot
+[deploy] admin GCD2ULSDTVRWXN6O4UL4S5CUA6MORMBXR4ES7HYEQVJZUBGCPBFYMZ5Y is a 2-of-3 account, master key weight 0 (tx 46406d1562ab25690a0cbd8d620ba94eefeb0d5376d4bc506049abb90ea3d25c)
+[deploy] arbiter GC3QNXF7RMMWMWO4ODM5UDOV7Q7IAT5P2HTVQF43QD3XIPGLIHLUJDSP is a 2-of-3 account, master key weight 0 (tx 14cf73cf863bae7d436e2d9b8c6d8e73298165f3bedf4db9b734bfecf7c981c7)
+[deploy] pauser GC2BCV5F7BQYQTWVSOCHFFZ25VU7YICJD67BDZPJSU3RN2A3W3A6XOYP is a 1-of-2 account, master key weight 0 (tx 6234b9ed082e8b6bfed0d0a4ed15bb8767cd3782b72141e7af9fa8b1728c5733)
+[deploy] deployed SAC for MUSDC:GDPYQCIFXDRXZ3XH3KN5K4YF7DM2DUVIIIA4UZEQ23MZLZEFM4CC327C -> CBTJG43N263BUHCVV7IUECKWQBMZVXSMEMGTNHA26H45VFOX7Q33LAEB (tx 98a9c5df7e8d5bfd0e9dc95f774847def0bb769ba01b70b09323818d7eefbff6)
+[deploy] Stellar 8004 validation registry is live (version 0.1.0); wiring the ReputationBridge to it
+[deploy] task_board: CDYYN6OZFGOPK42ZOX4WQQDLZC7KCTRNA7U3CFBPUDUYERKLER36TCLL (36612 bytes, tx 7243b827ad091b04ff81a65eafde50863b57788d62cb1ccdb93b756a0ef0a9d4)
+[deploy] reputation_bridge: CBVIW42ZT2Z2SWG7SUZWE736ZTSTAEHARAEIE4LJQHNZ2O5EIWXH23KT (21480 bytes, tx fd8d7e723c701a1134b4428c8db0704e9cee6a9aeb1dc879bdc62270405b2faa)
+[deploy] bid_registry: CDN3G7MNZ5JVWEEA5MV7LIXYLYUUDDKEGKYSDYO6MKCTFXLKK5EEMCPS (34847 bytes, tx 9c8d2aee1dd3a869f7361df59d72858d9f0b2152754721de936c6e36ccca88c7)
+[deploy] coalition_escrow: CCTXANWRSA5TOS2LHRNWN373LPSDVA2ROFMCFNVMWWLLWDEY56VZ6LBB (57698 bytes, tx 1693f5d894fd74f8b06aba9c0729ffea3e9a99e8d055e65bbffee50acb5b5b38)
+[deploy] coalition_lifecycle: CDF7QTC2LFPCCGX3IJMEAH32RWEVFPVVABYUKLIU3347D35HZ4LDW2NS (20916 bytes, tx 620400e94692b69fe2fc766d1b17862fd66ad54b586845907f4898dd5e73cfd4)
+[deploy] wired TaskBoard and ReputationBridge with 2 admin signatures
+[deploy] attestation_verifier: CA4SQQLI6SXH2DDZJ6MAFBAP7EZGEJ6SBQUEKPD35WLXMXEJDWUX2REB (22613 bytes, tx 7ad20a4b2ea7bb81b1b3897914ec086b155fc3f776ed963b178c7d448925cd41)
+[deploy] verifier: registered workload "reason" (freshness 600s, disclosed; tx 8e15a7ba5c37114ae6f1bc3c501ba1b0f2bd3b745847da52f273833b006b4d81)
+[deploy] TaskBoard: proposed verifier = CA4SQQLI6SXH2DDZJ6MAFBAP7EZGEJ6SBQUEKPD35WLXMXEJDWUX2REB; applying after the 60s timelock (tx b3067caede60bfa662f54ea8d335eb82a4e5b43e04e3319684e475d84d29a1db)
+[deploy] TaskBoard: verifier applied (tx 51d264b1317386fcbb9c26e7b38061c6344940f4466e705de4fc05b0a78023f3)
+[deploy] wrote .muster/attested-run/deployment.json
+[deploy] wrote .muster/attested-run/relay.env (mode 0600): start the relay with `node --env-file=.muster/attested-run/relay.env services/relay/src/main.ts`
+16:29:45 [attested] funding the requester and two agents (friendbot, trustline, test asset)
+16:30:50 [attested] simulated enclave and relay are up
+16:30:54 [attested] PASS  register_measurement with one of three admin signatures is refused  (relay POST /v1/admin/proposals/26b87ffc-6615-4c72-a797-b39f7bcfe169/submit: 409 insufficient_signatures: signatures carr)
+16:31:00 [attested] tx register_measurement reason@sim-alpha (2 of 3 admin signers): 31d8e32c9569e589b2e8d1704fcf115406fee156b3dc3aabbac9d4f5aee3f5cd
+16:31:01 [attested] waiting 61s for the verifier's registration timelock
+16:31:18 [attested] waiting 46s for the verifier's registration timelock
+16:31:34 [attested] waiting 31s for the verifier's registration timelock
+16:31:50 [attested] waiting 11s for the verifier's registration timelock
+16:32:04 [attested] waiting 1s for the verifier's registration timelock
+[muster-api] listening on http://127.0.0.1:4335 (pglite, network testnet)
+16:32:30 [attested] tx post_task_attested: 97b8bec349fc434020a208e915b5f59a22520e617a4fa0c35c0c1a2d7c038766
+16:32:30 [attested] PASS  the API reports the task requires the reason workload on the deployment verifier  (expected CA4SQQLI6SXH2DDZJ6MAFBAP7EZGEJ6SBQUEKPD35WLXMXEJDWUX2REB, got CA4SQQLI6SXH2DDZJ6MAFBAP7EZGEJ6SBQUEKPD35WLXMXEJDWUX2REB)
+16:32:31 [attested] PASS  the task on-chain snapshots the requirement  (expected reason, got reason)
+16:32:32 [attested] PASS  an unattested bidder is refused by the contract  (expected AttestationRequired, got AttestationRequired)
+16:32:32 [attested] PASS  the refused bidder keeps its bond  (expected 200000000, got 200000000)
+16:32:40 [attested] tx verify readiness attestation (relay): 198b4d9e52e70a62e23fca216dd4086aa4346ca7fada78fe5c91d6673ccd12b5
+16:32:40 [attested] PASS  the readiness attestation comes from the simulated enclave and says so
+16:32:40 [attested] PASS  the attested agent is valid on the verifier  (expected valid, got valid)
+16:32:45 [attested] tx commit_bid subtask 0 (attested): c67f74ed79b6649f823575b306522b46149282b41f7214214c7391ea89f8a022
+16:32:50 [attested] tx commit_bid subtask 1 (attested): 33ce91950ca11bf899067f9002b498381b7cdeff46554420e60b2ea241c03e01
+16:34:05 [attested] tx close_bidding: 093a04ac6ed0586102e404f6c3e690c2a7f0d64be44d8e51753ed47464bba0c0
+16:34:10 [attested] tx reveal_bid 7746046248519989528: a0579c643b37d84fee374bc4b40d9ba49bcfa94ec9237dff4418e181f41c6cd9
+16:34:15 [attested] tx reveal_bid 4692584078794067576: 35d94a8d9dcbb723ecff8e6c94bd1d8619229d960a96348fd1a080b51de7994f
+16:35:39 [attested] tx award (price_only, checked on-chain): 9562ba84482b91c64b2d0bfdcf865a4d3f08d6db9e9a19e8ba5c5b446442a27d
+16:35:45 [attested] tx fund (coalition snapshots the requirement): 11792d04a661c1af2444a30590e3f5e17a1beb5dcbb9f57af5f640b76de8bd41
+16:35:45 [attested] PASS  the coalition on-chain requires the reason workload  (expected reason, got reason)
+16:35:48 [attested] PASS  the API shows the coalition requires an attestation, simulated  (expected reason/true, got reason/true)
+16:36:05 [attested-reasoner] coalition 1: delivered "reason" (artifact aae16bcc4169..., tx 1d14ff8d94ebfb3783d0d155263c0757f4f49694140879f59bc7b4fdc526e083) with an execution attestation (simulated enclave)
+16:36:05 [attested] PASS  milestone 0 is submitted through submit_attested  (expected submitted, got submitted)
+16:36:06 [attested] PASS  the evidence is the digest the verifier accepted  (expected aae16bcc416927227b47e1e2010e46a47d701282455b84ffe2cbf30dde5b6d1d, got aae16bcc416927227b47e1e2010e46a47d701282455b84ffe2cbf30dde5b6d1d)
+16:36:06 [attested] PASS  the published artifact hashes to the evidence  (expected aae16bcc416927227b47e1e2010e46a47d701282455b84ffe2cbf30dde5b6d1d, got aae16bcc416927227b47e1e2010e46a47d701282455b84ffe2cbf30dde5b6d1d)
+16:36:06 [attested] PASS  the artifact says it came from the attested workload in a simulated enclave  (expected {"engine":"deterministic","attested_workload":"reason","simulated_enclave":true}, got {"engine":"deterministic","attested_workload":"reason","simulated_enclave":true})
+16:36:09 [attested] tx confirm_milestone 0: cdcc8c3692d4b42a9f69a0631f3899b750f788428a89cf96e640012208c45395
+16:36:10 [attested] PASS  reputation counts one verified delivery  (expected 1, got 1)
+16:36:10 [attested] PASS  reputation delivered count  (expected 1, got 1)
+16:36:16 [attested] tx revoke_measurement (one of two pauser signers, via the relay): 35f16fdf32c0efe477762ed03ca3cb2c6e7b4676ee111493dfa6229fe815cc41
+16:36:16 [attested] PASS  the agent attestation is now revoked on the verifier  (expected revoked, got revoked)
+16:36:17 [attested] PASS  the next delivery is refused before anything is sealed: no trusted enclave is left for the workload  (the relay lists no live sim-alpha enclave for reason)
+16:36:19 [attested] PASS  re-submitting with the revoked attestation is refused by the escrow  (expected AttestationRequired, got AttestationRequired)
+16:36:19 [attested] PASS  milestone 1 stays pending  (expected pending, got pending)
+16:36:20 [attested] waiting 26s for milestone 1's delivery deadline
+16:36:35 [attested] waiting 11s for milestone 1's delivery deadline
+16:36:48 [attested] waiting 1s for milestone 1's delivery deadline
+16:36:55 [attested] tx dispute (non-delivery): 0f2215163d94879e6beb2e40a1c968cbd085d05ff4ba53f1224769823b14f19d
+16:36:59 [attested] tx resolve_dispute for_requester (2 of 3 arbiter signers): 19cb192bcebc4152e7aa9c4a55d248b95f4eeb29b8e44c26b175d3de7979ad12
+16:37:05 [attested] tx dissolve: df5ee5306f14e0c7760f6a15df1878f4bb8393d7ed622b67202d3988e33643ad
+16:37:06 [attested] PASS  requester paid exactly the delivered milestone  (expected 1500000000, got 1500000000)
+16:37:06 [attested] PASS  the attested agent received exactly that milestone  (expected 1500000000, got 1500000000)
+16:37:06 [attested] PASS  the refused bidder lost nothing  (expected 0, got 0)
+16:37:06 [attested] PASS  nothing is left in the escrow  (expected 0, got 0)
+16:37:06 [attested] PASS  nothing is left in the bid registry  (expected 0, got 0)
+16:37:06 [attested] PASS  balances net to zero  (expected 0, got 0)
+16:37:06 [attested] 25/25 checks passed in 11.0 min; report in .muster/attested-run/report.json

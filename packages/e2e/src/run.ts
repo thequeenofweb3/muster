@@ -1,5 +1,6 @@
 /**
- * `pnpm e2e`: the whole system against Stellar testnet.
+ * `pnpm e2e:muster`: Muster's scenarios against Stellar testnet (`pnpm e2e`
+ * runs them beside Umbra's and the attested coalition).
  *
  * Deploys a fresh Muster instance (admin and arbiter as 2-of-3 multisig
  * accounts), starts the indexer/API, starts six reference agents as separate
