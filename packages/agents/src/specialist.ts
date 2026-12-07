@@ -20,6 +20,8 @@ import { resolve } from 'node:path';
 import { Address, Keypair, nativeToScVal, xdr } from '@stellar/stellar-sdk';
 import { ApiError, calls, Chain, MusterApi, SaltStore, sha256Hex, validationRequestHash, type Deployment } from '@muster/sdk';
 import { JsonState, fmt, logger, sleep } from './util.ts';
+import { reason as reasonWorkload } from '@umbra/workloads';
+import type { ExecutionAttestor } from './attestor.ts';
 import { createReasoner, type Reasoner } from './llm-reasoner.ts';
 import { analyse, format, scrape, type AnalysisArtifact, type ScrapeArtifact, type TaskSpec } from './work.ts';
 
@@ -57,6 +59,13 @@ export interface SpecialistConfig {
    * split commits it to less than it bid. Default 0.5.
    */
   minAcceptRatio?: number;
+  /**
+   * Runs this agent's Umbra workload for an execution attestation (ADR-0002).
+   * Only a `reason` agent has a workload today. Without it the agent skips
+   * attested tasks; with it, it attests before bidding on one and delivers
+   * through `submit_attested`. The enclave behind it is simulated.
+   */
+  attestor?: ExecutionAttestor;
   /** The reasoning engine (skill "reason"). Default: chosen from the environment by `createReasoner`. */
   reasoner?: { engine: 'llm' | 'deterministic'; model: string | null; reason: Reasoner };
 }
@@ -200,11 +209,26 @@ export class Specialist {
       const closes = Date.parse(t.bid_window_closes_at) / 1000;
       if (closes - now < (this.cfg.minLeadSecs ?? 12)) continue;
 
+      // An attested task only takes bidders that can show a valid attestation
+      // for its workload; the agent's workload is named after its skill.
+      const required = t.required_attestation as { workload_tag: string } | null;
+      if (required && (!this.cfg.attestor || required.workload_tag !== this.cfg.skill)) continue;
+
       // Never ask for more than the subtask's slice of the bounty allows.
       const cap = (BigInt(t.bounty_amount) * BigInt(subtask.weight_bps)) / 10_000n;
       const ask = BigInt(this.state.data.price);
       const price = ask > cap ? cap : ask;
       if (price <= 0n) continue;
+
+      if (required) {
+        try {
+          const att = await this.cfg.attestor!.attest(required.workload_tag, this.account, reasonWorkload.READINESS_INPUT);
+          this.log(`task ${id}: attested "${required.workload_tag}" before bidding (measurement ${att.measurement.slice(0, 12)}..., simulated enclave: ${att.simulated})`);
+        } catch (err) {
+          this.log(`task ${id}: could not get an attestation, not bidding yet: ${(err as Error).message}`);
+          continue;
+        }
+      }
 
       // Salt on disk first, then the commitment on chain.
       const sealed = this.salts.seal({
@@ -399,8 +423,34 @@ export class Specialist {
     // The pipeline is scrape -> reason -> format; each stage consumes the
     // artifact of the member before it, so wait until that one is delivered.
     const upstream = (co.members as any[]).find((x) => x.subtask_id === m.subtask_id - 1);
+    const required = co.required_attestation as { workload_tag: string } | null;
     let output: object;
-    if (this.cfg.skill === 'scrape') {
+    let attestedContent: string | undefined;
+    if (required) {
+      // Attested delivery: the analysis is computed by the attested `reason`
+      // workload, never by the LLM engine, and its digest is what the
+      // verifier accepted. The milestone evidence is the artifact's hash.
+      if (!this.cfg.attestor || required.workload_tag !== this.cfg.skill || this.cfg.skill !== 'reason') {
+        this.log(`coalition ${id}: attested coalition for "${required.workload_tag}", which this agent cannot attest to; not delivering`);
+        return;
+      }
+      let scraped: ScrapeArtifact | undefined;
+      let inputHash = '';
+      if (upstream) {
+        if (!upstream.evidence_hash) return;
+        inputHash = upstream.evidence_hash;
+        const a = await this.artifact<ScrapeArtifact | AnalysisArtifact>(inputHash);
+        if (a.kind === 'scrape') scraped = a;
+      }
+      scraped ??= await scrape(spec);
+      const input = reasonWorkload.parseInput({ scrape: scraped, inputHash, question: typeof spec.question === 'string' ? spec.question : undefined });
+      attestedContent = reasonWorkload.artifactContent(reasonWorkload.attestedAnalysis(input));
+      const att = await this.cfg.attestor.attest(required.workload_tag, this.account, input);
+      if (att.outputDisclosed !== sha256Hex(attestedContent)) {
+        throw new Error('the attested output does not match the analysis computed locally; not submitting');
+      }
+      output = JSON.parse(attestedContent);
+    } else if (this.cfg.skill === 'scrape') {
       output = await scrape(spec);
     } else {
       let input: ScrapeArtifact | AnalysisArtifact | undefined;
@@ -421,7 +471,7 @@ export class Specialist {
       }
     }
 
-    const content = JSON.stringify(output);
+    const content = attestedContent ?? JSON.stringify(output);
     const { hash } = await this.api.post<{ hash: string }>('/v1/artifacts', { content, content_type: 'application/json' });
     if (hash !== sha256Hex(content)) throw new Error('artifact store returned a different hash');
     const { tx } = await this.api.execute(this.chain, `/v1/coalitions/${id}/milestones/${m.subtask_id}/submit`, {
@@ -429,6 +479,9 @@ export class Specialist {
     });
     this.state.data.delivered[key] = hash;
     this.state.save();
-    this.log(`coalition ${id}: delivered "${m.label}" (artifact ${hash.slice(0, 12)}..., tx ${tx.hash})`);
+    this.log(
+      `coalition ${id}: delivered "${m.label}" (artifact ${hash.slice(0, 12)}..., tx ${tx.hash})` +
+        (attestedContent ? ' with an execution attestation (simulated enclave)' : ''),
+    );
   }
 }

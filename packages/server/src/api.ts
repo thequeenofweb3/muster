@@ -22,6 +22,7 @@ import {
 } from '@muster/engine';
 import {
   canonicalJson,
+  decodeAttestationStatus,
   flatBps,
   hashJson,
   memberAmounts,
@@ -29,6 +30,7 @@ import {
   MusterError,
   proportionalBps,
   sha256Hex,
+  verifierCalls,
   type Call,
   type Deployment,
   type DisputeOutcome,
@@ -68,6 +70,17 @@ function rowRule(t: Row): CommittedRule {
   return { kind: t.selection_rule === 'price_only' ? 'price_only' : 'manual' };
 }
 
+/** What an execution attestation shows today (gate G-TEE). Carried on every attestation view. */
+export const ATTESTATION_SCOPE = 'runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet';
+
+/** A task's (and its coalition's) execution-attestation requirement, or null. */
+function requiredAttestationView(t: Row) {
+  if (!t.attestation_workload) return null;
+  return { workload_tag: t.attestation_workload, verifier: t.attestation_verifier, simulated: true, scope: ATTESTATION_SCOPE };
+}
+
+const WORKLOAD_TAG = /^[A-Za-z0-9_]{1,32}$/;
+
 function taskView(t: Row) {
   return {
     id: t.id,
@@ -85,6 +98,7 @@ function taskView(t: Row) {
     awarded_amount: t.awarded_amount == null ? null : String(t.awarded_amount),
     fast_path: t.fast_path,
     selection: ruleView(rowRule(t)),
+    required_attestation: requiredAttestationView(t),
     created_at: iso(t.created_at),
     updated_at: iso(t.updated_at),
   };
@@ -239,7 +253,19 @@ export function buildRouter(deps: ApiDeps): Router {
       typeof body.selection_rule === 'string' ? body.selection_rule : 'manual',
       typeof body.selection_options === 'object' && body.selection_options !== null ? body.selection_options : {},
     );
-    return unsigned(requester, c.postTask({ requester, specHash, bounty, bidWindowSecs, minReputation, subtasks, rule }), {
+    // An Umbra workload every bidder and every delivery must be attested for (ADR-0002).
+    let workloadTag: string | undefined;
+    if (body.required_attestation != null) {
+      const tag = typeof body.required_attestation === 'string' ? body.required_attestation : body.required_attestation?.workload_tag;
+      if (typeof tag !== 'string' || !WORKLOAD_TAG.test(tag)) {
+        throw new HttpError(400, '"required_attestation" must be a workload tag (1-32 characters of [A-Za-z0-9_])');
+      }
+      workloadTag = tag;
+    }
+    return unsigned(requester, c.postTask({ requester, specHash, bounty, bidWindowSecs, minReputation, subtasks, rule, workloadTag }), {
+      required_attestation: workloadTag
+        ? { workload_tag: workloadTag, verifier: deployment.verifier ?? null, simulated: true, scope: ATTESTATION_SCOPE }
+        : null,
       selection: ruleView(rule),
       spec_hash: specHash,
       spec_uri: body.spec !== undefined ? `/v1/specs/${specHash}` : null,
@@ -322,6 +348,7 @@ export function buildRouter(deps: ApiDeps): Router {
         revealed_price: b.revealed_price == null ? null : String(b.revealed_price),
         revealed_eta_s: b.revealed_eta_s,
         reputation_score_at_bid: b.reputation_score_at_bid,
+        attested: b.attested,
         status: b.status,
         created_at: iso(b.created_at),
       })),
@@ -390,6 +417,17 @@ export function buildRouter(deps: ApiDeps): Router {
     return {
       rule: result.rule,
       committed: ruleView(task.selection),
+      // On an attested task the contract refuses a bid without a valid execution
+      // attestation, so every candidate ranked here held one when it committed.
+      attestation: task.attestation
+        ? {
+            workload_tag: task.attestation.workloadTag,
+            verifier: task.attestation.verifier,
+            every_bid_attested_at_commit: true,
+            simulated: true,
+            scope: ATTESTATION_SCOPE,
+          }
+        : null,
       winning_bid_ids: result.winningBidIds.map(String),
       total: result.total.toString(),
       selections: result.selections.map((s) => ({
@@ -531,18 +569,26 @@ export function buildRouter(deps: ApiDeps): Router {
       where.push(`EXISTS (SELECT 1 FROM coalition_member m WHERE m.coalition_id = c.id AND m.agent_account = $${params.length})`);
     }
     const rows = await db.query(
-      `SELECT c.id, c.contract_escrow_id, c.status, c.split_method, c.funded_amount, t.contract_task_id
+      `SELECT c.id, c.contract_escrow_id, c.status, c.split_method, c.funded_amount, t.contract_task_id,
+              t.attestation_verifier, t.attestation_workload
        FROM coalition c JOIN task t ON t.id = c.task_id ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
        ORDER BY (c.contract_escrow_id)::bigint DESC LIMIT 200`,
       params,
     );
-    return { coalitions: rows.map((x) => ({ ...x, funded_amount: String(x.funded_amount) })) };
+    return {
+      coalitions: rows.map(({ attestation_verifier: _v, attestation_workload: _w, ...x }) => ({
+        ...x,
+        funded_amount: String(x.funded_amount),
+        required_attestation: requiredAttestationView({ attestation_verifier: _v, attestation_workload: _w }),
+      })),
+    };
   });
 
   r.get('/v1/coalitions/{id}', async (ctx) => {
     const id = await coalitionId(ctx.params.id!);
     const rows = await db.query(
-      `SELECT c.*, t.contract_task_id, t.requester_account, t.bounty_asset, t.spec_hash AS task_spec_hash
+      `SELECT c.*, t.contract_task_id, t.requester_account, t.bounty_asset, t.spec_hash AS task_spec_hash,
+              t.attestation_verifier, t.attestation_workload
        FROM coalition c JOIN task t ON t.id = c.task_id WHERE c.contract_escrow_id = $1`,
       [id.toString()],
     );
@@ -584,6 +630,7 @@ export function buildRouter(deps: ApiDeps): Router {
       status: co.status,
       accept_deadline: iso(co.accept_deadline),
       formed_at: iso(co.formed_at),
+      required_attestation: requiredAttestationView(co),
       members: members.map((m) => ({
         agent_account: m.agent_account,
         subtask_id: m.contract_subtask_id,
@@ -595,6 +642,7 @@ export function buildRouter(deps: ApiDeps): Router {
         paid_amount: String(m.paid_amount),
         milestone_status: m.milestone_status,
         evidence_hash: hexOf(m.evidence_hash),
+        attested: m.attested,
         auto_release_at: iso(m.auto_release_at),
         paid_tx_hash: m.paid_tx_hash,
       })),
@@ -634,10 +682,17 @@ export function buildRouter(deps: ApiDeps): Router {
 
   r.post('/v1/coalitions/{id}/milestones/{subtask_id}/submit', async (ctx) => {
     const agent = authed(ctx);
-    return unsigned(
-      agent,
-      c.submitMilestone(agent, await coalitionId(ctx.params.id!), subtaskParam(ctx), optHash(ctx.body, 'evidence_hash')),
+    const id = await coalitionId(ctx.params.id!);
+    // An attested coalition only accepts `submit_attested`. Take that from the
+    // index, or from the caller when the coalition is not indexed yet.
+    const rows = await db.query(
+      `SELECT t.attestation_workload FROM coalition c JOIN task t ON t.id = c.task_id WHERE c.contract_escrow_id = $1`,
+      [id.toString()],
     );
+    const attested = rows[0] ? Boolean(rows[0].attestation_workload) : ctx.body.attested === true;
+    const evidence = optHash(ctx.body, 'evidence_hash');
+    if (attested && !evidence) throw new HttpError(400, 'an attested coalition needs "evidence_hash": the hash the attestation binds');
+    return unsigned(agent, c.submitMilestone(agent, id, subtaskParam(ctx), evidence, attested), { attested });
   });
 
   r.post('/v1/coalitions/{id}/milestones/{subtask_id}/confirm', async (ctx) => {
@@ -726,7 +781,7 @@ export function buildRouter(deps: ApiDeps): Router {
       muster.externalSummary(account).catch(() => null),
       muster.chain.read<number | null>(c.linkedAgentId(account)).catch(() => null),
       db.query(
-        `SELECT a.contract_attestation_id, a.outcome, a.score_after, a.external_8004, a.attestation_tx_hash, a.written_at,
+        `SELECT a.contract_attestation_id, a.outcome, a.score_after, a.external_8004, a.verified, a.attestation_tx_hash, a.written_at,
                 c.contract_escrow_id
          FROM reputation_attestation a LEFT JOIN coalition c ON c.id = a.coalition_id
          WHERE a.agent_account = $1 ORDER BY (a.contract_attestation_id)::bigint DESC LIMIT 100`,
@@ -743,6 +798,8 @@ export function buildRouter(deps: ApiDeps): Router {
         disputed: record.disputed,
         failed: record.failed,
         last_ledger: record.lastLedger,
+        // Deliveries accepted with an execution attestation; they do not change the score.
+        verified_delivered: record.verifiedDelivered,
       },
       stellar_8004: deployment.stellar8004
         ? {
@@ -761,9 +818,50 @@ export function buildRouter(deps: ApiDeps): Router {
         outcome: h.outcome,
         score_after: h.score_after,
         mirrored_to_8004: h.external_8004,
+        verified: h.verified,
         attestation_tx_hash: h.attestation_tx_hash,
         written_at: iso(h.written_at),
       })),
+    };
+  });
+
+  /**
+   * An agent's latest execution attestation for a workload, read live from the
+   * Umbra verifier (the deployment's, or `?verifier=`). Simulated enclaves:
+   * `valid` proves which registered code signed the agent's latest result.
+   */
+  r.get('/v1/agents/{account}/attestation', async (ctx) => {
+    const account = ctx.params.account!;
+    if (!StrKey.isValidEd25519PublicKey(account) && !StrKey.isValidContract(account)) {
+      throw new HttpError(400, 'account must be a Stellar account or contract address');
+    }
+    const workload = ctx.query.get('workload') ?? 'reason';
+    if (!WORKLOAD_TAG.test(workload)) throw new HttpError(400, 'workload must be 1-32 characters of [A-Za-z0-9_]');
+    const verifier = ctx.query.get('verifier') ?? deployment.verifier;
+    if (!verifier) throw new HttpError(404, 'this deployment has no attestation verifier wired');
+    if (!StrKey.isValidContract(verifier)) throw new HttpError(400, 'verifier must be a contract address');
+    const v = verifierCalls(verifier);
+    const [status, latest] = await Promise.all([
+      muster.chain.read<unknown>(v.status(workload, account)),
+      muster.chain.read<Record<string, any> | null>(v.latest(workload, account)),
+    ]);
+    return {
+      account,
+      workload_tag: workload,
+      verifier,
+      status: decodeAttestationStatus(status),
+      latest: latest
+        ? {
+            measurement: hexOf(latest.measurement),
+            output_commitment: hexOf(latest.output_commitment),
+            output_disclosed: hexOf(latest.output_disclosed),
+            quote_ts: Number(latest.quote_ts),
+            verified_at: new Date(Number(latest.verified_ts) * 1000).toISOString(),
+            expires_at: new Date(Number(latest.expires_at) * 1000).toISOString(),
+          }
+        : null,
+      simulated: true,
+      scope: ATTESTATION_SCOPE,
     };
   });
 

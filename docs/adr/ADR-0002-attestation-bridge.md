@@ -35,7 +35,7 @@ It proves that an output commitment was signed by an issuer key registered for a
   - the coalition has a requirement (else `NotAttestedTask`);
   - `verifier.try_latest_valid(tag, agent)` returns `Valid` (else `AttestationRequired`);
   - the attestation was verified at or after the coalition formed (`verified_ts >= formed_at`), so an attestation from before the job cannot be reused (else `AttestationMismatch`);
-  - its `output_commitment == evidence` (else `AttestationMismatch`).
+  - it binds the evidence: `output_commitment == evidence`, or, for a disclosed-output workload, the disclosed output is exactly the 32 evidence bytes (else `AttestationMismatch`). See the amendment below.
 
   The member's `evidence` is recorded as now. `MilestoneSubmitted` gains `attested: bool`.
 - On an attested coalition, `submit_milestone` and `submit_with_evidence` fail with `AttestationRequired`, so the gate cannot be bypassed.
@@ -69,6 +69,14 @@ These are appended to `muster_common::Error`, so no existing code changes: `Unkn
 - **Delivery:** the plain submit paths on an attested coalition give `AttestationRequired`; `submit_attested` on a plain coalition gives `NotAttestedTask`; a commitment mismatch, or an attestation verified before formation, gives `AttestationMismatch`; a valid submission pays on confirm and on auto-release. Revoked before submission: the non-delivery dispute refunds the requester. Revoked after submission: auto-release still pays. Invariants 6 and 7 are extended, and all 8 invariants plus the adversarial and property suites are re-run.
 - **Reputation:** a verified delivery increments `verified_delivered` and leaves the score unchanged; the 8004 mock records the `muster:delivered-attested` tag.
 - **Cost:** CPU instructions and read entries for `commit_bid` and `submit_attested`, with and without a requirement, recorded in `docs/TESTING.md`.
+
+## Amendment (2026-12-06): a disclosed digest is accepted as evidence
+
+Muster's milestone evidence is the content hash of the delivered artifact, and teammates fetch the artifact by that hash. The verifier caps a disclosed output at 256 bytes, so an analysis artifact cannot be disclosed whole, and a hidden commitment (`sha256(domain || salt || output)`) can never equal a content hash. So the reasoner workload (`reason`) discloses the 32-byte sha256 of the artifact it computed, and `submit_attested` also accepts evidence equal to the disclosed output. The disclosed bytes are covered by the signed commitment (`output_commitment == sha256(output_disclosed)`, checked by `verify`), so the evidence is still bound to the attested code's output. A disclosed output of any other length or value is refused. Test: `attested_delivery::a_disclosed_artifact_digest_is_accepted_as_evidence`.
+
+## Known limit: one workload per task
+
+`workload_tag` belongs to the task, so every bidder on every subtask must attest to the same workload. The reference scraper and formatter have no Umbra workload, so an attested task is, today, a single-skill task (the reasoner). Per-subtask workloads would add a field to `Subtask` and a lookup at bid time; it is not needed for the first attested flows and is left out on purpose.
 
 ## Consequences
 

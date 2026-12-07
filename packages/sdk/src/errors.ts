@@ -61,6 +61,10 @@ export const ERROR_NAMES: Record<number, string> = {
   73: 'AcceptWindowClosed',
   74: 'AlreadyAccepted',
   75: 'FormationPending',
+  76: 'UnknownWorkload',
+  77: 'AttestationRequired',
+  78: 'AttestationMismatch',
+  79: 'NotAttestedTask',
 };
 
 /** A contract call that was rejected by a Muster contract or by the network. */

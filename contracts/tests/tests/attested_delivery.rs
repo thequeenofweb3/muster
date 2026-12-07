@@ -255,3 +255,35 @@ fn submit_cost_with_and_without_the_gate() {
     assert!(cpu_att > cpu_plain);
     assert!(cpu_att < 2 * cpu_plain + 5_000_000);
 }
+
+/// A disclosed-output workload may disclose the 32-byte digest of a larger
+/// artifact; that digest is then accepted as the evidence, so the evidence
+/// stays the artifact's content hash. Anything else disclosed is not.
+#[test]
+fn a_disclosed_artifact_digest_is_accepted_as_evidence() {
+    let w = World::new();
+    let a = w.attestor();
+    let (m, id) = w.attested_coalition(&a);
+    let artifact_hash = w.hash(77);
+
+    // A 31-byte prefix of the digest does not bind it.
+    let agent = &m.agents[0];
+    a.attest(&w, agent, &artifact_hash.to_array()[..31]);
+    assert_err!(
+        w.escrow.try_submit_attested(agent, &id, &0, &artifact_hash),
+        Error::AttestationMismatch
+    );
+    // A different digest does not either.
+    a.attest(&w, agent, &w.hash(78).to_array());
+    assert_err!(
+        w.escrow.try_submit_attested(agent, &id, &0, &artifact_hash),
+        Error::AttestationMismatch
+    );
+    // The digest itself does, as does its commitment.
+    let commitment = a.attest(&w, agent, &artifact_hash.to_array());
+    w.escrow.submit_attested(agent, &id, &0, &artifact_hash);
+    let other = &m.agents[1];
+    let c2 = a.attest(&w, other, &artifact_hash.to_array());
+    assert_eq!(c2, commitment);
+    w.escrow.submit_attested(other, &id, &1, &c2);
+}

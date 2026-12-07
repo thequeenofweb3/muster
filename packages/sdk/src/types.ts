@@ -44,7 +44,23 @@ export interface Task {
   fastPath: boolean;
   /** Selection rule committed at posting; every kind but `manual` is enforced by `award`. */
   selection: CommittedRule;
+  /** Execution attestation every bidder must hold (ADR-0002); null for a plain task. */
+  attestation: AttestationRequirement | null;
 }
+
+/**
+ * An Umbra execution-attestation requirement: bidders and deliveries must be
+ * backed by a valid attestation for `workloadTag` on `verifier`. Enclaves are
+ * simulated today, so an attestation proves which registered code signed a
+ * result, not hardware isolation.
+ */
+export interface AttestationRequirement {
+  verifier: string;
+  workloadTag: string;
+}
+
+/** Live state of an agent's latest execution attestation on the verifier. */
+export type AttestationStatus = 'missing' | 'valid' | 'expired' | 'revoked';
 
 export interface Bid {
   bidId: bigint;
@@ -100,6 +116,8 @@ export interface Coalition {
   acceptDeadline: bigint;
   /** When the coalition formed (0 while forming or if aborted). */
   formedAt: bigint;
+  /** Snapshotted from the task at funding: members must submit with `submit_attested`. */
+  attestation: AttestationRequirement | null;
 }
 
 export interface Dispute {
@@ -123,6 +141,8 @@ export interface AgentRecord {
   failed: number;
   score: number;
   lastLedger: number;
+  /** Deliveries accepted with an execution attestation. Never changes the score. */
+  verifiedDelivered: number;
 }
 
 export interface Attestation {
@@ -134,6 +154,8 @@ export interface Attestation {
   ledger: number;
   timestamp: bigint;
   external: boolean;
+  /** The delivery came with an execution attestation. */
+  verified: boolean;
 }
 
 export type DisputeOutcome = { kind: 'for_member' } | { kind: 'for_requester' } | { kind: 'split'; memberBps: number };
@@ -167,6 +189,8 @@ export interface Deployment {
   deployer?: string;
   /** Signer sets of the roles that are classic multisig accounts. */
   multisig?: { admin?: RoleSigners; arbiter?: RoleSigners };
+  /** Umbra AttestationVerifier the TaskBoard's `verifier` parameter points at, if wired. */
+  verifier?: string;
   /** Stellar 8004 registries the bridge is wired to, if any. */
   stellar8004?: { identityRegistry: string; validationRegistry: string; reputationRegistry?: string };
   /** Ledger the contracts were deployed at: where an indexer starts. */

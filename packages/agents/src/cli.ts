@@ -11,6 +11,7 @@ import { TransactionBuilder } from '@stellar/stellar-sdk';
 import {
   attachSignatures,
   configureMultisig,
+  decodeAttestationStatus,
   flatBps,
   hashJson,
   loadDeployment,
@@ -21,6 +22,7 @@ import {
   signDetached,
   signedWeight,
   transactionHash,
+  verifierCalls,
   type Call,
   type DetachedSignature,
   type DisputeOutcome,
@@ -43,6 +45,11 @@ Requester
   post --spec <file.json> --bounty <amt> --window <secs>
        [--subtasks label:bps,label:bps] [--min-reputation n]
        [--rule manual|price_only|price_reputation_weighted] [--weight w]
+       [--attest <workload>]             require every bidder and delivery to carry an
+                                         execution attestation for this Umbra workload
+                                         (needs the TaskBoard verifier set; enclaves are
+                                         simulated: it proves which registered code signed
+                                         the result, not hardware isolation)
                                          --rule commits the task to a selection rule that
                                          award is checked against on-chain; the default,
                                          manual, is NOT verified by anything
@@ -66,7 +73,10 @@ Agent
   decline <coalition> <subtask>                        refuse it; the requester is refunded
   abort <coalition>                                    refund an unformed coalition past its
                                                        acceptance deadline (anyone)
-  submit <coalition> <subtask> [--evidence <hex>]
+  submit <coalition> <subtask> [--evidence <hex>] [--attested]
+                                         --attested is required on an attested coalition;
+                                         the evidence must be bound by my latest attestation
+  attestation <account> [--workload reason]            an account's latest execution attestation
   auto-release <coalition> <subtask>                   after the timeout (anyone)
 
 Disputes
@@ -204,6 +214,23 @@ try {
       show({ account, muster: await m.agentRecord(account), stellar_8004: await m.externalSummary(account) });
       break;
     }
+    case 'attestation': {
+      const account = need(args[0], 'account');
+      const workload = flags.workload ?? 'reason';
+      if (!d.verifier) throw new Error('this deployment has no attestation verifier wired');
+      const v = verifierCalls(d.verifier);
+      const [status, latest] = await Promise.all([m.chain.read(v.status(workload, account)), m.chain.read(v.latest(workload, account))]);
+      show({
+        account,
+        workload,
+        verifier: d.verifier,
+        status: decodeAttestationStatus(status),
+        latest,
+        simulated: true,
+        scope: 'runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet',
+      });
+      break;
+    }
     case 'balance': {
       const account = need(args[0], 'account');
       console.log(`${fmt(await m.balance(account), d.asset.decimals)} ${d.asset.code}`);
@@ -226,6 +253,7 @@ try {
           minReputation: flags['min-reputation'] ? Number(flags['min-reputation']) : null,
           subtasks,
           rule: committedRule(flags.rule ?? 'manual', flags.weight ? { weight: Number(flags.weight) } : {}),
+          workloadTag: flags.attest,
         }),
       );
       break;
@@ -331,7 +359,7 @@ try {
       await send(c.abortUnformed(id(args[0], 'coalition id')));
       break;
     case 'submit':
-      await send(c.submitMilestone(actor(), id(args[0], 'coalition id'), id(args[1], 'subtask id'), flags.evidence));
+      await send(c.submitMilestone(actor(), id(args[0], 'coalition id'), id(args[1], 'subtask id'), flags.evidence, Boolean(flags.attested)));
       break;
     case 'auto-release':
       await send(c.autoRelease(actor(), id(args[0], 'coalition id'), id(args[1], 'subtask id')));

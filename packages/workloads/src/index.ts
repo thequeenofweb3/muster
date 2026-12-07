@@ -4,9 +4,10 @@ import { join, relative, sep } from "node:path";
 import { sha256, u32be } from "@umbra/protocol";
 import * as arb from "./arb/workload.ts";
 import * as credit from "./credit/workload.ts";
-import { DEMO_ARB_PARAMS, DEMO_CREDIT_PARAMS } from "./demo-params.ts";
+import * as reason from "./reason/workload.ts";
+import { DEMO_ARB_PARAMS, DEMO_CREDIT_PARAMS, DEMO_REASON_PARAMS } from "./demo-params.ts";
 
-export { arb, credit, DEMO_ARB_PARAMS, DEMO_CREDIT_PARAMS };
+export { arb, credit, reason, DEMO_ARB_PARAMS, DEMO_CREDIT_PARAMS, DEMO_REASON_PARAMS };
 
 export type OutputDisclosure = "disclosed" | "committed_only";
 
@@ -46,6 +47,17 @@ export const WORKLOADS: Record<string, WorkloadDefinition> = {
     demoParams: DEMO_ARB_PARAMS,
     parseParams: arb.parseParams,
     run: arb.run,
+  },
+  reason: {
+    tag: "reason",
+    description: "Muster reasoner: sealed ledger sample in, digest of the analysis artifact out",
+    disclosure: "disclosed",
+    // Long enough for an agent to attest, then commit a bid or submit a milestone.
+    freshnessWindowS: 600,
+    bundleDir: join(here, "reason"),
+    demoParams: DEMO_REASON_PARAMS,
+    parseParams: reason.parseParams,
+    run: reason.run,
   },
 };
 

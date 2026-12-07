@@ -6,7 +6,7 @@
  * by replaying the event log and never drifts from it.
  */
 import { randomUUID } from 'node:crypto';
-import { decodeRule, decodeSplitMethod, enumName } from '@muster/sdk';
+import { decodeAttestationRule, decodeRule, decodeSplitMethod, enumName } from '@muster/sdk';
 import type { Queryable } from './db.ts';
 
 export interface ChainEvent {
@@ -105,6 +105,14 @@ const handlers: Record<string, Handler> = {
       ],
     );
     if (!inserted.length) return;
+    const required = decodeAttestationRule(d.attestation);
+    if (required) {
+      await q.query('UPDATE task SET attestation_verifier = $2, attestation_workload = $3 WHERE id = $1', [
+        inserted[0]!.id,
+        required.verifier,
+        required.workloadTag,
+      ]);
+    }
     for (const [i, s] of (d.subtasks as any[]).entries()) {
       await q.query(
         `INSERT INTO subtask (id, task_id, contract_subtask_id, label, spec_hash, weight_bps)
@@ -178,8 +186,8 @@ const handlers: Record<string, Handler> = {
     ]);
     await q.query(
       `INSERT INTO bid (id, task_id, subtask_id, bidder_account, commitment_hash, reputation_score_at_bid,
-         bond, status, contract_bid_id, created_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,'committed',$8,$9) ON CONFLICT (contract_bid_id) DO NOTHING`,
+         bond, status, contract_bid_id, created_at, attested)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'committed',$8,$9,$10) ON CONFLICT (contract_bid_id) DO NOTHING`,
       [
         randomUUID(),
         task,
@@ -190,6 +198,7 @@ const handlers: Record<string, Handler> = {
         str(e.data.bond),
         String(bidId),
         e.closedAt.toISOString(),
+        Boolean(e.data.attested),
       ],
     );
   },
@@ -307,9 +316,9 @@ const handlers: Record<string, Handler> = {
     const c = await coalitionUuid(q, coalitionId);
     if (!c) return;
     await q.query(
-      `UPDATE coalition_member SET milestone_status = 'submitted', evidence_hash = $3, auto_release_at = $4
+      `UPDATE coalition_member SET milestone_status = 'submitted', evidence_hash = $3, auto_release_at = $4, attested = $5
        WHERE coalition_id = $1 AND contract_subtask_id = $2`,
-      [c, Number(subtaskId), e.data.evidence == null ? null : buf(e.data.evidence), ts(e.data.auto_release_at)],
+      [c, Number(subtaskId), e.data.evidence == null ? null : buf(e.data.evidence), ts(e.data.auto_release_at), Boolean(e.data.attested)],
     );
   },
 
@@ -432,8 +441,8 @@ const handlers: Record<string, Handler> = {
     const c = await coalitionUuid(q, coalitionId);
     await q.query(
       `INSERT INTO reputation_attestation (id, coalition_id, contract_attestation_id, agent_account, outcome,
-         score_after, external_8004, attestation_tx_hash, written_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (contract_attestation_id) DO NOTHING`,
+         score_after, external_8004, attestation_tx_hash, written_at, verified)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (contract_attestation_id) DO NOTHING`,
       [
         randomUUID(),
         c ?? null,
@@ -444,6 +453,7 @@ const handlers: Record<string, Handler> = {
         Boolean(e.data.external),
         e.txHash,
         e.closedAt.toISOString(),
+        Boolean(e.data.verified),
       ],
     );
   },

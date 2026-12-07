@@ -26,6 +26,13 @@ export interface Job {
   bounty: bigint;
   bidWindowSecs: number;
   subtasks: Array<{ label: string; weightBps: number }>;
+  /**
+   * Require every bidder, and every delivery, to carry an execution
+   * attestation for this Umbra workload (e.g. `reason`). Simulated enclaves
+   * today. The workload applies to every subtask, so use it on a task whose
+   * subtasks one workload can serve.
+   */
+  requiredAttestation?: string;
   minReputation?: number | null;
   rule: string;
   ruleOptions?: Record<string, unknown>;
@@ -193,6 +200,7 @@ export class Requester {
       // Committed on-chain: bidders can hold the requester to it.
       selection_rule: job.rule,
       selection_options: job.rule === 'manual' ? {} : (job.ruleOptions ?? {}),
+      required_attestation: job.requiredAttestation ?? null,
     });
     const taskId = BigInt(posted.tx.value);
     note('post_task', posted.tx);

@@ -11,6 +11,11 @@
     "@anthropic-ai/sdk": "^0.132.0",
     "@muster/engine": "workspace:*",
     "@muster/sdk": "workspace:*",
-    "@stellar/stellar-sdk": "^17.4.0"
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@umbra/protocol": "workspace:*",
+    "@umbra/workloads": "workspace:*"
+  },
+  "devDependencies": {
+    "@umbra/enclave-sim": "workspace:*"
   }
 }

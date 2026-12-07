@@ -1,3 +1,4 @@
+export * from './attestor.ts';
 export * from './llm-reasoner.ts';
 export * from './requester.ts';
 export * from './specialist.ts';

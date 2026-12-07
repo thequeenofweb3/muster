@@ -9,6 +9,9 @@
  *   - `task.selection_rule` (+ weight): the rule a task committed to on-chain;
  *   - `coalition.status` gains `forming` and `aborted`, and members carry
  *     `bid_price` / `accepted`, for the explicit-consent phase;
+ *   - execution attestations (ADR-0002): `task.attestation_verifier` /
+ *     `attestation_workload`, and an `attested` / `verified` flag on bids,
+ *     milestones and reputation records;
  *   - bookkeeping tables for the API itself: specs, artifacts, webhooks,
  *     webhook deliveries, dispute reasons, the indexer cursor.
  *
@@ -199,4 +202,10 @@ export const SCHEMA: string[] = [
   `ALTER TABLE coalition_member ADD COLUMN IF NOT EXISTS accepted boolean NOT NULL DEFAULT true`,
   `ALTER TABLE coalition DROP CONSTRAINT IF EXISTS coalition_status_check`,
   `ALTER TABLE coalition ADD CONSTRAINT coalition_status_check CHECK (status IN ('funded','executing','complete','disputed','dissolved','forming','aborted'))`,
+  // ---- execution attestations (ADR-0002)
+  `ALTER TABLE task ADD COLUMN IF NOT EXISTS attestation_verifier text`,
+  `ALTER TABLE task ADD COLUMN IF NOT EXISTS attestation_workload text`,
+  `ALTER TABLE bid ADD COLUMN IF NOT EXISTS attested boolean NOT NULL DEFAULT false`,
+  `ALTER TABLE coalition_member ADD COLUMN IF NOT EXISTS attested boolean NOT NULL DEFAULT false`,
+  `ALTER TABLE reputation_attestation ADD COLUMN IF NOT EXISTS verified boolean NOT NULL DEFAULT false`,
 ];

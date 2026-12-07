@@ -1110,7 +1110,7 @@ impl CoalitionEscrow {
         }
         if let Some(req) = c.attestation.requirement() {
             let att = attested::latest_valid(&e, req, &agent)?;
-            if att.verified_ts < c.formed_at || Some(att.output_commitment) != evidence {
+            if att.verified_ts < c.formed_at || !attested::binds(&att, evidence.as_ref()) {
                 return Err(Error::AttestationMismatch);
             }
         }

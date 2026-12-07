@@ -299,6 +299,55 @@ test('the full event stream of a coalition projects into the PRD data model', as
   assert.ok(emitted.every((e) => typeof e.payload.tx_hash === 'string' && typeof e.payload.ledger === 'number'));
 });
 
+test('execution attestations: required on the task, flagged on bids, milestones and reputation', async () => {
+  const h = (n: number) => Buffer.alloc(32, n);
+  const verifier = 'CBXQ6FQXE7O5AUBVX2D2IKPQVN5VSTLEZBWEQX2ASQHQO4G3BAK6ZZOA';
+  await apply(
+    ev('task_posted', [21n], {
+      requester: requester.publicKey(), spec_hash: h(31), bounty: 900n, bounty_asset: C,
+      bid_closes_at: BigInt(T0 + 60), reveal_closes_at: BigInt(T0 + 120), bid_bond: 10n, min_reputation: null, fast_path: false,
+      selection: ['PriceOnly'],
+      attestation: ['Required', { verifier, workload_tag: 'reason' }],
+      subtasks: [{ label: 'reason', spec_hash: h(32), weight_bps: 10000 }],
+    }),
+  );
+  await apply(ev('bid_committed', [21n, 40n], { subtask_id: 0n, bidder: reasoner, commitment: h(33), reputation_at_bid: 0, bond: 10n, attested: true }));
+  const task = (await get('/v1/tasks/21')).body;
+  assert.deepEqual(task.required_attestation, {
+    workload_tag: 'reason', verifier, simulated: true,
+    scope: 'runs in a simulated enclave; proves which registered code signed the result; no hardware attestation yet',
+  });
+  assert.equal(task.bids[0].attested, true);
+  assert.equal((await get('/v1/tasks?requester=' + requester.publicKey())).body.tasks.find((t: any) => t.contract_task_id === '21').required_attestation.workload_tag, 'reason');
+
+  // Plain tasks say they require nothing.
+  assert.equal((await get('/v1/tasks/7')).body.required_attestation, null);
+  assert.equal((await get('/v1/tasks/7')).body.bids[0].attested, false);
+
+  await apply(
+    ev('coalition_funded', [9n, 21n], {
+      requester: requester.publicKey(), asset: C, split_method: ['Flat'], funded_amount: 900n,
+      arbiter: requester.publicKey(), auto_release_secs: 30n, dispute_expiry_secs: 600n, status: ['Funded'],
+      members: [{ agent: reasoner, subtask_id: 0n, share_bps: 10000, amount: 900n, bid_price: 900n, accepted: true }],
+    }),
+  );
+  const co = (await get('/v1/coalitions/9')).body;
+  assert.equal(co.required_attestation.workload_tag, 'reason');
+  assert.equal(co.members[0].attested, false);
+  assert.equal((await get('/v1/coalitions?member=' + reasoner)).body.coalitions.find((c: any) => c.contract_escrow_id === '9').required_attestation.verifier, verifier);
+
+  await apply(ev('milestone_submitted', [9n, 0n], { agent: reasoner, evidence: h(34), auto_release_at: BigInt(T0 + 900), attested: true }));
+  assert.equal((await get('/v1/coalitions/9')).body.members[0].attested, true);
+  await apply(ev('attested', [reasoner, 9n], { attestation_id: 7n, outcome: ['Delivered'], attestor: C, score: 20, external: false, verified: true }));
+});
+
+test('the attestation status route needs a wired verifier and a valid workload', async () => {
+  assert.equal((await get(`/v1/agents/${reasoner}/attestation`)).status, 404);
+  assert.equal((await get(`/v1/agents/${reasoner}/attestation?workload=bad-tag!&verifier=${C}`)).status, 400);
+  assert.equal((await get(`/v1/agents/${reasoner}/attestation?verifier=nope`)).status, 400);
+  assert.equal((await get('/v1/agents/nope/attestation')).status, 400);
+});
+
 test('ingestion is idempotent: replaying an event changes nothing', async () => {
   const count = async () => (await db.query('SELECT count(*)::int AS n FROM chain_event'))[0]!.n;
   const n = await count();

@@ -14,6 +14,8 @@ import type { SplitMethod } from './split.ts';
 import type {
   AgentRecord,
   Attestation,
+  AttestationRequirement,
+  AttestationStatus,
   Award,
   Bid,
   Coalition,
@@ -138,6 +140,12 @@ export function calls(d: Deployment) {
        * picks and nothing is verified. Any other rule is enforced by `award`.
        */
       rule?: CommittedRule;
+      /**
+       * Require every bidder, and every delivery, to carry a valid execution
+       * attestation for this Umbra workload (ADR-0002). Needs the TaskBoard's
+       * `verifier` parameter to be set.
+       */
+      workloadTag?: string;
     }): Call => {
       const common = [
         addr(p.requester),
@@ -152,6 +160,9 @@ export function calls(d: Deployment) {
           struct({ label: xdr.ScVal.scvString(s.label), spec_hash: bytes32(s.specHash), weight_bps: u32(s.weightBps) }),
         ),
       );
+      if (p.workloadTag) {
+        return board('post_task_attested', ...common, subtasks, encodeRule(p.rule ?? { kind: 'manual' }), sym(p.workloadTag));
+      }
       if (p.rule && p.rule.kind !== 'manual') return board('post_task_ruled', ...common, subtasks, encodeRule(p.rule));
       if (!p.subtasks) return board('post_task', ...common);
       return board(
@@ -199,8 +210,15 @@ export function calls(d: Deployment) {
         vec(members.map((m) => vec([addr(m.agent), u32(m.shareBps)]))),
         encodeSplit(split),
       ),
-    submitMilestone: (agent: string, coalitionId: bigint, subtaskId: bigint, evidence?: Hashish): Call => ({
-      ...(evidence
+    /**
+     * Submit a milestone. `attested: true` (an attested coalition) uses
+     * `submit_attested`: the evidence must be bound by the member's latest
+     * valid execution attestation, verified after the coalition formed.
+     */
+    submitMilestone: (agent: string, coalitionId: bigint, subtaskId: bigint, evidence?: Hashish, attested = false): Call => ({
+      ...(attested
+        ? escrow('submit_attested', addr(agent), u64(coalitionId), u64(subtaskId), bytes32(requireEvidence(evidence)))
+        : evidence
         ? escrow('submit_with_evidence', addr(agent), u64(coalitionId), u64(subtaskId), bytes32(evidence))
         : escrow('submit_milestone', addr(agent), u64(coalitionId), u64(subtaskId))),
       // Members of one coalition may submit in the same ledger, each adding
@@ -266,6 +284,27 @@ export function calls(d: Deployment) {
 
 export type Calls = ReturnType<typeof calls>;
 
+function requireEvidence(e: Hashish | undefined): Hashish {
+  if (e === undefined) throw new Error('an attested submission needs evidence');
+  return e;
+}
+
+/**
+ * Read calls on an Umbra AttestationVerifier. Simulated enclaves today: a
+ * `valid` status proves which registered code signed the agent's latest
+ * result, not that it ran in hardware isolation.
+ */
+export function verifierCalls(verifierId: string) {
+  const v = (method: string, ...args: xdr.ScVal[]): Call => ({ contractId: verifierId, method, args, errors: {} });
+  return {
+    status: (workloadTag: string, agent: string) => v('status', sym(workloadTag), addr(agent)),
+    latest: (workloadTag: string, agent: string) => v('latest', sym(workloadTag), addr(agent)),
+    workload: (workloadTag: string) => v('workload', sym(workloadTag)),
+    /** The registry record of an enclave measurement (issuer key, workload, revocation). */
+    measurement: (measurementHex: string) => v('measurement', bytes32(measurementHex)),
+  };
+}
+
 // ------------------------------------------------------------------ decoding
 //
 // `scValToNative` turns contract structs into objects keyed by the Rust field
@@ -310,7 +349,24 @@ export function decodeTask(r: Raw): Task {
     coalitionId: r.coalition_id == null ? null : BigInt(r.coalition_id),
     fastPath: Boolean(r.fast_path),
     selection: decodeRule(r.selection),
+    attestation: decodeAttestationRule(r.attestation),
   };
+}
+
+/** `AttestationRule`: `['NotRequired']` or `['Required', { verifier, workload_tag }]`. Absent on old deployments. */
+export function decodeAttestationRule(v: unknown): AttestationRequirement | null {
+  if (!Array.isArray(v) || v[0] !== 'Required') return null;
+  const req = v[1] as Raw;
+  return { verifier: String(req.verifier), workloadTag: String(req.workload_tag) };
+}
+
+/** The verifier's `AttestationStatus` (a u32-backed enum). */
+export function decodeAttestationStatus(v: unknown): AttestationStatus {
+  const names: AttestationStatus[] = ['missing', 'valid', 'expired', 'revoked'];
+  const n = typeof v === 'number' || typeof v === 'bigint' ? Number(v) : NaN;
+  const name = names[n] ?? (Array.isArray(v) ? (enumName(v) as AttestationStatus) : undefined);
+  if (!name || !names.includes(name)) throw new Error(`unknown attestation status ${String(v)}`);
+  return name;
 }
 
 export function decodeBid(r: Raw): Bid {
@@ -374,6 +430,7 @@ export function decodeCoalition(r: Raw): Coalition {
     disputeBondBps: Number(r.dispute_bond_bps),
     acceptDeadline: BigInt(r.accept_deadline),
     formedAt: BigInt(r.formed_at),
+    attestation: decodeAttestationRule(r.attestation),
   };
 }
 
@@ -401,6 +458,7 @@ export function decodeAgentRecord(r: Raw): AgentRecord {
     failed: Number(r.failed),
     score: Number(r.score),
     lastLedger: Number(r.last_ledger),
+    verifiedDelivered: Number(r.verified_delivered ?? 0),
   };
 }
 
@@ -414,5 +472,6 @@ export function decodeAttestation(r: Raw): Attestation {
     ledger: Number(r.ledger),
     timestamp: BigInt(r.timestamp),
     external: Boolean(r.external),
+    verified: Boolean(r.verified),
   };
 }

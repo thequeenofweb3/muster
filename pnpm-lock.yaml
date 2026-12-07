@@ -54,6 +54,16 @@ importers:
       '@stellar/stellar-sdk':
         specifier: ^17.4.0
         version: 17.4.0
+      '@umbra/protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      '@umbra/workloads':
+        specifier: workspace:*
+        version: link:../workloads
+    devDependencies:
+      '@umbra/enclave-sim':
+        specifier: workspace:*
+        version: link:../../services/enclave-sim
 
   packages/e2e:
     dependencies:

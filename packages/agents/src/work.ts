@@ -14,6 +14,8 @@
  * is the milestone's on-chain evidence, that label is committed with it.
  */
 
+import { reason } from '@umbra/workloads';
+
 export interface TaskSpec {
   title?: string;
   /** URL the scraper should fetch (JSON). */
@@ -103,39 +105,13 @@ export async function scrape(spec: TaskSpec, fetchImpl: typeof fetch = fetch): P
   throw new Error(`scrape failed: ${String((lastErr as Error)?.message ?? lastErr)}`);
 }
 
-const round = (n: number, d = 3) => Math.round(n * 10 ** d) / 10 ** d;
-
-/** Summarise scraped ledgers with fixed arithmetic and a template sentence. Pure, no model involved. */
+/**
+ * Summarise scraped ledgers with fixed arithmetic and a template sentence.
+ * Pure, no model involved. The code is the Umbra `reason` workload's, so an
+ * attested reasoner and a plain one compute the same statistics.
+ */
 export function analyse(input: ScrapeArtifact, inputHash: string, spec: TaskSpec): AnalysisArtifact {
-  const r = input.records;
-  if (r.length === 0) throw new Error('nothing to analyse');
-  const totalTx = r.reduce((a, x) => a + x.tx_count, 0);
-  const totalOps = r.reduce((a, x) => a + x.op_count, 0);
-  const first = r[0]!;
-  const last = r[r.length - 1]!;
-  const span = (Date.parse(last.closed_at) - Date.parse(first.closed_at)) / 1000;
-  const interval = r.length > 1 ? span / (last.sequence - first.sequence || 1) : 0;
-  const busiest = r.reduce((best, x) => (x.tx_count > best.tx_count ? x : best), first);
-  const mean = totalTx / r.length;
-  const load = mean < 5 ? 'light' : mean < 50 ? 'moderate' : 'heavy';
-  return {
-    kind: 'analysis',
-    based_on: inputHash,
-    question: typeof spec.question === 'string' ? spec.question : 'How busy is the network?',
-    ledgers: r.length,
-    first_sequence: first.sequence,
-    last_sequence: last.sequence,
-    total_transactions: totalTx,
-    total_operations: totalOps,
-    mean_tx_per_ledger: round(mean),
-    mean_ops_per_tx: round(totalTx ? totalOps / totalTx : 0),
-    mean_close_interval_secs: round(interval),
-    busiest_ledger: { sequence: busiest.sequence, tx_count: busiest.tx_count },
-    finding:
-      `Across ${r.length} ledgers (${first.sequence}-${last.sequence}) the network carried ${totalTx} transactions, ` +
-      `${round(mean, 1)} per ledger on average with ledgers closing every ${round(interval, 2)}s: ${load} load.`,
-    reasoning: { engine: 'deterministic' },
-  };
+  return reason.analyse(input, inputHash, typeof spec.question === 'string' ? spec.question : undefined);
 }
 
 /** Render an analysis as a Markdown report. Pure. */
