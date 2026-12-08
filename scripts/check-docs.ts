@@ -18,7 +18,7 @@ const PNPM_BUILTINS = new Set(['install', 'add', 'exec', 'run', 'workspace', 'dl
 const COMMAND_EXEMPT = new Set(['MIGRATION.md']);
 
 function markdownFiles(): string[] {
-  const out = ['README.md', 'CHANGELOG.md', 'PITCH.md', 'MIGRATION.md'].map((f) => join(ROOT, f)).filter(existsSync);
+  const out = ['README.md', 'CHANGELOG.md', 'MIGRATION.md'].map((f) => join(ROOT, f)).filter(existsSync);
   const walk = (dir: string) => {
     for (const name of readdirSync(dir)) {
       const p = join(dir, name);

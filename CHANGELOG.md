@@ -39,8 +39,9 @@ layer in one repository, deployed together on Stellar testnet.
   recorded run. It works at 375 px, in light and dark. Every figure links to its transaction. It
   is published at <https://thequeenofweb3.github.io/muster/> and replays the recorded runs; it
   holds no keys.
-- **A demo.** [docs/DEMO.md](docs/DEMO.md) is a five-minute walkthrough, and
-  [docs/evidence/demo/](docs/evidence/demo/) has a 2 min 23 s video captured from the console.
+- **A demo.** [docs/evidence/demo/](docs/evidence/demo/) has a 2 min 23 s video captured from
+  the console, and the README's [See it](README.md#see-it) section links the steps worth
+  opening.
 - **Checks.** `scripts/check.sh` runs the doc link check, typecheck, the Node tests (on embedded
   PGlite, and on Postgres when `TEST_DATABASE_URL` is set), the console build, rustfmt, clippy
   with warnings denied, and the contract tests. CI runs it on every push.

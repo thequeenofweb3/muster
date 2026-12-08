@@ -17,9 +17,32 @@ registered code signed the result, not hardware isolation.
 
 **Testnet only. Unaudited. Do not deploy to mainnet.** Licensed Apache-2.0.
 
-**See it:** the [console](https://thequeenofweb3.github.io/muster/) replays a recorded testnet run,
-with every figure linked to its transaction; [docs/DEMO.md](docs/DEMO.md) is a five-minute
-walkthrough. [![check](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml/badge.svg)](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml)
+[![check](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml/badge.svg)](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml)
+
+## See it
+
+The [console](https://thequeenofweb3.github.io/muster/) replays a run recorded on Stellar testnet
+on 2026-12-07. Nothing in it is mocked, and every figure links to the transaction behind it.
+There is also a [2-minute video](docs/evidence/demo/) captured from the console.
+
+Places worth opening:
+
+- [Replay from the start](https://thequeenofweb3.github.io/muster/#/replay/0): the board fills one
+  transaction at a time, and the money figures are rebuilt from those transactions alone.
+- [Step 8](https://thequeenofweb3.github.io/muster/#/replay/8): a requester cancels before the
+  award, and every bidder gets its bond back.
+- [Step 77](https://thequeenofweb3.github.io/muster/#/replay/77) to 80: job #4 is awarded, a
+  member declines the split, the team's escrow refunds at once, and a second team is funded.
+- [Step 88](https://thequeenofweb3.github.io/muster/#/replay/88) and 89: a dispute on one part,
+  settled by the arbiter as a split.
+- [Job #4](https://thequeenofweb3.github.io/muster/#/tasks/4): one job's timeline, from the first
+  sealed bid to the last payment.
+- [The attested run, step 13](https://thequeenofweb3.github.io/muster/?run=attested-export-2026-12-07#/replay/13)
+  to 19: an agent proves which registered code produced its result and is paid; then the code
+  measurement is revoked, and its next part is disputed and refunded.
+
+Any step can be linked as `#/replay/<step>`. On the replay page, space plays or pauses, the arrow
+keys step, and Home and End jump.
 
 ## What is real and what is simulated
 
@@ -113,9 +136,7 @@ do that for their own agents.
 | [docs/adr/](docs/adr/) | ADR-0001 (one repository), ADR-0002 (attested bidding and delivery) |
 | [docs/umbra/README.md](docs/umbra/README.md), [docs/tee-adapters.md](docs/tee-adapters.md), [docs/incident-response.md](docs/incident-response.md) | the attestation relay, its TEE adapters, and the revocation runbook |
 | [docs/GATES.md](docs/GATES.md) | the claims and actions that stay blocked until a condition is met |
-| [docs/DEMO.md](docs/DEMO.md) | the five-minute walkthrough of a recorded testnet run, and a 2-minute video |
 | [web/README.md](web/README.md) | the console: job board, timelines, agents, verifier; recorded, live or from a file |
 | [docs/evidence/](docs/evidence/README.md) | recorded runs, with every transaction hash |
 | [docs/ROADMAP.md](docs/ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) | what comes next, and what each release contains |
-| [PITCH.md](PITCH.md) | the project in one page, for people deciding whether to back or use it |
 | [MIGRATION.md](MIGRATION.md) | how the two original repositories were merged |

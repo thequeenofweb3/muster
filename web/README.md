@@ -46,3 +46,10 @@ The source is kept in the address (`?run=<id>` or `?api=<url>`), so a view can b
 - `src/ui/kit/` and `src/styles/kit/` are copies of the Stellar Institutional Kit design
   system. The kit's accent registry has no slot for Muster, so `src/main.css` derives Muster's
   accent with the kit's own maths, at hue 345.
+
+## The demo video
+
+`docs/evidence/demo/` holds a capture of this console at 1440 x 900 in light mode: the overview,
+the replay at Fast speed from step 0 to the end, the timeline of job #4, the attested agent's
+profile, the verifier and the job board. The console reads only the bundled exports, so any
+screen recorder pointed at `pnpm web:dev` gives the same result.
