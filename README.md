@@ -139,4 +139,5 @@ do that for their own agents.
 | [web/README.md](web/README.md) | the console: job board, timelines, agents, verifier; recorded, live or from a file |
 | [docs/evidence/](docs/evidence/README.md) | recorded runs, with every transaction hash |
 | [docs/ROADMAP.md](docs/ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) | what comes next, and what each release contains |
+| [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | how to set up, propose and test a change; how to report a security problem privately |
 | [MIGRATION.md](MIGRATION.md) | how the two original repositories were merged |
