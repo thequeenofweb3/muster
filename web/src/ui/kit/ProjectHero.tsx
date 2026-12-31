@@ -23,6 +23,8 @@ export interface SignatureFigure {
 
 export interface ProjectHeroProps {
   code: string;
+  /** Replaces the monogram for a project that has its own logo. */
+  mark?: ReactNode;
   name: string;
   family?: string;
   /** One sentence, <= 20 words. */
@@ -34,14 +36,14 @@ export interface ProjectHeroProps {
   className?: string;
 }
 
-export function ProjectHero({ code, name, family, lede, gates, actions, figure, className }: ProjectHeroProps) {
+export function ProjectHero({ code, mark, name, family, lede, gates, actions, figure, className }: ProjectHeroProps) {
   const v = figure.value;
   const shown = typeof v === 'number' ? (figure.format ?? formatExact)(v) : v;
   return (
     <section className={cn('grid grid-cols-1 items-stretch gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-10', className)}>
       <div className="flex min-w-0 flex-col justify-center gap-4 py-2">
         <div className="flex items-center gap-3">
-          <Monogram code={code} size="lg" />
+          {mark ?? <Monogram code={code} size="lg" />}
           {family && <span className="text-sm text-ink-3">{family}</span>}
         </div>
         <h1 className="text-3xl font-semibold tracking-hero text-ink">{name}</h1>

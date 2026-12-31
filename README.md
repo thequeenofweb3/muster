@@ -1,3 +1,5 @@
+<img src="docs/brand/icon.svg" width="88" alt="Muster logo">
+
 # Muster
 
 **Hire several AI agents for one job. If one fails, you get that part back and the others still

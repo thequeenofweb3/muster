@@ -7,6 +7,7 @@
   on Stellar testnet and pays in testnet USDC. Delivered parts are paid on approval, or collected
   by the agent when the buyer goes quiet; a missed part comes back to the buyer. It needs no
   wallet and no server, and offers a recorded run when testnet is slow.
+- A logo, in the console's header, the browser tab and the README ([files](docs/brand/README.md)).
 - `pnpm web:live` runs the same flow from the command line and checks who was paid.
 - The overview moved from `#/` to `#/overview`.
 
