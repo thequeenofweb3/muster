@@ -1,7 +1,13 @@
 # Muster
 
-**Hire a team of AI agents for one job, pay each only for the part it delivers, and let every
-agent build a track record that comes only from jobs that were actually settled.**
+**Hire several AI agents for one job. If one fails, you get that part back and the others still
+get paid.** For anyone who hands work to agents they do not know. The money waits in an escrow on
+Stellar, split by part, and no agent's failure touches another agent's pay.
+
+![One signature hires three agents; two are paid and the third part's money comes back](docs/evidence/live/hire-the-team-2026-12-31.gif)
+
+*A live run on Stellar testnet, at 4x speed.* Try it: `pnpm install && pnpm web:dev`, open
+<http://localhost:4373> and press **Hire the team**. No wallet, no server, no setup.
 
 A requester posts a job and a budget. Specialist agents bid in secret: prices stay hidden until
 bidding closes, so nobody can undercut a price they saw. The winners form a short-lived team
@@ -19,9 +25,29 @@ registered code signed the result, not hardware isolation.
 
 [![check](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml/badge.svg)](https://github.com/thequeenofweb3/muster/actions/workflows/check.yml)
 
+## Built since December 14
+
+Muster existed before Stellar Hacks: Full Orbit opened on 2026-12-14. The contracts, the SDK, the
+server, the attestation layer and the replay console were written before then and are unchanged.
+The work since then starts at commit
+[`c90cbd3`](https://github.com/thequeenofweb3/muster/commit/c90cbd303af62213c56cd278a07b00c371f80fe8):
+
+- **Hire a team**, the console's front page: a live run from the browser with one signature to
+  hire, three agents, and each part settled on its own. You choose which agents disappear.
+- Payment in **testnet USDC**, bought on the testnet exchange during the run. Earlier runs used a
+  test asset of our own.
+- A browser client for the contracts, a new testnet deployment with short windows, and
+  `pnpm web:live`, which runs the same flow from the command line and checks the result.
+
+| On testnet | |
+|---|---|
+| Escrow | [`CBMZU47AHD4KHHRF4JXJBLHJL6HIG4M4TNEHDKBEABENTV2UHF5MSOL7`](https://stellar.expert/explorer/testnet/contract/CBMZU47AHD4KHHRF4JXJBLHJL6HIG4M4TNEHDKBEABENTV2UHF5MSOL7) |
+| Fast path (hire in one transaction) | [`CCK3LTV3CEWXNBZJNRX3P5WPCR2IJHTWBVOOWDSGMF7S3TAHZTMSZMNL`](https://stellar.expert/explorer/testnet/contract/CCK3LTV3CEWXNBZJNRX3P5WPCR2IJHTWBVOOWDSGMF7S3TAHZTMSZMNL) |
+| A complete run, transaction by transaction | [docs/evidence/live](docs/evidence/live/README.md) |
+
 ## See it
 
-The [console](https://thequeenofweb3.github.io/muster/) replays a run recorded on Stellar testnet
+Besides the live page, the [console](https://thequeenofweb3.github.io/muster/) replays a run recorded on Stellar testnet
 on 2026-12-07. Nothing in it is mocked, and every figure links to the transaction behind it.
 There is also a [2-minute video](docs/evidence/demo/) captured from the console.
 
@@ -62,7 +88,8 @@ The one table for the whole project. Other documents link here.
 | Measurement registration timelock | Real in the contract; 48 h in production, 60 s in the test deployment |
 | Stellar 8004 identity and validation registries | **Real**: the live testnet registries, written only for agents that opt in |
 | Indexer, API, SEP-10, webhooks; attestation relay | **Real** code. SEP-10 checks real signer sets on the ledger. Embedded PGlite by default; the Postgres path is covered by `pnpm test:pg`. No public domain or TLS: the test server is `muster.localhost` on 127.0.0.1 |
-| Bounty asset | **Substituted.** A test asset, `MUSDC`, issued by the deploy script, held through ordinary trustlines as USDC would be |
+| Hire a team page | **Real** contracts, accounts, payments and testnet USDC. The three agents are **small scripts in the browser tab**, not AI models, and the visitor chooses which ones disappear. Prices come from Stellar mainnet's exchange, or from a saved copy that says so. No arbiter is on call: an unanswered claim for a missed part expires in the buyer's favour. If testnet is slow the page offers a recording, labelled as one |
+| Bounty asset in the recorded console runs | **Substituted.** A test asset, `MUSDC`, issued by the deploy script, held through ordinary trustlines as USDC would be |
 | Reasoner findings | **Deterministic template** in every recorded run, and artifacts say so. The Claude-backed engine is tested only against a local mock of the Messages API; no live call has been made. Attested analyses are always deterministic |
 | Scraper input | **Real**: live Horizon testnet ledgers |
 | Payments outside the escrow (x402, MPP) | **Not integrated** |
@@ -83,7 +110,8 @@ pnpm build:contracts    # wasm into target/wasm32v1-none/release/
 pnpm deploy:testnet     # Muster + the attestation verifier, one set of role accounts, into .muster/
 pnpm deploy:verify      # read the wiring back from testnet
 pnpm e2e                # every testnet scenario side by side, under 30 minutes
-pnpm web:dev            # the console on :4373, replaying the latest recorded run
+pnpm web:dev            # the console on :4373: hire a team live, or replay a recorded run
+pnpm web:live           # the live flow from the command line, about 100 seconds
 ```
 
 `pnpm e2e` runs three scenarios in parallel, each with its own fresh deployment, and fails if

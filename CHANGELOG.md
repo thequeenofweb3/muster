@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Changelog
 
+## Unreleased
+
+- **Hire a team**, the console's new front page. A visitor hires three agents with one signature
+  on Stellar testnet and pays in testnet USDC. Delivered parts are paid on approval, or collected
+  by the agent when the buyer goes quiet; a missed part comes back to the buyer. It needs no
+  wallet and no server, and offers a recorded run when testnet is slow.
+- `pnpm web:live` runs the same flow from the command line and checks who was paid.
+- The overview moved from `#/` to `#/overview`.
+
 ## v0.1.0 (2026-12-07)
 
 The first release of Muster as one project: the coalition contracts and the Umbra attestation

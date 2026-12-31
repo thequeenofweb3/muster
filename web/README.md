@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Muster console
 
-A static web page that shows a Muster deployment:
+A static web page. Its front page, **Hire a team**, runs a job live on Stellar testnet: it makes
+throwaway keys in the tab, buys testnet USDC, hires three scripted agents with one signature and
+settles each part on its own. The other pages show a recorded or running Muster deployment:
 
 - the job board;
 - each job's timeline, from the first sealed bid to the last payment;
@@ -35,8 +37,17 @@ has three sources, chosen from the menu in the header:
 
 The source is kept in the address (`?run=<id>` or `?api=<url>`), so a view can be linked.
 
+The live page uses none of these. It reads and writes testnet directly, through the contracts
+in `src/live/deployment.json`.
+
 ## Code
 
+- `src/live/` is the live page's engine. `run.ts` drives one run, `chain.ts` is a small Soroban
+  client for the browser, `brief.ts` is the job and its three scripts, and `state.ts` rebuilds
+  the page from events, the same way for a live run and a recorded one. `pnpm web:live` runs it
+  from the command line; `--fail none` or `--fail 0,1,2` picks who disappears, and `--record`
+  replaces the recording. `scripts/live-deployment.ts` points the page at a new deployment.
+  `test/live.test.ts` checks the state against the recorded run.
 - `src/lib/model.ts` holds the views over an export: board stages, timelines, agent profiles
   and plain-language event descriptions. Its event selection mirrors the server's read model
   (`packages/server/src/read-model.ts`).
