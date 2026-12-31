@@ -6,7 +6,7 @@ Stellar, split by part, and no agent's failure touches another agent's pay.
 
 ![One signature hires three agents; two are paid and the third part's money comes back](docs/evidence/live/hire-the-team-2026-12-31.gif)
 
-*A live run on Stellar testnet, at 4x speed.* Try it: `pnpm install && pnpm web:dev`, open
+*A live run on Stellar testnet, at 4x speed.* Try it: `pnpm install --filter @muster/web && pnpm web:dev`, open
 <http://localhost:4373> and press **Hire the team**. No wallet, no server, no setup.
 
 A requester posts a job and a budget. Specialist agents bid in secret: prices stay hidden until
