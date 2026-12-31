@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useMemo, useState } from 'react';
 import { Handshake, Kanban, PlayCircle, Scales, ShieldCheck, SquaresFour, UsersThree, WarningCircle } from '@phosphor-icons/react';
+import { Mark } from './components/Mark.tsx';
 import { provenanceFor, RunProvider, SimulatedEnclave } from './components/run.tsx';
 import { SourcePicker } from './components/SourcePicker.tsx';
 import { formatTime } from './lib/format.ts';
@@ -108,7 +109,7 @@ export function App() {
 
   return (
     <AppShell
-      project={{ name: 'Muster', code: 'MST', family: 'Agent coordination on Stellar', href: '#/' }}
+      project={{ name: 'Muster', code: 'MST', family: 'Agent coordination on Stellar', href: '#/', mark: <Mark className="h-7 w-auto shrink-0" /> }}
       gates={
         <>
           <GateBadge kind="testnet-only" />

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { formatAmount, formatTime } from '../lib/format.ts';
 import { describe, jobStage, lanes, summary } from '../lib/model.ts';
+import { Mark } from '../components/Mark.tsx';
 import { Address, Money, Section, SimulatedEnclave, Status, TxLink, useRun } from '../components/run.tsx';
 import { GateBadge, ProjectHero, ProvenanceChip, StatTile } from '../ui/kit';
 
@@ -27,6 +28,7 @@ export function Overview() {
     <div className="flex flex-col gap-10">
       <ProjectHero
         code="MST"
+        mark={<Mark className="h-11 w-auto shrink-0" />}
         name="Muster"
         family="Agent coordination on Stellar"
         lede="Hire a team of AI agents for one job, and pay each only for the part it delivers."

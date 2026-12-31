@@ -117,7 +117,8 @@ export interface NavItem {
 }
 
 export interface AppShellProps {
-  project: { name: string; code: string; family?: string; href?: string };
+  /** `mark` replaces the monogram for a project that has its own logo. */
+  project: { name: string; code: string; family?: string; href?: string; mark?: ReactNode };
   /** GateBadge elements. Shown in the header on lg+, in a strip below it on smaller screens. */
   gates?: ReactNode;
   nav?: NavItem[];
@@ -158,7 +159,7 @@ export function AppShell({
       <header className="sticky top-0 z-[var(--sik-z-header)] border-b border-line bg-surface/90 backdrop-blur-md accent-rule">
         <div className="mx-auto flex h-14 max-w-content items-center gap-3 px-4 sm:px-6 lg:px-8">
           <a href={project.href ?? '#'} className="flex min-w-0 items-center gap-2.5 rounded-xs">
-            <Monogram code={project.code} />
+            {project.mark ?? <Monogram code={project.code} />}
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold leading-tight text-ink">{project.name}</span>
               {project.family && <span className="block truncate text-xs leading-tight text-ink-3">{project.family}</span>}
