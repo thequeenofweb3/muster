@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useMemo, useState } from 'react';
-import { Kanban, PlayCircle, Scales, ShieldCheck, SquaresFour, UsersThree, WarningCircle } from '@phosphor-icons/react';
+import { Handshake, Kanban, PlayCircle, Scales, ShieldCheck, SquaresFour, UsersThree, WarningCircle } from '@phosphor-icons/react';
 import { provenanceFor, RunProvider, SimulatedEnclave } from './components/run.tsx';
 import { SourcePicker } from './components/SourcePicker.tsx';
 import { formatTime } from './lib/format.ts';
@@ -9,6 +9,7 @@ import { useSource } from './lib/source.ts';
 import { AgentView, Agents } from './views/Agents.tsx';
 import { Board } from './views/Board.tsx';
 import { Disputes } from './views/Disputes.tsx';
+import { Hire } from './views/Hire.tsx';
 import { Job } from './views/Job.tsx';
 import { Overview } from './views/Overview.tsx';
 import { Replay } from './views/Replay.tsx';
@@ -30,7 +31,8 @@ function useHashPath(): string[] {
 }
 
 const NAV: Array<Omit<NavItem, 'active'> & { section: string }> = [
-  { label: 'Overview', href: '#/', section: '', icon: <SquaresFour /> },
+  { label: 'Hire a team', href: '#/', section: '', icon: <Handshake /> },
+  { label: 'Overview', href: '#/overview', section: 'overview', icon: <SquaresFour /> },
   { label: 'Job board', href: '#/tasks', section: 'tasks', icon: <Kanban /> },
   { label: 'Agents', href: '#/agents', section: 'agents', icon: <UsersThree /> },
   { label: 'Verifier', href: '#/verifier', section: 'verifier', icon: <ShieldCheck /> },
@@ -69,10 +71,13 @@ export function App() {
     [src.run, src.choice, src.recorded, src.readAt, src.stale],
   );
 
+  // The live page needs no recorded run: it makes its own.
+  const hiring = section === '';
+
   let view = null;
   if (src.run && provenance) {
     const [head, id] = path;
-    if (!head) view = <Overview />;
+    if (head === 'overview') view = <Overview />;
     else if (head === 'tasks' && id) view = <Job id={id} />;
     else if (head === 'tasks') view = <Board />;
     else if (head === 'coalitions' && id) {
@@ -94,7 +99,7 @@ export function App() {
     else
       view = (
         <EmptyState title="Nothing at this address">
-          <a className="text-accent underline-offset-2 hover:underline" href="#/">
+          <a className="text-accent underline-offset-2 hover:underline" href="#/overview">
             Go to the overview
           </a>
         </EmptyState>
@@ -108,12 +113,12 @@ export function App() {
         <>
           <GateBadge kind="testnet-only" />
           <GateBadge kind="unaudited" />
-          <SimulatedEnclave />
+          {!hiring && <SimulatedEnclave />}
         </>
       }
       nav={NAV.map(({ section: s, ...n }) => ({ ...n, active: s === section }))}
       actions={
-        <SourcePicker
+        hiring ? undefined : <SourcePicker
           choice={src.choice}
           runs={src.runs}
           current={src.recorded}
@@ -122,16 +127,21 @@ export function App() {
           onFile={(f) => void src.openFile(f)}
         />
       }
-      honesty="Testnet only, with throwaway keys and a test asset. Every figure links to the transaction behind it. Enclaves are simulated."
-      footer={<span>Data: muster-run-export/v1</span>}
+      honesty={
+        hiring
+          ? 'Testnet only, with throwaway keys. Every payment links to its transaction.'
+          : 'Testnet only, with throwaway keys and a test asset. Every figure links to the transaction behind it. Enclaves are simulated.'
+      }
+      footer={hiring ? undefined : <span>Data: muster-run-export/v1</span>}
     >
-      {src.stale && src.error && (
+      {hiring && <Hire />}
+      {!hiring && src.stale && src.error && (
         <GateNotice tone="warning" icon={<WarningCircle weight="bold" />} title="Live data stopped updating" className="mb-6">
           {src.error.replace(/\.$/, '')}. Showing what was read at {formatTime(src.readAt)}; the page keeps trying every few seconds.
         </GateNotice>
       )}
-      {src.status === 'loading' && !src.run && <LoadingView />}
-      {src.status === 'error' && !src.run && (
+      {!hiring && src.status === 'loading' && !src.run && <LoadingView />}
+      {!hiring && src.status === 'error' && !src.run && (
         <EmptyState
           tone="error"
           title="The run did not load"
@@ -150,7 +160,7 @@ export function App() {
           Nothing on this page was updated. Pick another source from the menu in the header.
         </EmptyState>
       )}
-      {src.run && provenance && (
+      {!hiring && src.run && provenance && (
         <RunProvider value={{ run: src.run, provenance, choice: src.choice, recorded: src.recorded }}>{view}</RunProvider>
       )}
     </AppShell>

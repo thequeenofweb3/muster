@@ -6,6 +6,7 @@ Recorded runs. Logs are redacted to relative paths and contain no secret keys. E
 
 | Directory | What |
 |---|---|
+| [live/](live/README.md) | 2026-12-31: a live run of the "Hire a team" page in testnet USDC, as a video, and the recorded run with every transaction |
 | [e2e/](e2e/) | 2026-12-07: `pnpm e2e`, all three scenarios side by side (`summary-2026-12-07.json`, one log and report per scenario, the console log) |
 | [demo/](demo/) | 2026-12-07: the 2 min 23 s demo video, captured from the console replaying the read-API exports |
 | [console/](console/) | 2026-12-07: screenshots of the console replaying the two read-API exports (light and dark, 1440 px and 375 px) |

@@ -20,6 +20,7 @@
     "check:docs": "node scripts/check-docs.ts",
     "web:dev": "pnpm --filter @muster/web dev",
     "web:build": "pnpm --filter @muster/web build",
+    "web:live": "pnpm --filter @muster/web live",
     "web:typecheck": "pnpm --filter @muster/web typecheck",
     "e2e": "node packages/e2e/src/all.ts",
     "e2e:muster": "node packages/e2e/src/run.ts",

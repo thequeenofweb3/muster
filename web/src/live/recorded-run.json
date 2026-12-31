@@ -1,0 +1,166 @@
+{
+ "format": "muster-live-run/v1",
+ "recordedAt": "2026-12-31T16:53:13.683Z",
+ "network": "testnet",
+ "events": [
+  {
+   "kind": "accounts",
+   "buyer": "GDHEKQZ3OP4BXLEFJWUYGB2KLGF4SQYJNRFZJTTEY7RKCWXYVP2TMVZS",
+   "agents": [
+    "GB72BGUJIYFWR5ARG6MXGYLZYOFP25VQVLF2752JGI3YWQOHRM6WFVRU",
+    "GC3HZUFU7EJK444VUB3X3BTTBZSJJ3U52DVFL774G6DF3VJHZ6D3FY56",
+    "GBN5ZIBY2V25TWTDLXRBI4KMUSF7KQNSHCTG2JGPU6JK4PVAFUYLJT7O"
+   ],
+   "at": 52
+  },
+  {
+   "kind": "tx",
+   "what": "Opened test accounts and bought 5.50 USDC",
+   "hash": "06f539310a58b9f897673a468136c1d3969c0c5911b468fe63c44f8e93d0a082",
+   "at": 12378
+  },
+  {
+   "kind": "hiring",
+   "at": 12378
+  },
+  {
+   "kind": "tx",
+   "what": "Hired the team and locked 5.00 USDC",
+   "hash": "30499f2762f97aaa99c51618b10616d33763b3c4dea4f85ba52abae3d8561410",
+   "at": 17894
+  },
+  {
+   "kind": "hired",
+   "coalitionId": "1",
+   "deadline": 62254,
+   "silenceMs": 20000,
+   "at": 17894
+  },
+  {
+   "kind": "tx",
+   "what": "Price agent delivered",
+   "hash": "cd9adf4a7839d496d0b2bbbc38274d7bfe3f32494a88c15f6cd10c5b4d3eb997",
+   "part": 0,
+   "at": 37172
+  },
+  {
+   "kind": "delivered",
+   "part": 0,
+   "output": {
+    "text": "XLM closed the last full hour at $0.1064. Over 24 hours it traded between $0.1058 and $0.1119."
+   },
+   "evidence": "a9c8c7d3190f802707822bc3853c0169d4e352b35e756ceea890312fd2a94f5d",
+   "collectAt": 57254,
+   "at": 37511
+  },
+  {
+   "kind": "paying",
+   "part": 0,
+   "by": "you",
+   "at": 41511
+  },
+  {
+   "kind": "tx",
+   "what": "Writer agent delivered",
+   "hash": "61b38c89519ddd075e4e9d8be72d9280fa608e3588f757dd98f729e67724511f",
+   "part": 1,
+   "at": 42196
+  },
+  {
+   "kind": "delivered",
+   "part": 1,
+   "output": {
+    "text": "XLM fell 1.6% over the day, across 52,717 trades worth 11.5 million XLM on Stellar's own exchange."
+   },
+   "evidence": "21332ac9e7c67be345984c11b231925cd74a22cdbae31401fbaa36a38aca83c2",
+   "collectAt": 62254,
+   "at": 42488
+  },
+  {
+   "kind": "tx",
+   "what": "You approved, Price agent was paid",
+   "hash": "08273a705edaa4db990dab00971d03d71c5d1e1ab3003ff40d11a2a8f7432635",
+   "part": 0,
+   "at": 47242
+  },
+  {
+   "kind": "paid",
+   "part": 0,
+   "by": "you",
+   "at": 47243
+  },
+  {
+   "kind": "paying",
+   "part": 1,
+   "by": "agent",
+   "at": 62259
+  },
+  {
+   "kind": "late",
+   "part": 2,
+   "reason": "The deadline passed and nothing was delivered.",
+   "at": 63254
+  },
+  {
+   "kind": "claiming",
+   "part": 2,
+   "at": 66255
+  },
+  {
+   "kind": "tx",
+   "what": "Writer agent collected its own pay",
+   "hash": "dd6ed23314c54eaec19e6a74581712e3dab2806a1b61f40d758b663f959be538",
+   "part": 1,
+   "at": 67692
+  },
+  {
+   "kind": "paid",
+   "part": 1,
+   "by": "agent",
+   "at": 67692
+  },
+  {
+   "kind": "tx",
+   "what": "You reported the missed deadline",
+   "hash": "de2deae4f8a0f55b86e8fe1edbf9bc34b3e64a1d7a8648c8d5f7b13a5a17fd70",
+   "part": 2,
+   "at": 72540
+  },
+  {
+   "kind": "claimed",
+   "part": 2,
+   "bond": "1500000",
+   "refundAt": 92254,
+   "at": 72863
+  },
+  {
+   "kind": "refunding",
+   "part": 2,
+   "at": 92270
+  },
+  {
+   "kind": "tx",
+   "what": "The escrow returned the money to you",
+   "hash": "85dc882fe6977ca76b4a8ea8fb5563169f5bd03dc4ecdc172a30191b5e4b5aca",
+   "part": 2,
+   "at": 97415
+  },
+  {
+   "kind": "refunded",
+   "part": 2,
+   "at": 97415
+  },
+  {
+   "kind": "tx",
+   "what": "Closed the escrow",
+   "hash": "02400ebf2d552886e5483e06c6569e7d28419c684f301bf23eff1e669205d767",
+   "at": 102079
+  },
+  {
+   "kind": "settled",
+   "released": "35000000",
+   "refunded": "15000000",
+   "at": 102393
+  }
+ ]
+}
